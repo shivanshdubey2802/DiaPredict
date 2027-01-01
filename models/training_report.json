@@ -1,0 +1,193 @@
+{
+  "trained_at_utc": "2027-01-01T11:44:43+00:00",
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 5,
+  "fast_mode": false,
+  "n_train": 614,
+  "n_test": 154,
+  "train_class_counts": {
+    "0": 400,
+    "1": 214
+  },
+  "test_class_counts": {
+    "0": 100,
+    "1": 54
+  },
+  "data_quality": {
+    "n_rows": 768,
+    "n_cols": 9,
+    "dtypes": {
+      "Pregnancies": "int64",
+      "Glucose": "int64",
+      "BloodPressure": "int64",
+      "SkinThickness": "int64",
+      "Insulin": "int64",
+      "BMI": "float64",
+      "DiabetesPedigreeFunction": "float64",
+      "Age": "int64",
+      "Outcome": "int64"
+    },
+    "missing_values": {
+      "Pregnancies": 0,
+      "Glucose": 0,
+      "BloodPressure": 0,
+      "SkinThickness": 0,
+      "Insulin": 0,
+      "BMI": 0,
+      "DiabetesPedigreeFunction": 0,
+      "Age": 0,
+      "Outcome": 0
+    },
+    "invalid_zero_counts": {
+      "Glucose": 5,
+      "BloodPressure": 35,
+      "SkinThickness": 227,
+      "Insulin": 374,
+      "BMI": 11
+    },
+    "valid_zero_counts": {
+      "Pregnancies": 111,
+      "DiabetesPedigreeFunction": 0,
+      "Age": 0
+    },
+    "duplicate_rows": 0,
+    "class_counts": {
+      "0": 500,
+      "1": 268
+    },
+    "class_pct": {
+      "0": 65.1,
+      "1": 34.9
+    }
+  },
+  "dataset_sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+  "dataset_id": "ds-698c203a14aa",
+  "dataset_name": "Pima Indians Diabetes Database (NIDDK)",
+  "source_file": "data/diabetes.csv",
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "target": "Outcome",
+  "environment": {
+    "python": "3.14.4",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "models": {
+    "Logistic Regression": {
+      "file": "logistic_regression.joblib",
+      "best_params": {
+        "C": 0.1
+      },
+      "cv_mean": {
+        "roc_auc": 0.8449944629014396,
+        "recall": 0.7198228128460686,
+        "precision": 0.6514775772491113,
+        "f1": 0.682340495670685,
+        "accuracy": 0.7671064907370384
+      },
+      "cv_std": {
+        "roc_auc": 0.013034589339469911,
+        "recall": 0.04997887116746254,
+        "precision": 0.020257174496562093,
+        "f1": 0.016830561065094295,
+        "accuracy": 0.008102986863564634
+      },
+      "test_metrics": {
+        "accuracy": 0.7077922077922078,
+        "precision": 0.5714285714285714,
+        "recall": 0.6666666666666666,
+        "f1": 0.6153846153846154,
+        "roc_auc": 0.8103703703703704,
+        "pr_auc": 0.66525050246563,
+        "specificity": 0.73,
+        "tn": 73,
+        "fp": 27,
+        "fn": 18,
+        "tp": 36,
+        "threshold": 0.5
+      }
+    },
+    "Random Forest": {
+      "file": "random_forest.joblib",
+      "best_params": {
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "n_estimators": 200
+      },
+      "cv_mean": {
+        "roc_auc": 0.8380578626799557,
+        "recall": 0.7802879291251384,
+        "precision": 0.6405643980080071,
+        "f1": 0.7029718636402668,
+        "accuracy": 0.7703585232573638
+      },
+      "cv_std": {
+        "roc_auc": 0.020840210157760598,
+        "recall": 0.03210829727472005,
+        "precision": 0.014939545139599776,
+        "f1": 0.010244843998424314,
+        "accuracy": 0.00792450324947621
+      },
+      "test_metrics": {
+        "accuracy": 0.7337662337662337,
+        "precision": 0.5942028985507246,
+        "recall": 0.7592592592592593,
+        "f1": 0.6666666666666666,
+        "roc_auc": 0.812037037037037,
+        "pr_auc": 0.6587975034024349,
+        "specificity": 0.72,
+        "tn": 72,
+        "fp": 28,
+        "fn": 13,
+        "tp": 41,
+        "threshold": 0.5
+      }
+    },
+    "SVM (RBF)": {
+      "file": "svm_rbf.joblib",
+      "best_params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "cv_mean": {
+        "roc_auc": 0.8492704872646734,
+        "recall": 0.5934662236987818,
+        "precision": 0.7330606076000813,
+        "f1": 0.6530312800497766,
+        "accuracy": 0.7800879648140744
+      },
+      "cv_std": {
+        "roc_auc": 0.009523179336074265,
+        "recall": 0.03450532167643623,
+        "precision": 0.06190824113177379,
+        "f1": 0.017243322078813923,
+        "accuracy": 0.01763451327046173
+      },
+      "test_metrics": {
+        "accuracy": 0.7077922077922078,
+        "precision": 0.6,
+        "recall": 0.5,
+        "f1": 0.5454545454545454,
+        "roc_auc": 0.8096296296296296,
+        "pr_auc": 0.6920729071876521,
+        "specificity": 0.82,
+        "tn": 82,
+        "fp": 18,
+        "fn": 27,
+        "tp": 27,
+        "threshold": 0.5
+      }
+    }
+  }
+}

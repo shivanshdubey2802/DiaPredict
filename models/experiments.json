@@ -1,0 +1,1132 @@
+[
+  {
+    "experiment_id": "exp-20270101T114443_0000-seed42-full",
+    "timestamp_utc": "2027-01-01T11:44:43+00:00",
+    "random_state": 42,
+    "dataset_sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+    "preprocessing_version": "v1-ZeroToNaN-train-median-StandardScaler",
+    "split": {
+      "n_train": 614,
+      "n_test": 154,
+      "test_size": 0.2,
+      "cv_folds": 5,
+      "stratified": true
+    },
+    "cv_config": {
+      "cv_folds": 5,
+      "stratified": true,
+      "refit_metric": "roc_auc",
+      "class_weight": "balanced"
+    },
+    "artifact_references": {
+      "Logistic Regression": "models/logistic_regression.joblib",
+      "Random Forest": "models/random_forest.joblib",
+      "SVM (RBF)": "models/svm_rbf.joblib"
+    },
+    "fast_mode": false,
+    "environment": {
+      "python": "3.14.4",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "joblib": "1.6.0"
+    },
+    "models": {
+      "Logistic Regression": {
+        "file": "logistic_regression.joblib",
+        "best_params": {
+          "C": 0.1
+        },
+        "cv_mean": {
+          "roc_auc": 0.8449944629014396,
+          "recall": 0.7198228128460686,
+          "precision": 0.6514775772491113,
+          "f1": 0.682340495670685,
+          "accuracy": 0.7671064907370384
+        },
+        "cv_std": {
+          "roc_auc": 0.013034589339469911,
+          "recall": 0.04997887116746254,
+          "precision": 0.020257174496562093,
+          "f1": 0.016830561065094295,
+          "accuracy": 0.008102986863564634
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.8103703703703704,
+          "pr_auc": 0.66525050246563,
+          "specificity": 0.73,
+          "tn": 73,
+          "fp": 27,
+          "fn": 18,
+          "tp": 36,
+          "threshold": 0.5
+        }
+      },
+      "Random Forest": {
+        "file": "random_forest.joblib",
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "n_estimators": 200
+        },
+        "cv_mean": {
+          "roc_auc": 0.8380578626799557,
+          "recall": 0.7802879291251384,
+          "precision": 0.6405643980080071,
+          "f1": 0.7029718636402668,
+          "accuracy": 0.7703585232573638
+        },
+        "cv_std": {
+          "roc_auc": 0.020840210157760598,
+          "recall": 0.03210829727472005,
+          "precision": 0.014939545139599776,
+          "f1": 0.010244843998424314,
+          "accuracy": 0.00792450324947621
+        },
+        "test_metrics": {
+          "accuracy": 0.7337662337662337,
+          "precision": 0.5942028985507246,
+          "recall": 0.7592592592592593,
+          "f1": 0.6666666666666666,
+          "roc_auc": 0.812037037037037,
+          "pr_auc": 0.6587975034024349,
+          "specificity": 0.72,
+          "tn": 72,
+          "fp": 28,
+          "fn": 13,
+          "tp": 41,
+          "threshold": 0.5
+        }
+      },
+      "SVM (RBF)": {
+        "file": "svm_rbf.joblib",
+        "best_params": {
+          "C": 1,
+          "gamma": 0.01
+        },
+        "cv_mean": {
+          "roc_auc": 0.8492704872646734,
+          "recall": 0.5934662236987818,
+          "precision": 0.7330606076000813,
+          "f1": 0.6530312800497766,
+          "accuracy": 0.7800879648140744
+        },
+        "cv_std": {
+          "roc_auc": 0.009523179336074265,
+          "recall": 0.03450532167643623,
+          "precision": 0.06190824113177379,
+          "f1": 0.017243322078813923,
+          "accuracy": 0.01763451327046173
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "roc_auc": 0.8096296296296296,
+          "pr_auc": 0.6920729071876521,
+          "specificity": 0.82,
+          "tn": 82,
+          "fp": 18,
+          "fn": 27,
+          "tp": 27,
+          "threshold": 0.5
+        }
+      }
+    }
+  },
+  {
+    "experiment_id": "brfss-exp-20270101T114208_0000-seed42-full",
+    "timestamp_utc": "2027-01-01T11:42:08+00:00",
+    "random_state": 42,
+    "dataset_sha256": "4b702ecd2e80e431148cf29f12158928a2b401e97a65ddb7293ad5e6dc1a6f60",
+    "preprocessing_version": "v1-ZeroToNaN-train-median-StandardScaler",
+    "split": {
+      "n_train": 177574,
+      "n_test": 38053,
+      "test_size": 0.15,
+      "cv_folds": 3,
+      "stratified": true,
+      "n_val": 38053,
+      "stratified_group": true,
+      "cross_split_group_overlap": 0
+    },
+    "cv_config": {
+      "cv_folds": 3,
+      "stratified": true,
+      "refit_metric": "roc_auc",
+      "class_weight": "balanced"
+    },
+    "artifact_references": {
+      "Logistic Regression": "models/brfss/logistic_regression.joblib",
+      "Random Forest": "models/brfss/random_forest.joblib"
+    },
+    "fast_mode": false,
+    "environment": {
+      "python": "3.14.4",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "joblib": "1.6.0"
+    },
+    "models": {
+      "Logistic Regression": {
+        "file": "logistic_regression.joblib",
+        "best_params": {},
+        "train_duration_sec": 0.43,
+        "val_metrics": {
+          "accuracy": 0.7327148976427614,
+          "precision": 0.31314759382915036,
+          "recall": 0.7695209354960393,
+          "f1": 0.44514756423544816,
+          "roc_auc": 0.8230535656715733,
+          "pr_auc": 0.4062392680747662,
+          "specificity": 0.7267564349180178,
+          "tn": 23802,
+          "fp": 8949,
+          "fn": 1222,
+          "tp": 4080,
+          "threshold": 0.5
+        },
+        "cv_mean": {
+          "roc_auc": 0.8230535656715733
+        },
+        "cv_std": {
+          "roc_auc": 0.0
+        },
+        "test_metrics": {
+          "accuracy": 0.7305074501353376,
+          "precision": 0.3114529393847091,
+          "recall": 0.7712615500660004,
+          "f1": 0.44372118253322484,
+          "roc_auc": 0.8235859811456283,
+          "pr_auc": 0.40868775365958193,
+          "specificity": 0.7239083969465648,
+          "tn": 23708,
+          "fp": 9042,
+          "fn": 1213,
+          "tp": 4090,
+          "threshold": 0.5
+        }
+      },
+      "Random Forest": {
+        "file": "random_forest.joblib",
+        "best_params": {},
+        "train_duration_sec": 4.51,
+        "val_metrics": {
+          "accuracy": 0.7336872257115077,
+          "precision": 0.3154598227925451,
+          "recall": 0.7789513391173142,
+          "f1": 0.4490594759160596,
+          "roc_auc": 0.8292830425005034,
+          "pr_auc": 0.4291135513341594,
+          "specificity": 0.726359500473268,
+          "tn": 23789,
+          "fp": 8962,
+          "fn": 1172,
+          "tp": 4130,
+          "threshold": 0.5
+        },
+        "cv_mean": {
+          "roc_auc": 0.8292830425005034
+        },
+        "cv_std": {
+          "roc_auc": 0.0
+        },
+        "test_metrics": {
+          "accuracy": 0.7314534990670907,
+          "precision": 0.3130229727673817,
+          "recall": 0.7759758627192156,
+          "f1": 0.44609463927584153,
+          "roc_auc": 0.8270347102964907,
+          "pr_auc": 0.4252465384873012,
+          "specificity": 0.7242442748091603,
+          "tn": 23719,
+          "fp": 9031,
+          "fn": 1188,
+          "tp": 4115,
+          "threshold": 0.5
+        }
+      },
+      "SVM (Calibrated Linear)": {
+        "file": "svm_linear_calibrated.joblib",
+        "best_params": {},
+        "train_duration_sec": 3.61,
+        "val_metrics": {
+          "accuracy": 0.8637426746905632,
+          "precision": 0.5373801916932908,
+          "recall": 0.15861938890984534,
+          "f1": 0.24493956604048348,
+          "roc_auc": 0.822795707436682,
+          "pr_auc": 0.407183490029948,
+          "specificity": 0.97789380476932,
+          "tn": 32027,
+          "fp": 724,
+          "fn": 4461,
+          "tp": 841,
+          "threshold": 0.5
+        },
+        "cv_mean": {
+          "roc_auc": 0.822795707436682
+        },
+        "cv_std": {
+          "roc_auc": 0.0
+        },
+        "test_metrics": {
+          "accuracy": 0.8638215121015426,
+          "precision": 0.539568345323741,
+          "recall": 0.15557231755610032,
+          "f1": 0.24151053864168617,
+          "roc_auc": 0.8231941706624365,
+          "pr_auc": 0.4092352447215124,
+          "specificity": 0.9785038167938931,
+          "tn": 32046,
+          "fp": 704,
+          "fn": 4478,
+          "tp": 825,
+          "threshold": 0.5
+        }
+      }
+    }
+  },
+  {
+    "experiment_id": "brfss-exp-20261227T090031_0000-seed42-full",
+    "timestamp_utc": "2026-12-27T09:00:31+00:00",
+    "random_state": 42,
+    "dataset_sha256": "4b702ecd2e80e431148cf29f12158928a2b401e97a65ddb7293ad5e6dc1a6f60",
+    "preprocessing_version": "v1-ZeroToNaN-train-median-StandardScaler",
+    "split": {
+      "n_train": 177574,
+      "n_test": 38053,
+      "test_size": 0.15,
+      "cv_folds": 3,
+      "stratified": true,
+      "n_val": 38053,
+      "stratified_group": true,
+      "cross_split_group_overlap": 0
+    },
+    "cv_config": {
+      "cv_folds": 3,
+      "stratified": true,
+      "refit_metric": "roc_auc",
+      "class_weight": "balanced"
+    },
+    "artifact_references": {
+      "Logistic Regression": "models/brfss/logistic_regression.joblib",
+      "Random Forest": "models/brfss/random_forest.joblib"
+    },
+    "fast_mode": false,
+    "environment": {
+      "python": "3.14.4",
+      "scikit-learn": "1.8.0",
+      "pandas": "3.0.3",
+      "numpy": "2.4.4",
+      "joblib": "1.5.3"
+    },
+    "models": {
+      "Logistic Regression": {
+        "file": "logistic_regression.joblib",
+        "best_params": {},
+        "train_duration_sec": 2.49,
+        "val_metrics": {
+          "accuracy": 0.7327148976427614,
+          "precision": 0.31314759382915036,
+          "recall": 0.7695209354960393,
+          "f1": 0.44514756423544816,
+          "roc_auc": 0.8230535656715733,
+          "pr_auc": 0.4062392680747662,
+          "specificity": 0.7267564349180178,
+          "tn": 23802,
+          "fp": 8949,
+          "fn": 1222,
+          "tp": 4080,
+          "threshold": 0.5
+        },
+        "cv_mean": {
+          "roc_auc": 0.8230535656715733
+        },
+        "cv_std": {
+          "roc_auc": 0.0
+        },
+        "test_metrics": {
+          "accuracy": 0.7305074501353376,
+          "precision": 0.3114529393847091,
+          "recall": 0.7712615500660004,
+          "f1": 0.44372118253322484,
+          "roc_auc": 0.8235859811456283,
+          "pr_auc": 0.40868775365958193,
+          "specificity": 0.7239083969465648,
+          "tn": 23708,
+          "fp": 9042,
+          "fn": 1213,
+          "tp": 4090,
+          "threshold": 0.5
+        }
+      },
+      "Random Forest": {
+        "file": "random_forest.joblib",
+        "best_params": {},
+        "train_duration_sec": 20.77,
+        "val_metrics": {
+          "accuracy": 0.7451974877145034,
+          "precision": 0.3234490517518483,
+          "recall": 0.7591474915126367,
+          "f1": 0.45362335174123747,
+          "roc_auc": 0.8288783624034862,
+          "pr_auc": 0.42720165681088645,
+          "specificity": 0.7429391468962779,
+          "tn": 24332,
+          "fp": 8419,
+          "fn": 1277,
+          "tp": 4025,
+          "threshold": 0.5
+        },
+        "cv_mean": {
+          "roc_auc": 0.8288783624034862
+        },
+        "cv_std": {
+          "roc_auc": 0.0
+        },
+        "test_metrics": {
+          "accuracy": 0.7433842272619767,
+          "precision": 0.3211479878146545,
+          "recall": 0.7554214595511974,
+          "f1": 0.45069471789390786,
+          "roc_auc": 0.8266658250478989,
+          "pr_auc": 0.4245009244532598,
+          "specificity": 0.7414351145038168,
+          "tn": 24282,
+          "fp": 8468,
+          "fn": 1297,
+          "tp": 4006,
+          "threshold": 0.5
+        }
+      },
+      "SVM (Calibrated Linear)": {
+        "file": "svm_linear_calibrated.joblib",
+        "best_params": {},
+        "train_duration_sec": 5.24,
+        "val_metrics": {
+          "accuracy": 0.8637426746905632,
+          "precision": 0.5373801916932908,
+          "recall": 0.15861938890984534,
+          "f1": 0.24493956604048348,
+          "roc_auc": 0.822795707436682,
+          "pr_auc": 0.407183490029948,
+          "specificity": 0.97789380476932,
+          "tn": 32027,
+          "fp": 724,
+          "fn": 4461,
+          "tp": 841,
+          "threshold": 0.5
+        },
+        "cv_mean": {
+          "roc_auc": 0.822795707436682
+        },
+        "cv_std": {
+          "roc_auc": 0.0
+        },
+        "test_metrics": {
+          "accuracy": 0.8638215121015426,
+          "precision": 0.539568345323741,
+          "recall": 0.15557231755610032,
+          "f1": 0.24151053864168617,
+          "roc_auc": 0.8231941706624365,
+          "pr_auc": 0.4092352447215124,
+          "specificity": 0.9785038167938931,
+          "tn": 32046,
+          "fp": 704,
+          "fn": 4478,
+          "tp": 825,
+          "threshold": 0.5
+        }
+      }
+    }
+  },
+  {
+    "experiment_id": "exp-20261226T085914_0000-seed42-full",
+    "timestamp_utc": "2026-12-26T08:59:14+00:00",
+    "random_state": 42,
+    "dataset_sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+    "preprocessing_version": "v1-ZeroToNaN-train-median-StandardScaler",
+    "split": {
+      "n_train": 614,
+      "n_test": 154,
+      "test_size": 0.2,
+      "cv_folds": 5,
+      "stratified": true
+    },
+    "cv_config": {
+      "cv_folds": 5,
+      "stratified": true,
+      "refit_metric": "roc_auc",
+      "class_weight": "balanced"
+    },
+    "artifact_references": {
+      "Logistic Regression": "models/logistic_regression.joblib",
+      "Random Forest": "models/random_forest.joblib",
+      "SVM (RBF)": "models/svm_rbf.joblib"
+    },
+    "fast_mode": false,
+    "environment": {
+      "python": "3.14.4",
+      "scikit-learn": "1.8.0",
+      "pandas": "3.0.3",
+      "numpy": "2.4.4",
+      "joblib": "1.5.3"
+    },
+    "models": {
+      "Logistic Regression": {
+        "file": "logistic_regression.joblib",
+        "best_params": {
+          "C": 0.1
+        },
+        "cv_mean": {
+          "roc_auc": 0.8449944629014396,
+          "recall": 0.7198228128460686,
+          "precision": 0.6514775772491113,
+          "f1": 0.682340495670685,
+          "accuracy": 0.7671064907370384
+        },
+        "cv_std": {
+          "roc_auc": 0.013034589339469911,
+          "recall": 0.04997887116746254,
+          "precision": 0.020257174496562093,
+          "f1": 0.016830561065094295,
+          "accuracy": 0.008102986863564634
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.8103703703703704,
+          "specificity": 0.73,
+          "tn": 73,
+          "fp": 27,
+          "fn": 18,
+          "tp": 36,
+          "threshold": 0.5
+        }
+      },
+      "Random Forest": {
+        "file": "random_forest.joblib",
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "n_estimators": 200
+        },
+        "cv_mean": {
+          "roc_auc": 0.8402768549280177,
+          "recall": 0.75703211517165,
+          "precision": 0.6583374718268337,
+          "f1": 0.7032688647537327,
+          "accuracy": 0.7768625882980142
+        },
+        "cv_std": {
+          "roc_auc": 0.02485034257664135,
+          "recall": 0.023383082649336275,
+          "precision": 0.037571556164371835,
+          "f1": 0.01964705323535219,
+          "accuracy": 0.021049704968583265
+        },
+        "test_metrics": {
+          "accuracy": 0.7272727272727273,
+          "precision": 0.5882352941176471,
+          "recall": 0.7407407407407407,
+          "f1": 0.6557377049180327,
+          "roc_auc": 0.8183333333333334,
+          "specificity": 0.72,
+          "tn": 72,
+          "fp": 28,
+          "fn": 14,
+          "tp": 40,
+          "threshold": 0.5
+        }
+      },
+      "SVM (RBF)": {
+        "file": "svm_rbf.joblib",
+        "best_params": {
+          "C": 1,
+          "gamma": 0.01
+        },
+        "cv_mean": {
+          "roc_auc": 0.8492704872646734,
+          "recall": 0.5934662236987818,
+          "precision": 0.7330606076000813,
+          "f1": 0.6530312800497766,
+          "accuracy": 0.7800879648140744
+        },
+        "cv_std": {
+          "roc_auc": 0.009523179336074265,
+          "recall": 0.03450532167643623,
+          "precision": 0.06190824113177379,
+          "f1": 0.017243322078813923,
+          "accuracy": 0.01763451327046173
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "roc_auc": 0.8096296296296296,
+          "specificity": 0.82,
+          "tn": 82,
+          "fp": 18,
+          "fn": 27,
+          "tp": 27,
+          "threshold": 0.5
+        }
+      }
+    }
+  },
+  {
+    "experiment_id": "exp-20261226T085914+0000-seed42-full",
+    "timestamp_utc": "2026-12-26T08:59:14+00:00",
+    "random_state": 42,
+    "dataset_sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+    "preprocessing_version": "v1-ZeroToNaN-train-median-StandardScaler",
+    "split": {
+      "n_train": 614,
+      "n_test": 154,
+      "test_size": 0.2,
+      "cv_folds": 5,
+      "stratified": true
+    },
+    "cv_config": {
+      "cv_folds": 5,
+      "stratified": true,
+      "refit_metric": "roc_auc",
+      "class_weight": "balanced"
+    },
+    "artifact_references": {
+      "Logistic Regression": "models/logistic_regression.joblib",
+      "Random Forest": "models/random_forest.joblib",
+      "SVM (RBF)": "models/svm_rbf.joblib"
+    },
+    "fast_mode": false,
+    "environment": {
+      "python": "3.14.4",
+      "scikit-learn": "1.8.0",
+      "pandas": "3.0.3",
+      "numpy": "2.4.4",
+      "joblib": "1.5.3"
+    },
+    "models": {
+      "Logistic Regression": {
+        "file": "logistic_regression.joblib",
+        "best_params": {
+          "C": 0.1
+        },
+        "cv_mean": {
+          "roc_auc": 0.8449944629014396,
+          "recall": 0.7198228128460686,
+          "precision": 0.6514775772491113,
+          "f1": 0.682340495670685,
+          "accuracy": 0.7671064907370384
+        },
+        "cv_std": {
+          "roc_auc": 0.013034589339469911,
+          "recall": 0.04997887116746254,
+          "precision": 0.020257174496562093,
+          "f1": 0.016830561065094295,
+          "accuracy": 0.008102986863564634
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.8103703703703704,
+          "specificity": 0.73,
+          "tn": 73,
+          "fp": 27,
+          "fn": 18,
+          "tp": 36,
+          "threshold": 0.5
+        }
+      },
+      "Random Forest": {
+        "file": "random_forest.joblib",
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "n_estimators": 200
+        },
+        "cv_mean": {
+          "roc_auc": 0.8402768549280177,
+          "recall": 0.75703211517165,
+          "precision": 0.6583374718268337,
+          "f1": 0.7032688647537327,
+          "accuracy": 0.7768625882980142
+        },
+        "cv_std": {
+          "roc_auc": 0.02485034257664135,
+          "recall": 0.023383082649336275,
+          "precision": 0.037571556164371835,
+          "f1": 0.01964705323535219,
+          "accuracy": 0.021049704968583265
+        },
+        "test_metrics": {
+          "accuracy": 0.7272727272727273,
+          "precision": 0.5882352941176471,
+          "recall": 0.7407407407407407,
+          "f1": 0.6557377049180327,
+          "roc_auc": 0.8183333333333334,
+          "specificity": 0.72,
+          "tn": 72,
+          "fp": 28,
+          "fn": 14,
+          "tp": 40,
+          "threshold": 0.5
+        }
+      },
+      "SVM (RBF)": {
+        "file": "svm_rbf.joblib",
+        "best_params": {
+          "C": 1,
+          "gamma": 0.01
+        },
+        "cv_mean": {
+          "roc_auc": 0.8492704872646734,
+          "recall": 0.5934662236987818,
+          "precision": 0.7330606076000813,
+          "f1": 0.6530312800497766,
+          "accuracy": 0.7800879648140744
+        },
+        "cv_std": {
+          "roc_auc": 0.009523179336074265,
+          "recall": 0.03450532167643623,
+          "precision": 0.06190824113177379,
+          "f1": 0.017243322078813923,
+          "accuracy": 0.01763451327046173
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "roc_auc": 0.8096296296296296,
+          "specificity": 0.82,
+          "tn": 82,
+          "fp": 18,
+          "fn": 27,
+          "tp": 27,
+          "threshold": 0.5
+        }
+      }
+    }
+  },
+  {
+    "experiment_id": "exp-20261226T085914+0000-seed42",
+    "timestamp_utc": "2026-12-26T08:59:14+00:00",
+    "random_state": 42,
+    "dataset_sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+    "split": {
+      "n_train": 614,
+      "n_test": 154,
+      "test_size": 0.2,
+      "cv_folds": 5
+    },
+    "fast_mode": false,
+    "environment": {
+      "python": "3.14.4",
+      "scikit-learn": "1.8.0",
+      "pandas": "3.0.3",
+      "numpy": "2.4.4",
+      "joblib": "1.5.3"
+    },
+    "models": {
+      "Logistic Regression": {
+        "file": "logistic_regression.joblib",
+        "best_params": {
+          "C": 0.1
+        },
+        "cv_mean": {
+          "roc_auc": 0.8449944629014396,
+          "recall": 0.7198228128460686,
+          "precision": 0.6514775772491113,
+          "f1": 0.682340495670685,
+          "accuracy": 0.7671064907370384
+        },
+        "cv_std": {
+          "roc_auc": 0.013034589339469911,
+          "recall": 0.04997887116746254,
+          "precision": 0.020257174496562093,
+          "f1": 0.016830561065094295,
+          "accuracy": 0.008102986863564634
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.8103703703703704,
+          "specificity": 0.73,
+          "tn": 73,
+          "fp": 27,
+          "fn": 18,
+          "tp": 36,
+          "threshold": 0.5
+        }
+      },
+      "Random Forest": {
+        "file": "random_forest.joblib",
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "n_estimators": 200
+        },
+        "cv_mean": {
+          "roc_auc": 0.8402768549280177,
+          "recall": 0.75703211517165,
+          "precision": 0.6583374718268337,
+          "f1": 0.7032688647537327,
+          "accuracy": 0.7768625882980142
+        },
+        "cv_std": {
+          "roc_auc": 0.02485034257664135,
+          "recall": 0.023383082649336275,
+          "precision": 0.037571556164371835,
+          "f1": 0.01964705323535219,
+          "accuracy": 0.021049704968583265
+        },
+        "test_metrics": {
+          "accuracy": 0.7272727272727273,
+          "precision": 0.5882352941176471,
+          "recall": 0.7407407407407407,
+          "f1": 0.6557377049180327,
+          "roc_auc": 0.8183333333333334,
+          "specificity": 0.72,
+          "tn": 72,
+          "fp": 28,
+          "fn": 14,
+          "tp": 40,
+          "threshold": 0.5
+        }
+      },
+      "SVM (RBF)": {
+        "file": "svm_rbf.joblib",
+        "best_params": {
+          "C": 1,
+          "gamma": 0.01
+        },
+        "cv_mean": {
+          "roc_auc": 0.8492704872646734,
+          "recall": 0.5934662236987818,
+          "precision": 0.7330606076000813,
+          "f1": 0.6530312800497766,
+          "accuracy": 0.7800879648140744
+        },
+        "cv_std": {
+          "roc_auc": 0.009523179336074265,
+          "recall": 0.03450532167643623,
+          "precision": 0.06190824113177379,
+          "f1": 0.017243322078813923,
+          "accuracy": 0.01763451327046173
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "roc_auc": 0.8096296296296296,
+          "specificity": 0.82,
+          "tn": 82,
+          "fp": 18,
+          "fn": 27,
+          "tp": 27,
+          "threshold": 0.5
+        }
+      }
+    },
+    "preprocessing_version": "v1-ZeroToNaN-train-median-StandardScaler",
+    "cv_config": {
+      "cv_folds": 5,
+      "stratified": true,
+      "refit_metric": "roc_auc",
+      "class_weight": "balanced"
+    },
+    "artifact_references": {
+      "Logistic Regression": "models/logistic_regression.joblib",
+      "Random Forest": "models/random_forest.joblib",
+      "SVM (RBF)": "models/svm_rbf.joblib"
+    }
+  },
+  {
+    "experiment_id": "exp-20261226T083406+0000-seed42",
+    "timestamp_utc": "2026-12-26T08:34:06+00:00",
+    "random_state": 42,
+    "dataset_sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+    "split": {
+      "n_train": 614,
+      "n_test": 154,
+      "test_size": 0.2,
+      "cv_folds": 5
+    },
+    "fast_mode": false,
+    "environment": {
+      "python": "3.14.4",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "joblib": "1.6.0"
+    },
+    "models": {
+      "Logistic Regression": {
+        "file": "logistic_regression.joblib",
+        "best_params": {
+          "C": 0.1
+        },
+        "cv_mean": {
+          "roc_auc": 0.8449944629014396,
+          "recall": 0.7198228128460686,
+          "precision": 0.6514775772491113,
+          "f1": 0.682340495670685,
+          "accuracy": 0.7671064907370384
+        },
+        "cv_std": {
+          "roc_auc": 0.013034589339469911,
+          "recall": 0.04997887116746254,
+          "precision": 0.020257174496562093,
+          "f1": 0.016830561065094295,
+          "accuracy": 0.008102986863564634
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.8103703703703704,
+          "specificity": 0.73,
+          "tn": 73,
+          "fp": 27,
+          "fn": 18,
+          "tp": 36,
+          "threshold": 0.5
+        }
+      },
+      "Random Forest": {
+        "file": "random_forest.joblib",
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "n_estimators": 200
+        },
+        "cv_mean": {
+          "roc_auc": 0.8380578626799557,
+          "recall": 0.7802879291251384,
+          "precision": 0.6405643980080071,
+          "f1": 0.7029718636402668,
+          "accuracy": 0.7703585232573638
+        },
+        "cv_std": {
+          "roc_auc": 0.020840210157760598,
+          "recall": 0.03210829727472005,
+          "precision": 0.014939545139599776,
+          "f1": 0.010244843998424314,
+          "accuracy": 0.00792450324947621
+        },
+        "test_metrics": {
+          "accuracy": 0.7337662337662337,
+          "precision": 0.5942028985507246,
+          "recall": 0.7592592592592593,
+          "f1": 0.6666666666666666,
+          "roc_auc": 0.812037037037037,
+          "specificity": 0.72,
+          "tn": 72,
+          "fp": 28,
+          "fn": 13,
+          "tp": 41,
+          "threshold": 0.5
+        }
+      },
+      "SVM (RBF)": {
+        "file": "svm_rbf.joblib",
+        "best_params": {
+          "C": 1,
+          "gamma": 0.01
+        },
+        "cv_mean": {
+          "roc_auc": 0.8492704872646734,
+          "recall": 0.5934662236987818,
+          "precision": 0.7330606076000813,
+          "f1": 0.6530312800497766,
+          "accuracy": 0.7800879648140744
+        },
+        "cv_std": {
+          "roc_auc": 0.009523179336074265,
+          "recall": 0.03450532167643623,
+          "precision": 0.06190824113177379,
+          "f1": 0.017243322078813923,
+          "accuracy": 0.01763451327046173
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "roc_auc": 0.8096296296296296,
+          "specificity": 0.82,
+          "tn": 82,
+          "fp": 18,
+          "fn": 27,
+          "tp": 27,
+          "threshold": 0.5
+        }
+      }
+    },
+    "preprocessing_version": "v1-ZeroToNaN-train-median-StandardScaler",
+    "cv_config": {
+      "cv_folds": 5,
+      "stratified": true,
+      "refit_metric": "roc_auc",
+      "class_weight": "balanced"
+    },
+    "artifact_references": {
+      "Logistic Regression": "models/logistic_regression.joblib",
+      "Random Forest": "models/random_forest.joblib",
+      "SVM (RBF)": "models/svm_rbf.joblib"
+    }
+  },
+  {
+    "experiment_id": "exp-20261201T094009+0000-seed42",
+    "timestamp_utc": "2026-12-01T09:40:09+00:00",
+    "random_state": 42,
+    "dataset_sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+    "split": {
+      "n_train": 614,
+      "n_test": 154,
+      "test_size": 0.2,
+      "cv_folds": 5
+    },
+    "fast_mode": false,
+    "environment": {
+      "python": "3.14.4",
+      "scikit-learn": "1.8.0",
+      "pandas": "3.0.3",
+      "numpy": "2.4.4",
+      "joblib": "1.5.3"
+    },
+    "models": {
+      "Logistic Regression": {
+        "file": "logistic_regression.joblib",
+        "best_params": {
+          "C": 0.1
+        },
+        "cv_mean": {
+          "roc_auc": 0.8449944629014396,
+          "recall": 0.7198228128460686,
+          "precision": 0.6514775772491113,
+          "f1": 0.682340495670685,
+          "accuracy": 0.7671064907370384
+        },
+        "cv_std": {
+          "roc_auc": 0.013034589339469911,
+          "recall": 0.04997887116746254,
+          "precision": 0.020257174496562093,
+          "f1": 0.016830561065094295,
+          "accuracy": 0.008102986863564634
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.8103703703703704,
+          "specificity": 0.73,
+          "tn": 73,
+          "fp": 27,
+          "fn": 18,
+          "tp": 36,
+          "threshold": 0.5
+        }
+      },
+      "Random Forest": {
+        "file": "random_forest.joblib",
+        "best_params": {
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "n_estimators": 200
+        },
+        "cv_mean": {
+          "roc_auc": 0.8402768549280177,
+          "recall": 0.75703211517165,
+          "precision": 0.6583374718268337,
+          "f1": 0.7032688647537327,
+          "accuracy": 0.7768625882980142
+        },
+        "cv_std": {
+          "roc_auc": 0.02485034257664135,
+          "recall": 0.023383082649336275,
+          "precision": 0.037571556164371835,
+          "f1": 0.01964705323535219,
+          "accuracy": 0.021049704968583265
+        },
+        "test_metrics": {
+          "accuracy": 0.7272727272727273,
+          "precision": 0.5882352941176471,
+          "recall": 0.7407407407407407,
+          "f1": 0.6557377049180327,
+          "roc_auc": 0.8183333333333334,
+          "specificity": 0.72,
+          "tn": 72,
+          "fp": 28,
+          "fn": 14,
+          "tp": 40,
+          "threshold": 0.5
+        }
+      },
+      "SVM (RBF)": {
+        "file": "svm_rbf.joblib",
+        "best_params": {
+          "C": 1,
+          "gamma": 0.01
+        },
+        "cv_mean": {
+          "roc_auc": 0.8492704872646734,
+          "recall": 0.5934662236987818,
+          "precision": 0.7330606076000813,
+          "f1": 0.6530312800497766,
+          "accuracy": 0.7800879648140744
+        },
+        "cv_std": {
+          "roc_auc": 0.009523179336074265,
+          "recall": 0.03450532167643623,
+          "precision": 0.06190824113177379,
+          "f1": 0.017243322078813923,
+          "accuracy": 0.01763451327046173
+        },
+        "test_metrics": {
+          "accuracy": 0.7077922077922078,
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "roc_auc": 0.8096296296296296,
+          "specificity": 0.82,
+          "tn": 82,
+          "fp": 18,
+          "fn": 27,
+          "tp": 27,
+          "threshold": 0.5
+        }
+      }
+    },
+    "preprocessing_version": "v1-ZeroToNaN-train-median-StandardScaler",
+    "cv_config": {
+      "cv_folds": 5,
+      "stratified": true,
+      "refit_metric": "roc_auc",
+      "class_weight": "balanced"
+    },
+    "artifact_references": {
+      "Logistic Regression": "models/logistic_regression.joblib",
+      "Random Forest": "models/random_forest.joblib",
+      "SVM (RBF)": "models/svm_rbf.joblib"
+    }
+  }
+]

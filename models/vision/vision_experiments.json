@@ -1,0 +1,791 @@
+[
+  {
+    "experiment_id": "vis-20261227T164036+0000-seed42",
+    "status": "ready",
+    "trained_at_utc": "2026-12-27T16:40:36+00:00",
+    "dataset_sha256": "b2a3479695922e62c83c94a1a9ef669b4b6d68cc26a1d7090ebedecdd7dd79a5",
+    "architecture": "EfficientNet-B0",
+    "backbone_weights": "IMAGENET1K_V1 (transfer learning)",
+    "image_size": 160,
+    "augmentation": [
+      "RandomHorizontalFlip(0.5)",
+      "RandomVerticalFlip(0.2)",
+      "RandomRotation(15)"
+    ],
+    "optimizer": "AdamW(lr=0.0003, weight_decay=1e-4) + CosineAnnealingLR",
+    "checkpoint_path": "C:\\Users\\hp\\Downloads\\Shivansh_diapredict\\Shivansh_diapredict\\models\\vision\\efficientnet_b0_aptos.pt",
+    "model_version": "efficientnet_b0-aptos-ep2",
+    "seed": 42,
+    "cpu_lite": true,
+    "smoke_test": false,
+    "device": "cpu",
+    "early_stopped": false,
+    "hyperparameters": {
+      "epochs": 2,
+      "batch_size": 16,
+      "lr": 0.0003,
+      "patience": 3
+    },
+    "training_duration_sec": 54.29,
+    "best_epoch": 2,
+    "best_val_qwk": 0.7422,
+    "splits": {
+      "train": 400,
+      "val": 150,
+      "test": 150
+    },
+    "image_dimensions": {
+      "inspected": 50,
+      "corrupt": 0,
+      "width_min": 819,
+      "width_max": 4288,
+      "height_min": 614,
+      "height_max": 2848
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.4363,
+        "val_loss": 1.2159,
+        "val_accuracy": 0.5867,
+        "val_qwk": 0.6676,
+        "elapsed_sec": 29.68
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.0575,
+        "val_loss": 1.1459,
+        "val_accuracy": 0.6467,
+        "val_qwk": 0.7422,
+        "elapsed_sec": 54.24
+      }
+    ],
+    "environment": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.4",
+      "torch": "2.14.0+cpu"
+    },
+    "val_metrics": {
+      "n_samples": 150,
+      "accuracy": 0.6466666666666666,
+      "balanced_accuracy": 0.5617316017316017,
+      "macro_precision": 0.46664864864864863,
+      "macro_recall": 0.5617316017316017,
+      "macro_f1": 0.4509289882343996,
+      "quadratic_weighted_kappa": 0.7422274695001967,
+      "ovr_roc_auc": 0.8721127513315444,
+      "confusion_matrix": [
+        [
+          66,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          11,
+          1,
+          1,
+          0
+        ],
+        [
+          3,
+          9,
+          11,
+          18,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          9,
+          0
+        ],
+        [
+          2,
+          2,
+          1,
+          8,
+          0
+        ]
+      ],
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "No DR",
+          "support": 70,
+          "precision": 0.9166666666666666,
+          "recall": 0.9428571428571428,
+          "f1": 0.9295774647887324,
+          "roc_auc": 0.9821428571428572
+        },
+        {
+          "class_id": 1,
+          "class_name": "Mild",
+          "support": 14,
+          "precision": 0.44,
+          "recall": 0.7857142857142857,
+          "f1": 0.5641025641025641,
+          "roc_auc": 0.8965336134453781
+        },
+        {
+          "class_id": 2,
+          "class_name": "Moderate",
+          "support": 42,
+          "precision": 0.7333333333333333,
+          "recall": 0.2619047619047619,
+          "f1": 0.38596491228070173,
+          "roc_auc": 0.8256172839506173
+        },
+        {
+          "class_id": 3,
+          "class_name": "Severe",
+          "support": 11,
+          "precision": 0.24324324324324326,
+          "recall": 0.8181818181818182,
+          "f1": 0.375,
+          "roc_auc": 0.8881621975147154
+        },
+        {
+          "class_id": 4,
+          "class_name": "Proliferative DR",
+          "support": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.768107804604155
+        }
+      ]
+    },
+    "test_metrics": {
+      "n_samples": 150,
+      "accuracy": 0.6066666666666667,
+      "balanced_accuracy": 0.461923076923077,
+      "macro_precision": 0.5479392926761347,
+      "macro_recall": 0.461923076923077,
+      "macro_f1": 0.39300280432355905,
+      "quadratic_weighted_kappa": 0.7805413313825896,
+      "ovr_roc_auc": 0.8631302057358395,
+      "confusion_matrix": [
+        [
+          72,
+          5,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          5,
+          7,
+          1,
+          0
+        ],
+        [
+          2,
+          14,
+          5,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          8,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          4,
+          1
+        ]
+      ],
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "No DR",
+          "support": 78,
+          "precision": 0.9473684210526315,
+          "recall": 0.9230769230769231,
+          "f1": 0.935064935064935,
+          "roc_auc": 0.9793447293447293
+        },
+        {
+          "class_id": 1,
+          "class_name": "Mild",
+          "support": 15,
+          "precision": 0.18518518518518517,
+          "recall": 0.3333333333333333,
+          "f1": 0.23809523809523808,
+          "roc_auc": 0.7911111111111111
+        },
+        {
+          "class_id": 2,
+          "class_name": "Moderate",
+          "support": 39,
+          "precision": 0.35714285714285715,
+          "recall": 0.1282051282051282,
+          "f1": 0.18867924528301888,
+          "roc_auc": 0.811965811965812
+        },
+        {
+          "class_id": 3,
+          "class_name": "Severe",
+          "support": 10,
+          "precision": 0.25,
+          "recall": 0.8,
+          "f1": 0.38095238095238093,
+          "roc_auc": 0.9092857142857143
+        },
+        {
+          "class_id": 4,
+          "class_name": "Proliferative DR",
+          "support": 8,
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222222222222222,
+          "roc_auc": 0.823943661971831
+        }
+      ]
+    }
+  },
+  {
+    "experiment_id": "vis-20261227T162605+0000-seed42",
+    "status": "ready",
+    "trained_at_utc": "2026-12-27T16:26:05+00:00",
+    "dataset_sha256": "b2a3479695922e62c83c94a1a9ef669b4b6d68cc26a1d7090ebedecdd7dd79a5",
+    "architecture": "EfficientNet-B0",
+    "backbone_weights": "IMAGENET1K_V1 (transfer learning)",
+    "image_size": 224,
+    "augmentation": [
+      "RandomHorizontalFlip(0.5)",
+      "RandomVerticalFlip(0.2)",
+      "RandomRotation(15)"
+    ],
+    "optimizer": "AdamW(lr=0.0003, weight_decay=1e-4) + CosineAnnealingLR",
+    "checkpoint_path": "C:\\Users\\hp\\Downloads\\Shivansh_diapredict\\Shivansh_diapredict\\models\\vision\\efficientnet_b0_aptos.pt",
+    "model_version": "efficientnet_b0-aptos-ep3",
+    "seed": 42,
+    "cpu_lite": true,
+    "smoke_test": false,
+    "device": "cpu",
+    "early_stopped": false,
+    "hyperparameters": {
+      "epochs": 5,
+      "batch_size": 16,
+      "lr": 0.0003,
+      "patience": 3
+    },
+    "training_duration_sec": 1557.42,
+    "best_epoch": 3,
+    "best_val_qwk": 0.8088,
+    "splits": {
+      "train": 400,
+      "val": 550,
+      "test": 550
+    },
+    "image_dimensions": {
+      "inspected": 200,
+      "corrupt": 0,
+      "width_min": 640,
+      "width_max": 4288,
+      "height_min": 480,
+      "height_max": 2848
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.4198,
+        "val_loss": 1.1727,
+        "val_accuracy": 0.6873,
+        "val_qwk": 0.7121,
+        "elapsed_sec": 95.19
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.0021,
+        "val_loss": 1.0472,
+        "val_accuracy": 0.6964,
+        "val_qwk": 0.7878,
+        "elapsed_sec": 195.75
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.7867,
+        "val_loss": 1.0504,
+        "val_accuracy": 0.6873,
+        "val_qwk": 0.8088,
+        "elapsed_sec": 298.63
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.6408,
+        "val_loss": 0.9866,
+        "val_accuracy": 0.7236,
+        "val_qwk": 0.8061,
+        "elapsed_sec": 402.1
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.5631,
+        "val_loss": 0.994,
+        "val_accuracy": 0.7382,
+        "val_qwk": 0.7982,
+        "elapsed_sec": 1557.42
+      }
+    ],
+    "environment": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.4",
+      "torch": "2.14.0+cpu"
+    },
+    "val_metrics": {
+      "n_samples": 550,
+      "accuracy": 0.6872727272727273,
+      "balanced_accuracy": 0.5774902753013199,
+      "macro_precision": 0.5460448916408669,
+      "macro_recall": 0.5774902753013199,
+      "macro_f1": 0.5168784252861723,
+      "quadratic_weighted_kappa": 0.8087530788773608,
+      "ovr_roc_auc": 0.8995936198454281,
+      "confusion_matrix": [
+        [
+          267,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          6,
+          33,
+          8,
+          6,
+          3
+        ],
+        [
+          10,
+          16,
+          44,
+          53,
+          27
+        ],
+        [
+          0,
+          1,
+          5,
+          21,
+          2
+        ],
+        [
+          2,
+          2,
+          5,
+          22,
+          13
+        ]
+      ],
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "No DR",
+          "support": 271,
+          "precision": 0.9368421052631579,
+          "recall": 0.985239852398524,
+          "f1": 0.960431654676259,
+          "roc_auc": 0.9917734661217581
+        },
+        {
+          "class_id": 1,
+          "class_name": "Mild",
+          "support": 56,
+          "precision": 0.6111111111111112,
+          "recall": 0.5892857142857143,
+          "f1": 0.6,
+          "roc_auc": 0.8878325621746674
+        },
+        {
+          "class_id": 2,
+          "class_name": "Moderate",
+          "support": 150,
+          "precision": 0.6875,
+          "recall": 0.29333333333333333,
+          "f1": 0.411214953271028,
+          "roc_auc": 0.8810666666666667
+        },
+        {
+          "class_id": 3,
+          "class_name": "Severe",
+          "support": 29,
+          "precision": 0.20588235294117646,
+          "recall": 0.7241379310344828,
+          "f1": 0.32061068702290074,
+          "roc_auc": 0.8957574955324641
+        },
+        {
+          "class_id": 4,
+          "class_name": "Proliferative DR",
+          "support": 44,
+          "precision": 0.28888888888888886,
+          "recall": 0.29545454545454547,
+          "f1": 0.29213483146067415,
+          "roc_auc": 0.8415379087315846
+        }
+      ]
+    },
+    "test_metrics": {
+      "n_samples": 550,
+      "accuracy": 0.6527272727272727,
+      "balanced_accuracy": 0.5146124756187105,
+      "macro_precision": 0.48275502098438877,
+      "macro_recall": 0.5146124756187105,
+      "macro_f1": 0.46568149774952533,
+      "quadratic_weighted_kappa": 0.7813226497566312,
+      "ovr_roc_auc": 0.8792745836921849,
+      "confusion_matrix": [
+        [
+          260,
+          8,
+          2,
+          0,
+          1
+        ],
+        [
+          11,
+          20,
+          14,
+          5,
+          6
+        ],
+        [
+          5,
+          17,
+          46,
+          50,
+          32
+        ],
+        [
+          1,
+          0,
+          3,
+          17,
+          8
+        ],
+        [
+          0,
+          7,
+          7,
+          14,
+          16
+        ]
+      ],
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "No DR",
+          "support": 271,
+          "precision": 0.9386281588447654,
+          "recall": 0.959409594095941,
+          "f1": 0.948905109489051,
+          "roc_auc": 0.987012128185798
+        },
+        {
+          "class_id": 1,
+          "class_name": "Mild",
+          "support": 56,
+          "precision": 0.38461538461538464,
+          "recall": 0.35714285714285715,
+          "f1": 0.37037037037037035,
+          "roc_auc": 0.8299233661075768
+        },
+        {
+          "class_id": 2,
+          "class_name": "Moderate",
+          "support": 150,
+          "precision": 0.6388888888888888,
+          "recall": 0.30666666666666664,
+          "f1": 0.4144144144144144,
+          "roc_auc": 0.8832166666666666
+        },
+        {
+          "class_id": 3,
+          "class_name": "Severe",
+          "support": 29,
+          "precision": 0.19767441860465115,
+          "recall": 0.5862068965517241,
+          "f1": 0.2956521739130435,
+          "roc_auc": 0.8744456946191012
+        },
+        {
+          "class_id": 4,
+          "class_name": "Proliferative DR",
+          "support": 44,
+          "precision": 0.25396825396825395,
+          "recall": 0.36363636363636365,
+          "f1": 0.29906542056074764,
+          "roc_auc": 0.8217750628817821
+        }
+      ]
+    }
+  },
+  {
+    "experiment_id": "vis-20261227T155417+0000-seed42",
+    "status": "ready",
+    "trained_at_utc": "2026-12-27T15:54:17+00:00",
+    "dataset_sha256": "b2a3479695922e62c83c94a1a9ef669b4b6d68cc26a1d7090ebedecdd7dd79a5",
+    "architecture": "EfficientNet-B0",
+    "backbone_weights": "IMAGENET1K_V1 (transfer learning)",
+    "image_size": 224,
+    "augmentation": [
+      "RandomHorizontalFlip(0.5)",
+      "RandomVerticalFlip(0.2)",
+      "RandomRotation(15)"
+    ],
+    "optimizer": "AdamW(lr=0.0003, weight_decay=1e-4) + CosineAnnealingLR",
+    "checkpoint_path": "C:\\Users\\hp\\Downloads\\Shivansh_diapredict\\Shivansh_diapredict\\models\\vision\\efficientnet_b0_aptos.pt",
+    "model_version": "efficientnet_b0-aptos-ep2",
+    "seed": 42,
+    "cpu_lite": false,
+    "smoke_test": true,
+    "device": "cpu",
+    "early_stopped": false,
+    "hyperparameters": {
+      "epochs": 2,
+      "batch_size": 8,
+      "lr": 0.0003,
+      "patience": 3
+    },
+    "training_duration_sec": 20.81,
+    "best_epoch": 2,
+    "best_val_qwk": 0.4211,
+    "splits": {
+      "train": 60,
+      "val": 20,
+      "test": 20
+    },
+    "image_dimensions": {
+      "inspected": 200,
+      "corrupt": 0,
+      "width_min": 640,
+      "width_max": 4288,
+      "height_min": 480,
+      "height_max": 2848
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.6021,
+        "val_loss": 1.5592,
+        "val_accuracy": 0.2,
+        "val_qwk": 0.0561,
+        "elapsed_sec": 10.37
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.3307,
+        "val_loss": 1.4909,
+        "val_accuracy": 0.25,
+        "val_qwk": 0.4211,
+        "elapsed_sec": 20.77
+      }
+    ],
+    "environment": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.4",
+      "torch": "2.14.0+cpu"
+    },
+    "val_metrics": {
+      "n_samples": 20,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.25,
+      "macro_precision": 0.1388888888888889,
+      "macro_recall": 0.25,
+      "macro_f1": 0.17307692307692307,
+      "quadratic_weighted_kappa": 0.42105263157894735,
+      "ovr_roc_auc": 0.628125,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          1
+        ]
+      ],
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "No DR",
+          "support": 4,
+          "precision": 0.4444444444444444,
+          "recall": 1.0,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.984375
+        },
+        {
+          "class_id": 1,
+          "class_name": "Mild",
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.75
+        },
+        {
+          "class_id": 2,
+          "class_name": "Moderate",
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.328125
+        },
+        {
+          "class_id": 3,
+          "class_name": "Severe",
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.609375
+        },
+        {
+          "class_id": 4,
+          "class_name": "Proliferative DR",
+          "support": 4,
+          "precision": 0.25,
+          "recall": 0.25,
+          "f1": 0.25,
+          "roc_auc": 0.46875
+        }
+      ]
+    },
+    "test_metrics": {
+      "n_samples": 20,
+      "accuracy": 0.3,
+      "balanced_accuracy": 0.3,
+      "macro_precision": 0.18888888888888888,
+      "macro_recall": 0.3,
+      "macro_f1": 0.2230769230769231,
+      "quadratic_weighted_kappa": 0.6105263157894737,
+      "ovr_roc_auc": 0.6875,
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          1
+        ]
+      ],
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "No DR",
+          "support": 4,
+          "precision": 0.4444444444444444,
+          "recall": 1.0,
+          "f1": 0.6153846153846154,
+          "roc_auc": 1.0
+        },
+        {
+          "class_id": 1,
+          "class_name": "Mild",
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.546875
+        },
+        {
+          "class_id": 2,
+          "class_name": "Moderate",
+          "support": 4,
+          "precision": 0.25,
+          "recall": 0.25,
+          "f1": 0.25,
+          "roc_auc": 0.546875
+        },
+        {
+          "class_id": 3,
+          "class_name": "Severe",
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.640625
+        },
+        {
+          "class_id": 4,
+          "class_name": "Proliferative DR",
+          "support": 4,
+          "precision": 0.25,
+          "recall": 0.25,
+          "f1": 0.25,
+          "roc_auc": 0.703125
+        }
+      ]
+    }
+  }
+]

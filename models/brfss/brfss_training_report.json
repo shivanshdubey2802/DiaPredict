@@ -1,0 +1,182 @@
+{
+  "trained_at_utc": "2027-01-01T11:42:08+00:00",
+  "dataset_name": "CDC BRFSS 2015 Diabetes Binary (LLCP2015.XPT)",
+  "dataset_id": "ds-4b702ecd2e80",
+  "source_file": "data/brfss2015_diabetes_binary.csv",
+  "xpt_sha256": "bfe9e62977cfc5183e51c3e8bdb5193510995cc3c21b225e568f537ad300b1b9",
+  "dataset_sha256": "4b702ecd2e80e431148cf29f12158928a2b401e97a65ddb7293ad5e6dc1a6f60",
+  "random_state": 42,
+  "test_size": 0.15,
+  "val_size": 0.15,
+  "cv_folds": 3,
+  "fast_mode": false,
+  "n_train": 177574,
+  "n_val": 38053,
+  "n_test": 38053,
+  "split_meta": {
+    "strategy": "Stratified 70/15/15 Group Split (20-fold StratifiedGroupKFold grouped by exact feature-row hash)",
+    "seed": 42,
+    "n_unique_feature_groups": 227908,
+    "cross_split_group_overlap": 0
+  },
+  "features": [
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "Smoker",
+    "Stroke",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "AnyHealthcare",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income"
+  ],
+  "target": "Diabetes_binary",
+  "data_quality": {
+    "n_rows": 253680,
+    "n_cols": 22,
+    "duplicate_rows": 24206,
+    "class_counts": {
+      "0": 218334,
+      "1": 35346
+    }
+  },
+  "environment": {
+    "python": "3.14.4",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "models": {
+    "Logistic Regression": {
+      "file": "logistic_regression.joblib",
+      "best_params": {},
+      "train_duration_sec": 0.43,
+      "val_metrics": {
+        "accuracy": 0.7327148976427614,
+        "precision": 0.31314759382915036,
+        "recall": 0.7695209354960393,
+        "f1": 0.44514756423544816,
+        "roc_auc": 0.8230535656715733,
+        "pr_auc": 0.4062392680747662,
+        "specificity": 0.7267564349180178,
+        "tn": 23802,
+        "fp": 8949,
+        "fn": 1222,
+        "tp": 4080,
+        "threshold": 0.5
+      },
+      "cv_mean": {
+        "roc_auc": 0.8230535656715733
+      },
+      "cv_std": {
+        "roc_auc": 0.0
+      },
+      "test_metrics": {
+        "accuracy": 0.7305074501353376,
+        "precision": 0.3114529393847091,
+        "recall": 0.7712615500660004,
+        "f1": 0.44372118253322484,
+        "roc_auc": 0.8235859811456283,
+        "pr_auc": 0.40868775365958193,
+        "specificity": 0.7239083969465648,
+        "tn": 23708,
+        "fp": 9042,
+        "fn": 1213,
+        "tp": 4090,
+        "threshold": 0.5
+      }
+    },
+    "Random Forest": {
+      "file": "random_forest.joblib",
+      "best_params": {},
+      "train_duration_sec": 4.51,
+      "val_metrics": {
+        "accuracy": 0.7336872257115077,
+        "precision": 0.3154598227925451,
+        "recall": 0.7789513391173142,
+        "f1": 0.4490594759160596,
+        "roc_auc": 0.8292830425005034,
+        "pr_auc": 0.4291135513341594,
+        "specificity": 0.726359500473268,
+        "tn": 23789,
+        "fp": 8962,
+        "fn": 1172,
+        "tp": 4130,
+        "threshold": 0.5
+      },
+      "cv_mean": {
+        "roc_auc": 0.8292830425005034
+      },
+      "cv_std": {
+        "roc_auc": 0.0
+      },
+      "test_metrics": {
+        "accuracy": 0.7314534990670907,
+        "precision": 0.3130229727673817,
+        "recall": 0.7759758627192156,
+        "f1": 0.44609463927584153,
+        "roc_auc": 0.8270347102964907,
+        "pr_auc": 0.4252465384873012,
+        "specificity": 0.7242442748091603,
+        "tn": 23719,
+        "fp": 9031,
+        "fn": 1188,
+        "tp": 4115,
+        "threshold": 0.5
+      }
+    },
+    "SVM (Calibrated Linear)": {
+      "file": "svm_linear_calibrated.joblib",
+      "best_params": {},
+      "train_duration_sec": 3.61,
+      "val_metrics": {
+        "accuracy": 0.8637426746905632,
+        "precision": 0.5373801916932908,
+        "recall": 0.15861938890984534,
+        "f1": 0.24493956604048348,
+        "roc_auc": 0.822795707436682,
+        "pr_auc": 0.407183490029948,
+        "specificity": 0.97789380476932,
+        "tn": 32027,
+        "fp": 724,
+        "fn": 4461,
+        "tp": 841,
+        "threshold": 0.5
+      },
+      "cv_mean": {
+        "roc_auc": 0.822795707436682
+      },
+      "cv_std": {
+        "roc_auc": 0.0
+      },
+      "test_metrics": {
+        "accuracy": 0.8638215121015426,
+        "precision": 0.539568345323741,
+        "recall": 0.15557231755610032,
+        "f1": 0.24151053864168617,
+        "roc_auc": 0.8231941706624365,
+        "pr_auc": 0.4092352447215124,
+        "specificity": 0.9785038167938931,
+        "tn": 32046,
+        "fp": 704,
+        "fn": 4478,
+        "tp": 825,
+        "threshold": 0.5
+      }
+    }
+  },
+  "total_duration_sec": 8.66
+}

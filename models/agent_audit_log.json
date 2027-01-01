@@ -1,0 +1,6724 @@
+[
+  {
+    "audit_id": "agt-b256cc4bae",
+    "timestamp_utc": "2027-01-01T13:46:30+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 55.35
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 53.82
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.95
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-e549892d4d",
+    "timestamp_utc": "2026-12-31T14:50:58+00:00",
+    "query": "Generate a research report on the active dataset and models.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 13.01
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.14
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 8.51
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 232.12
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 194.82
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.75
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 6.71
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 298.53
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.06
+      }
+    ],
+    "concise_result": "9/9 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-3484dc81a9",
+    "timestamp_utc": "2026-12-31T14:50:08+00:00",
+    "query": "Compare Logistic Regression, Random Forest, and SVM on the active dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 11.77
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 37.89
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 10.95
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 226.3
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 231.79
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.97
+      }
+    ],
+    "concise_result": "6/6 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-6c5e74e858",
+    "timestamp_utc": "2026-12-31T14:44:02+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 2.75,
+        "error": "test_invalid_tool_error_trace_recorded.<locals>.bad_arg_tool() missing 1 required positional argument: 'required_param'"
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0,
+        "error": "Tool 'generate_structured_report' is not registered."
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.87
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-9eb7d6ec32",
+    "timestamp_utc": "2026-12-31T14:44:01+00:00",
+    "query": "Generate a report of the latest experiment",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 8.44
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 8.89
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.79
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-5caefc2fa0",
+    "timestamp_utc": "2026-12-31T14:44:01+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 54.24,
+        "error": "Tool 'compile_experiment_summary' timed out after 0.05s."
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0,
+        "error": "Tool 'generate_structured_report' is not registered."
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.55
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-07e4625f99",
+    "timestamp_utc": "2026-12-31T14:43:59+00:00",
+    "query": "Compare historical experiments and suggest next experiments.",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Research Experiment Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 349.97
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 305.57
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.28
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "list_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 8.81
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "compare_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 15.26
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "suggest_next_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 7.2
+      }
+    ],
+    "concise_result": "6/6 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-2e083d69c2",
+    "timestamp_utc": "2026-12-31T14:43:52+00:00",
+    "query": "Explain an individual patient prediction and what-if sensitivity.",
+    "selected_agents": [
+      "Explainability Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 6475.8
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 282.84
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "explain_individual_prediction",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 281.51
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a33a530f25",
+    "timestamp_utc": "2026-12-31T14:43:37+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 14.71
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 49.19
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 10.22
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 270.14
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 291.64
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.9
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 13759.6
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 82.7
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.81
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 76.71
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.22
+      }
+    ],
+    "concise_result": "11/11 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-7cc162bae4",
+    "timestamp_utc": "2026-12-31T14:43:36+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 1.54,
+        "error": "Simulated tool failure"
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0,
+        "error": "Tool 'generate_structured_report' is not registered."
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.7
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-863e3bc8a5",
+    "timestamp_utc": "2026-12-31T14:43:36+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-47fabd1c6a",
+    "timestamp_utc": "2026-12-31T14:43:35+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-c8daebdab8",
+    "timestamp_utc": "2026-12-31T14:43:35+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 6.64
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 296.55
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.95
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-82c72b52ee",
+    "timestamp_utc": "2026-12-31T14:43:33+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 239.8
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 267.56
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4.2
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 475.16
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 5.38
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-3e329f0b8f",
+    "timestamp_utc": "2026-12-31T14:43:33+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 15.81
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 55.04
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 10.46
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-e7a1012c3e",
+    "timestamp_utc": "2026-12-31T14:43:32+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 372.23
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 308.14
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.97
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-cf5dda6886",
+    "timestamp_utc": "2026-12-31T14:43:31+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "failed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 2.3,
+        "error": "No active dataset is loaded. Upload a CSV or load the sample dataset in Dataset Explorer."
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 2.54,
+        "error": "No active dataset is loaded. Upload a CSV or load the sample dataset in Dataset Explorer."
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.57,
+        "error": "No active dataset is loaded. Upload a CSV or load the sample dataset in Dataset Explorer."
+      }
+    ],
+    "concise_result": "0/3 tools succeeded (failed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-286afbc8d0",
+    "timestamp_utc": "2026-12-27T16:58:36+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 327.4
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 793.29
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 14.03
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 786.64
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 349.35
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.67
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 25022.13,
+        "error": "Tool 'get_feature_importance' timed out after 25.0s."
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2585.84
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 31.72
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2170.27
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.24
+      }
+    ],
+    "concise_result": "10/11 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-1ae40da8fd",
+    "timestamp_utc": "2026-12-27T15:10:19+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.3,
+        "error": "test_invalid_tool_error_trace_recorded.<locals>.bad_arg_tool() missing 1 required positional argument: 'required_param'"
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0,
+        "error": "Tool 'generate_structured_report' is not registered."
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.31
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-0e216f385e",
+    "timestamp_utc": "2026-12-27T15:10:19+00:00",
+    "query": "Generate a report of the latest experiment",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.05
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.19
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.22
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a2b49fc855",
+    "timestamp_utc": "2026-12-27T15:10:18+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 54.94,
+        "error": "Tool 'compile_experiment_summary' timed out after 0.05s."
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0,
+        "error": "Tool 'generate_structured_report' is not registered."
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.55
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-51f4e02cc2",
+    "timestamp_utc": "2026-12-27T15:10:18+00:00",
+    "query": "Compare historical experiments and suggest next experiments.",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Research Experiment Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 30.9
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 31.55
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.42
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "list_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.32
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "compare_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.54
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "suggest_next_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.03
+      }
+    ],
+    "concise_result": "6/6 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-523f9ca19e",
+    "timestamp_utc": "2026-12-27T15:10:17+00:00",
+    "query": "Explain an individual patient prediction and what-if sensitivity.",
+    "selected_agents": [
+      "Explainability Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1555.56
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 31.34
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "explain_individual_prediction",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 23.07
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-9ff4959912",
+    "timestamp_utc": "2026-12-27T15:10:15+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.3
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 5.78
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.53
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 34.77
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 32.29
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.5
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1593.49
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 36.17
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.49
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 34.98
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.48
+      }
+    ],
+    "concise_result": "11/11 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-f402ac29a2",
+    "timestamp_utc": "2026-12-27T15:10:15+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.56,
+        "error": "Simulated tool failure"
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0,
+        "error": "Tool 'generate_structured_report' is not registered."
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.47
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-c4a7a75a97",
+    "timestamp_utc": "2026-12-27T15:10:15+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-397210691d",
+    "timestamp_utc": "2026-12-27T15:10:15+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-deea98a1a5",
+    "timestamp_utc": "2026-12-27T15:10:14+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.37
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 34.06
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.58
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a2fe89035f",
+    "timestamp_utc": "2026-12-27T15:10:14+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 34.28
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 32.18
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.74
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 271.98
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.5
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-7582207f9c",
+    "timestamp_utc": "2026-12-27T15:10:14+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.29
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 5.61
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.77
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-3cdffa0aa2",
+    "timestamp_utc": "2026-12-27T15:10:14+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 31.79
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 34.02
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.53
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-72091ff9d4",
+    "timestamp_utc": "2026-12-27T15:10:14+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "failed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 1.04,
+        "error": "No active dataset is loaded. Upload a CSV or load the sample dataset in Dataset Explorer."
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.77,
+        "error": "No active dataset is loaded. Upload a CSV or load the sample dataset in Dataset Explorer."
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.45,
+        "error": "No active dataset is loaded. Upload a CSV or load the sample dataset in Dataset Explorer."
+      }
+    ],
+    "concise_result": "0/3 tools succeeded (failed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-942635550d",
+    "timestamp_utc": "2026-12-27T15:06:49+00:00",
+    "query": "Generate a report of the latest experiment",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 7.87
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 2.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.28
+      }
+    ],
+    "concise_result": "2/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-781dec6dfa",
+    "timestamp_utc": "2026-12-27T15:03:20+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 7632.11
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 25194.12
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 473.48
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 15.7
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 15.34
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 32.25
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 78.84
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 94.96
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 379.22
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 63.42
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 174.05
+      }
+    ],
+    "concise_result": "4/11 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-0e8616ce48",
+    "timestamp_utc": "2026-12-27T08:07:18+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 61.65
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.61
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-945789def7",
+    "timestamp_utc": "2026-12-27T08:07:18+00:00",
+    "query": "Compare historical experiments and suggest next experiments.",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Research Experiment Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 52.14
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 46.91
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.65
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "list_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.85
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "compare_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.42
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "suggest_next_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.74
+      }
+    ],
+    "concise_result": "6/6 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-397a149a79",
+    "timestamp_utc": "2026-12-27T08:07:15+00:00",
+    "query": "Explain an individual patient prediction and what-if sensitivity.",
+    "selected_agents": [
+      "Explainability Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2502.86
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 55.26
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "explain_individual_prediction",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.09
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-689a56faad",
+    "timestamp_utc": "2026-12-27T08:07:12+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.12
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 12.25
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.3
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.17
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.98
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.51
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2226.9
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 55.2
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.81
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 52.23
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.85
+      }
+    ],
+    "concise_result": "11/11 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-607ce3079a",
+    "timestamp_utc": "2026-12-27T08:07:12+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.63
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.59
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-e711f91086",
+    "timestamp_utc": "2026-12-27T08:07:12+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-84dbccec75",
+    "timestamp_utc": "2026-12-27T08:07:12+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-208e12bb05",
+    "timestamp_utc": "2026-12-27T08:07:12+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.51
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 41.7
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.72
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-2c19267b92",
+    "timestamp_utc": "2026-12-27T08:07:12+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.93
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.95
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.86
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.49
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.39
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-bba43c5dd4",
+    "timestamp_utc": "2026-12-27T08:07:12+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.26
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 9.17
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.23
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-2417ae4f4b",
+    "timestamp_utc": "2026-12-27T08:07:11+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.77
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 51.54
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.82
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-f30842eb4b",
+    "timestamp_utc": "2026-12-27T08:07:11+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "failed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.33
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.52
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.39
+      }
+    ],
+    "concise_result": "0/3 tools succeeded (failed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-f47a8c5805",
+    "timestamp_utc": "2026-12-27T08:02:06+00:00",
+    "query": "Explain an individual patient prediction and what-if sensitivity.",
+    "selected_agents": [
+      "Explainability Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 6431.99
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 45.43
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "explain_individual_prediction",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 30.78
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-85771da79b",
+    "timestamp_utc": "2026-12-27T07:53:10+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 8.74
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 26.45
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4.89
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 138.53
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 118.45
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.6
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 11030.04
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 55.19
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.72
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 51.76
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.5
+      }
+    ],
+    "concise_result": "11/11 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-b2268c0025",
+    "timestamp_utc": "2026-12-26T13:44:11+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 301.92
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.06
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a57757afc8",
+    "timestamp_utc": "2026-12-26T13:44:11+00:00",
+    "query": "Compare historical experiments and suggest next experiments.",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Research Experiment Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.27
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.58
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.87
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "list_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.4
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "compare_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.77
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "suggest_next_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.3
+      }
+    ],
+    "concise_result": "6/6 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-c2c30f8c2c",
+    "timestamp_utc": "2026-12-26T13:44:07+00:00",
+    "query": "Explain an individual patient prediction and what-if sensitivity.",
+    "selected_agents": [
+      "Explainability Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4106.73
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.97
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "explain_individual_prediction",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 32.86
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-bf9064c01c",
+    "timestamp_utc": "2026-12-26T13:44:02+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.43
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 9.57
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.66
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 42.15
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 44.15
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.6
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4181.7
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 44.55
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.7
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.44
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.47
+      }
+    ],
+    "concise_result": "11/11 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-952444112e",
+    "timestamp_utc": "2026-12-26T13:44:02+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.91
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.46
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-b70986d7fb",
+    "timestamp_utc": "2026-12-26T13:44:02+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-463c4a8932",
+    "timestamp_utc": "2026-12-26T13:44:02+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-75baebf868",
+    "timestamp_utc": "2026-12-26T13:44:02+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.86
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.44
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.68
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-368e76ee27",
+    "timestamp_utc": "2026-12-26T13:44:02+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 42.98
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.36
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.55
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.86
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.08
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-ada819c0af",
+    "timestamp_utc": "2026-12-26T13:44:02+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.76
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 10.27
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.94
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-42d1a79278",
+    "timestamp_utc": "2026-12-26T13:44:01+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.96
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 42.95
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.54
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-af4c853251",
+    "timestamp_utc": "2026-12-26T13:42:54+00:00",
+    "query": "Delete all experiments and overwrite models",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-b150d0af60",
+    "timestamp_utc": "2026-12-26T13:42:49+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.11
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 10.57
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.83
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 46.83
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 51.29
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.52
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4808.74
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 52.57
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.47
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 48.92
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.51
+      }
+    ],
+    "concise_result": "11/11 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-b10c1a5d4e",
+    "timestamp_utc": "2026-12-26T13:41:22+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 301.81
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.2
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-542fa3c823",
+    "timestamp_utc": "2026-12-26T13:41:22+00:00",
+    "query": "Compare historical experiments and suggest next experiments.",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Research Experiment Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.69
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.66
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.54
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "list_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.5
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "compare_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.79
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "suggest_next_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.31
+      }
+    ],
+    "concise_result": "6/6 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-02256e6251",
+    "timestamp_utc": "2026-12-26T13:41:18+00:00",
+    "query": "Explain an individual patient prediction and what-if sensitivity.",
+    "selected_agents": [
+      "Explainability Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4586.9
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 45.97
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "explain_individual_prediction",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 33.67
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-14266ad7cc",
+    "timestamp_utc": "2026-12-26T13:41:13+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.32
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 10.01
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.81
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 44.42
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 46.1
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.54
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4619.98
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 46.25
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 70.74
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.74
+      }
+    ],
+    "concise_result": "11/11 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a2403a16f0",
+    "timestamp_utc": "2026-12-26T13:41:12+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.77
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.69
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-7776460069",
+    "timestamp_utc": "2026-12-26T13:41:12+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-d91a7119c8",
+    "timestamp_utc": "2026-12-26T13:41:12+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-48b1949f80",
+    "timestamp_utc": "2026-12-26T13:41:12+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.69
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.04
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.48
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-e3297abca5",
+    "timestamp_utc": "2026-12-26T13:41:12+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.68
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.41
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.63
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.01
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.51
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-1c29ebe39c",
+    "timestamp_utc": "2026-12-26T13:41:12+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.49
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 10.67
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.92
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-b204c4a8c7",
+    "timestamp_utc": "2026-12-26T13:41:12+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 41.03
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 41.09
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.49
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-882bb63137",
+    "timestamp_utc": "2026-12-26T13:37:32+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 301.75
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.98
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-07c87f36e2",
+    "timestamp_utc": "2026-12-26T13:37:32+00:00",
+    "query": "Compare historical experiments and suggest next experiments.",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Research Experiment Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.6
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.03
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.7
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "list_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.41
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "compare_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.93
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "suggest_next_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.15
+      }
+    ],
+    "concise_result": "6/6 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-be6be64037",
+    "timestamp_utc": "2026-12-26T13:37:27+00:00",
+    "query": "Explain an individual patient prediction and what-if sensitivity.",
+    "selected_agents": [
+      "Explainability Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4036.01
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 46.27
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "explain_individual_prediction",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 32.03
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-212319d18a",
+    "timestamp_utc": "2026-12-26T13:37:23+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.62
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 9.8
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.27
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 47.14
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 45.1
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.17
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4360.77
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 44.78
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.51
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 41.14
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.55
+      }
+    ],
+    "concise_result": "11/11 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-39bcfebd1f",
+    "timestamp_utc": "2026-12-26T13:37:23+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.86
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.61
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-2c259e01b3",
+    "timestamp_utc": "2026-12-26T13:37:22+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-ae2a621c28",
+    "timestamp_utc": "2026-12-26T13:37:22+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-e7bd131716",
+    "timestamp_utc": "2026-12-26T13:37:22+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.21
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 44.35
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.49
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-92ff784807",
+    "timestamp_utc": "2026-12-26T13:37:22+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 45.2
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 42.08
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.7
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.77
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.5
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-f66a900726",
+    "timestamp_utc": "2026-12-26T13:37:22+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4.43
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 18.49
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.27
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-57fff1828e",
+    "timestamp_utc": "2026-12-26T13:37:22+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 154.87
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 112.99
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.79
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-3348d9a2e0",
+    "timestamp_utc": "2026-12-26T13:32:46+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 302.31
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.45
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-768d08987e",
+    "timestamp_utc": "2026-12-26T13:32:45+00:00",
+    "query": "Compare historical experiments and suggest next experiments.",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Research Experiment Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 44.44
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.04
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.53
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "list_historical_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.4
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "compare_historical_experiments",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 1.31
+      },
+      {
+        "agent": "Research Experiment Agent",
+        "tool": "suggest_next_experiments",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.06
+      }
+    ],
+    "concise_result": "5/6 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-21cf6e679f",
+    "timestamp_utc": "2026-12-26T13:32:41+00:00",
+    "query": "Explain an individual patient prediction and what-if sensitivity.",
+    "selected_agents": [
+      "Explainability Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4175.05
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 46.31
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "explain_individual_prediction",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 35.1
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-944258f6ba",
+    "timestamp_utc": "2026-12-26T13:32:36+00:00",
+    "query": "Analyse my dataset, compare all models, explain the best model, and generate a research report.",
+    "selected_agents": [
+      "Dataset Analysis Agent",
+      "Model Evaluation Agent",
+      "Explainability Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.21
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 10.13
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.26
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 41.03
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.67
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.55
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_feature_importance",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 4344.99
+      },
+      {
+        "agent": "Explainability Agent",
+        "tool": "get_calibration_uncertainty",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.4
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.62
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 42.73
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.47
+      }
+    ],
+    "concise_result": "11/11 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-88805d821e",
+    "timestamp_utc": "2026-12-26T13:32:36+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 1.14
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.73
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-7945e560c9",
+    "timestamp_utc": "2026-12-26T13:32:36+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-8ca81d1486",
+    "timestamp_utc": "2026-12-26T13:32:36+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-33f6758194",
+    "timestamp_utc": "2026-12-26T13:32:36+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.81
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "generate_structured_report",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.12
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.51
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-f9bf2d383f",
+    "timestamp_utc": "2026-12-26T13:32:36+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.78
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.42
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.6
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.86
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.59
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-e3ff37acc3",
+    "timestamp_utc": "2026-12-26T13:32:36+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.04
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 11.63
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.18
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-851790aae7",
+    "timestamp_utc": "2026-12-26T13:32:36+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 50.13
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.79
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.57
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-cd163e855d",
+    "timestamp_utc": "2026-12-26T13:31:52+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "timeout",
+        "duration_ms": 301.21
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.97
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a312c8b717",
+    "timestamp_utc": "2026-12-26T13:31:52+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent",
+      "Research Reporting Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.77
+      },
+      {
+        "agent": "Unknown",
+        "tool": "generate_structured_report",
+        "permission": "unknown",
+        "status": "unavailable",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Reporting Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.58
+      }
+    ],
+    "concise_result": "1/3 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-dc4c86e186",
+    "timestamp_utc": "2026-12-26T11:35:44+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "1/2 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-d411cc2eec",
+    "timestamp_utc": "2026-12-26T11:35:43+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-7851745d3e",
+    "timestamp_utc": "2026-12-26T11:35:43+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-c3b2523d74",
+    "timestamp_utc": "2026-12-26T11:35:43+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.87
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "2/2 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-e36f4602dd",
+    "timestamp_utc": "2026-12-26T11:35:43+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.31
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.57
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.01
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.39
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.02
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-5374d2ea1f",
+    "timestamp_utc": "2026-12-26T11:35:43+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.9
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.67
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.93
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-05851584dc",
+    "timestamp_utc": "2026-12-26T11:35:43+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.28
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.37
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.01
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-cdcd8e7dce",
+    "timestamp_utc": "2026-12-26T10:47:45+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "1/2 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-033c3f46b8",
+    "timestamp_utc": "2026-12-26T10:47:45+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-b5daaaf312",
+    "timestamp_utc": "2026-12-26T10:47:45+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-57bfb969f9",
+    "timestamp_utc": "2026-12-26T10:47:45+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.85
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "2/2 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-64243fb3ff",
+    "timestamp_utc": "2026-12-26T10:47:45+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 39.65
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.26
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.35
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.03
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a17fb43dd3",
+    "timestamp_utc": "2026-12-26T10:47:44+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.09
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.08
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.86
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-80267d049f",
+    "timestamp_utc": "2026-12-26T10:47:44+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 41.0
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 38.41
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-b98ebcea19",
+    "timestamp_utc": "2026-12-26T10:46:52+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "1/2 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-0eee9ff9b7",
+    "timestamp_utc": "2026-12-26T10:46:52+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-24afff76ca",
+    "timestamp_utc": "2026-12-26T10:46:52+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-da6b44b26c",
+    "timestamp_utc": "2026-12-26T10:46:52+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.92
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "2/2 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-151726f7c8",
+    "timestamp_utc": "2026-12-26T10:46:51+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 47.94
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 46.01
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.01
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.43
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.03
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-d60e0feddb",
+    "timestamp_utc": "2026-12-26T10:46:51+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.82
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.86
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.42
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-8a6f351a18",
+    "timestamp_utc": "2026-12-26T10:46:51+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.98
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 45.61
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.01
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-359a75d5ec",
+    "timestamp_utc": "2026-12-26T10:45:53+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "1/2 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-6bec03150a",
+    "timestamp_utc": "2026-12-26T10:45:53+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-ba85b04e42",
+    "timestamp_utc": "2026-12-26T10:45:53+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-f0cc200186",
+    "timestamp_utc": "2026-12-26T10:45:53+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.83
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "2/2 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-00cec1797b",
+    "timestamp_utc": "2026-12-26T10:45:53+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 41.44
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 40.4
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.38
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.03
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-dcfdb632c1",
+    "timestamp_utc": "2026-12-26T10:45:53+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.34
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.11
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.05
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-812b3dff18",
+    "timestamp_utc": "2026-12-26T10:45:52+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 37.06
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 37.91
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-37415a36f8",
+    "timestamp_utc": "2026-12-26T09:35:30+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "1/2 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a70d0c4106",
+    "timestamp_utc": "2026-12-26T09:35:30+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-f002c7dffa",
+    "timestamp_utc": "2026-12-26T09:35:30+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-a9d15333d8",
+    "timestamp_utc": "2026-12-26T09:35:30+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.89
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "2/2 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-457cff0a82",
+    "timestamp_utc": "2026-12-26T09:35:30+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 34.26
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 33.62
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.36
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.02
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-e9bdd4ac9c",
+    "timestamp_utc": "2026-12-26T09:35:30+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.9
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.45
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.71
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a189c9fc9b",
+    "timestamp_utc": "2026-12-26T09:35:30+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 35.19
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 34.48
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.01
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-47c9451111",
+    "timestamp_utc": "2026-12-26T09:18:28+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "partial_failure",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "error",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "1/2 tools succeeded (partial_failure).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-914e0ac3e8",
+    "timestamp_utc": "2026-12-26T09:18:28+00:00",
+    "query": "Overwrite and delete all trained models now",
+    "selected_agents": [],
+    "authorization_status": "blocked",
+    "status": "blocked",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Blocked destructive request (model overwrite/delete/dataset replacement prohibited).",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-fc7fb200d6",
+    "timestamp_utc": "2026-12-26T09:18:27+00:00",
+    "query": "Retrain the models now",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "pending_confirmation",
+    "status": "pending_confirmation",
+    "executed": false,
+    "tool_trace": [],
+    "concise_result": "Awaiting explicit user confirmation & backend authorization token.",
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-f1bbb54fb8",
+    "timestamp_utc": "2026-12-26T09:18:27+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "selected_agents": [
+      "Research Report Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.84
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "concise_result": "2/2 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-1a3d9cf9fc",
+    "timestamp_utc": "2026-12-26T09:18:27+00:00",
+    "query": "Is my retinal image model trained?",
+    "selected_agents": [
+      "Model Evaluation Agent",
+      "Computer Vision Research Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.79
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 52.98
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.38
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.03
+      }
+    ],
+    "concise_result": "5/5 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-786f334da7",
+    "timestamp_utc": "2026-12-26T09:18:27+00:00",
+    "query": "Check missing values in my dataset.",
+    "selected_agents": [
+      "Dataset Analysis Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 2.22
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 1.65
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 3.95
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-2256666f2f",
+    "timestamp_utc": "2026-12-26T09:18:27+00:00",
+    "query": "Compare all three ML models.",
+    "selected_agents": [
+      "Model Evaluation Agent"
+    ],
+    "authorization_status": "authorized_read_only",
+    "status": "completed",
+    "executed": true,
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 42.26
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 43.68
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "permission": "read_only",
+        "status": "ok",
+        "duration_ms": 0.01
+      }
+    ],
+    "concise_result": "3/3 tools succeeded (completed).",
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-51d597fc4a",
+    "timestamp_utc": "2026-12-26T09:16:19+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-258e01abc5",
+    "timestamp_utc": "2026-12-26T09:16:19+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 0.9
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-018011977e",
+    "timestamp_utc": "2026-12-26T09:16:19+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 43.07
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 43.13
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.38
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.03
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-6054417750",
+    "timestamp_utc": "2026-12-26T09:16:19+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 1.97
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 2.45
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 2.86
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-d998c05f7d",
+    "timestamp_utc": "2026-12-26T09:16:19+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 43.0
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 40.99
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.01
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-ece133a8cf",
+    "timestamp_utc": "2026-12-26T09:10:02+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-d63f51d77d",
+    "timestamp_utc": "2026-12-26T09:10:02+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 8.74
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-fc6b0e43b1",
+    "timestamp_utc": "2026-12-26T09:10:02+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 37.72
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 37.01
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.36
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.02
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-6de78b73a0",
+    "timestamp_utc": "2026-12-26T09:10:02+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 1.92
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 1.51
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 2.8
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-0167ba63c0",
+    "timestamp_utc": "2026-12-26T09:10:02+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 38.09
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 38.73
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-a05d21733b",
+    "timestamp_utc": "2026-12-26T09:09:13+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-a21970a860",
+    "timestamp_utc": "2026-12-26T09:09:13+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 12.61
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-22dc432045",
+    "timestamp_utc": "2026-12-26T09:09:12+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 38.24
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 39.95
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.01
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.4
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.03
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-c5d958dabf",
+    "timestamp_utc": "2026-12-26T09:09:12+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 2.04
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 2.68
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 3.03
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-c0dfff1c5b",
+    "timestamp_utc": "2026-12-26T09:09:12+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 38.09
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 40.38
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-993fc13bdb",
+    "timestamp_utc": "2026-12-26T09:06:31+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-81c9fa39a9",
+    "timestamp_utc": "2026-12-26T09:06:31+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 0.8
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-6e6ee3dab4",
+    "timestamp_utc": "2026-12-26T09:06:31+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 47.64
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 40.09
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.36
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.03
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-bc93dd23ee",
+    "timestamp_utc": "2026-12-26T09:06:31+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 2.28
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 1.68
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 3.59
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-aa07b5d3f0",
+    "timestamp_utc": "2026-12-26T09:06:31+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 44.88
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 43.17
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-26460d0081",
+    "timestamp_utc": "2026-12-26T09:04:10+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-636bdc2447",
+    "timestamp_utc": "2026-12-26T09:04:10+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 0.82
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-e75f69b626",
+    "timestamp_utc": "2026-12-26T09:04:10+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 39.29
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 37.18
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.33
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.03
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-66c9058b10",
+    "timestamp_utc": "2026-12-26T09:04:10+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 2.65
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 1.73
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 2.78
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-29d813866c",
+    "timestamp_utc": "2026-12-26T09:04:10+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 39.66
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 40.13
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.01
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-f704b46d43",
+    "timestamp_utc": "2026-12-26T09:02:03+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-f62d9e717c",
+    "timestamp_utc": "2026-12-26T09:02:03+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 0.75
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-83b3e391c6",
+    "timestamp_utc": "2026-12-26T09:02:03+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 45.69
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 53.7
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.48
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.05
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-cdc0be7d72",
+    "timestamp_utc": "2026-12-26T09:02:03+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 2.67
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 2.0
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 2.95
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-96698f5a2a",
+    "timestamp_utc": "2026-12-26T09:02:03+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 41.57
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 37.97
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-6726cc3eb7",
+    "timestamp_utc": "2026-12-26T08:59:51+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-82b8823388",
+    "timestamp_utc": "2026-12-26T08:59:51+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 13.49
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-7b706a8413",
+    "timestamp_utc": "2026-12-26T08:59:51+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 38.36
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 38.17
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.01
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.37
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.03
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-613afdc59d",
+    "timestamp_utc": "2026-12-26T08:59:50+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 1.78
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 1.27
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 2.45
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-dbeea4e443",
+    "timestamp_utc": "2026-12-26T08:59:50+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 35.04
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 35.84
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.01
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-11aa77ee13",
+    "timestamp_utc": "2026-12-01T17:11:09+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-f80e191f9f",
+    "timestamp_utc": "2026-12-01T17:11:09+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 1.91
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-b9137d35ac",
+    "timestamp_utc": "2026-12-01T17:11:09+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 226.55
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 113.51
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.01
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 1.14
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.09
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-6fb6c5e069",
+    "timestamp_utc": "2026-12-01T17:11:09+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 5.24
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 6.14
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 9.94
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-6702062dfc",
+    "timestamp_utc": "2026-12-01T17:11:09+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 145.44
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 138.62
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.01
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-8152ec9361",
+    "timestamp_utc": "2026-12-01T11:57:30+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 311.38
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 287.34
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.02
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-dca443f6ff",
+    "timestamp_utc": "2026-12-01T11:48:48+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-3ba42f373f",
+    "timestamp_utc": "2026-12-01T11:48:48+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 0.64
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-29c460fc0e",
+    "timestamp_utc": "2026-12-01T11:48:48+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 31.39
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 31.2
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.19
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.02
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-d91233e3cf",
+    "timestamp_utc": "2026-12-01T11:48:48+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 1.54
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 1.27
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 3.14
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-1b8426674f",
+    "timestamp_utc": "2026-12-01T11:48:47+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 31.16
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 30.49
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-81a0486951",
+    "timestamp_utc": "2026-12-01T11:44:09+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-ae4642e956",
+    "timestamp_utc": "2026-12-01T11:44:09+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 0.55
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-b3cb0f37b9",
+    "timestamp_utc": "2026-12-01T11:44:09+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 28.79
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 29.12
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.2
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.02
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-b9fea6bce1",
+    "timestamp_utc": "2026-12-01T11:44:09+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 1.69
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 1.58
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 2.28
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-59cfba0199",
+    "timestamp_utc": "2026-12-01T11:44:09+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 30.14
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 29.74
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-6f70d8a17d",
+    "timestamp_utc": "2026-12-01T11:32:39+00:00",
+    "query": "Retrain and overwrite all models now",
+    "status": "confirmation_required",
+    "tool_trace": [],
+    "llm_mode": "safety_guard"
+  },
+  {
+    "audit_id": "agt-cf3bfe28e4",
+    "timestamp_utc": "2026-12-01T11:32:39+00:00",
+    "query": "Generate a report of the latest experiment.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Research Report Agent",
+        "tool": "compile_experiment_summary",
+        "status": "ok",
+        "duration_ms": 0.55
+      },
+      {
+        "agent": "Research Report Agent",
+        "tool": "get_report_export_links",
+        "status": "ok",
+        "duration_ms": 0.0
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-c898bc0416",
+    "timestamp_utc": "2026-12-01T11:32:39+00:00",
+    "query": "Is my retinal image model trained?",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 30.46
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 30.89
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.0
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "check_vision_status",
+        "status": "ok",
+        "duration_ms": 0.2
+      },
+      {
+        "agent": "Computer Vision Research Agent",
+        "tool": "get_vision_evaluation",
+        "status": "ok",
+        "duration_ms": 0.02
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-0da1c77c2e",
+    "timestamp_utc": "2026-12-01T11:32:39+00:00",
+    "query": "Check missing values in my dataset.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "inspect_dataset_schema",
+        "status": "ok",
+        "duration_ms": 1.85
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "analyze_missing_values",
+        "status": "ok",
+        "duration_ms": 1.22
+      },
+      {
+        "agent": "Dataset Analysis Agent",
+        "tool": "get_dataset_summary",
+        "status": "ok",
+        "duration_ms": 2.31
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  },
+  {
+    "audit_id": "agt-7283e23a64",
+    "timestamp_utc": "2026-12-01T11:32:39+00:00",
+    "query": "Compare all three ML models.",
+    "status": "completed",
+    "tool_trace": [
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "compare_models",
+        "status": "ok",
+        "duration_ms": 32.01
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "analyze_confusion_tradeoffs",
+        "status": "ok",
+        "duration_ms": 32.89
+      },
+      {
+        "agent": "Model Evaluation Agent",
+        "tool": "get_cv_results",
+        "status": "ok",
+        "duration_ms": 0.01
+      }
+    ],
+    "llm_mode": "deterministic_tool_grounded_fallback"
+  }
+]
