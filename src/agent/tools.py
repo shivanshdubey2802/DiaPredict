@@ -354,16 +354,17 @@ def suggest_next_experiments(assets: dict) -> dict[str, Any]:
 
 
 def check_vision_status(_assets: dict) -> dict[str, Any]:
-    from src.vision.model import HAS_TORCHVISION
+    import importlib.util
 
+    has_tv = importlib.util.find_spec("torchvision") is not None
     ds = dataset_status()
     ckpt = CHECKPOINT_PATH.exists()
     return {
         "dataset_available": ds["available"],
         "checkpoint_exists": ckpt,
-        "torchvision_installed": HAS_TORCHVISION,
-        "inference_ready": bool(ckpt and HAS_TORCHVISION),
-        "status": "ready" if (ckpt and HAS_TORCHVISION) else "pending_dataset_and_training",
+        "torchvision_installed": has_tv,
+        "inference_ready": bool(ckpt and has_tv),
+        "status": "ready" if (ckpt and has_tv) else "pending_dataset_and_training",
     }
 
 

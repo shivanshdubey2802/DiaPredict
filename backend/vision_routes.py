@@ -62,12 +62,21 @@ def _img_to_data_url(img) -> str:
 
 @vision_router.get("/status")
 def get_vision_status():
-    import torch
-    from src.vision.model import HAS_TORCHVISION
+    import importlib.metadata
+    import importlib.util
+    import sys
+
+    torch_spec = importlib.util.find_spec("torch")
+    tv_installed = importlib.util.find_spec("torchvision") is not None
+    try:
+        torch_ver = importlib.metadata.version("torch") if torch_spec is not None else None
+    except importlib.metadata.PackageNotFoundError:
+        torch_ver = None
+    cuda_avail = bool(sys.modules["torch"].cuda.is_available()) if "torch" in sys.modules else False
 
     ds = dataset_status()
     ckpt_exists = CHECKPOINT_PATH.exists()
-    ready = ckpt_exists and HAS_TORCHVISION
+    ready = ckpt_exists and tv_installed
     model_version = None
     if EVAL_REPORT_PATH.exists():
         try:
@@ -82,9 +91,9 @@ def get_vision_status():
         "checkpoint_path": str(CHECKPOINT_PATH),
         "model_version": model_version,
         "environment": {
-            "torch": torch.__version__,
-            "torchvision_installed": HAS_TORCHVISION,
-            "cuda_available": bool(torch.cuda.is_available()),
+            "torch": torch_ver,
+            "torchvision_installed": tv_installed,
+            "cuda_available": cuda_avail,
         },
         "classes": DR_CLASSES,
         "governance": APTOS_GOVERNANCE,
