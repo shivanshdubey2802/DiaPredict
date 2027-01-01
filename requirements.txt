@@ -1,3 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 pandas>=2.0
 numpy>=1.26
 scikit-learn>=1.2
@@ -15,7 +17,9 @@ psutil>=5.9
 pytest>=8.0
 
 # Computer Vision Research Lab (APTOS 2019 + EfficientNet-B0 + Grad-CAM)
-torch>=2.0
-torchvision>=0.15
+torch==2.6.0+cpu; sys_platform == "linux"
+torchvision==0.21.0+cpu; sys_platform == "linux"
+torch>=2.0; sys_platform != "linux"
+torchvision>=0.15; sys_platform != "linux"
 pillow>=10.0
 opencv-python-headless>=4.8
