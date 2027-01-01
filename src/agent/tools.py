@@ -17,7 +17,6 @@ from src.predict import predict_one
 from src.preprocessing import data_quality_report
 from src.vision.config import CHECKPOINT_PATH, EVAL_REPORT_PATH
 from src.vision.dataset import dataset_status
-from src.vision.model import HAS_TORCHVISION
 
 AGENT_CATALOG = [
     {
@@ -355,6 +354,8 @@ def suggest_next_experiments(assets: dict) -> dict[str, Any]:
 
 
 def check_vision_status(_assets: dict) -> dict[str, Any]:
+    from src.vision.model import HAS_TORCHVISION
+
     ds = dataset_status()
     ckpt = CHECKPOINT_PATH.exists()
     return {

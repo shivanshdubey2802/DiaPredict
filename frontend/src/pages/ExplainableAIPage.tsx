@@ -232,6 +232,13 @@ export function ExplainableAIPage() {
                   errorKey="importance_std"
                   xLabel="Mean decrease in test ROC-AUC (±1 SD)"
                 />
+                {globalQuery.data.sampled && (
+                  <p className="mt-3 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+                    <strong>Sampling Disclosure:</strong> Evaluated on a stratified subsample of{' '}
+                    {globalQuery.data.eval_n_samples} of {globalQuery.data.n_total_test} held-out test records (
+                    {globalQuery.data.n_repeats} permutation repeats) so interactive analysis completes reliably.
+                  </p>
+                )}
               </SectionCard>
 
               <SectionCard

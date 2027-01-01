@@ -3,6 +3,7 @@
 These are explanations of how the MODELS behave, not medical or causal conclusions."""
 from __future__ import annotations
 
+import joblib
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -23,8 +24,9 @@ def permutation_importance_table(model, X, y, n_repeats: int = 30, scoring: str 
         idx, _ = next(sss.split(X, y))
         X_eval = X.iloc[idx]
         y_eval = y.iloc[idx] if hasattr(y, "iloc") else y[idx]
-    r = permutation_importance(model, X_eval, y_eval, scoring=scoring, n_repeats=n_repeats,
-                               random_state=seed, n_jobs=1)
+    with joblib.parallel_config(n_jobs=1):
+        r = permutation_importance(model, X_eval, y_eval, scoring=scoring, n_repeats=n_repeats,
+                                   random_state=seed, n_jobs=1)
     return (pd.DataFrame({"feature": list(X.columns), "importance_mean": r.importances_mean,
                           "importance_std": r.importances_std})
             .sort_values("importance_mean", ascending=False).reset_index(drop=True))

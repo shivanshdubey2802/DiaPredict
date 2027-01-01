@@ -46,3 +46,42 @@ def test_model_agreement_and_lr_coefficients(models, valid_patient, ranges):
     assert len(t) == 3 and "agrees_with_majority" in t
     lr = xai.lr_coefficients(models["Logistic Regression"])
     assert set(lr["feature"]) == set(FEATURES)
+
+
+def test_xai_api_endpoints_caching_and_compatibility():
+    from fastapi.testclient import TestClient
+    from backend.main import app
+
+    with TestClient(app) as client:
+        # Without a dataset, XAI endpoints must return 409 rather than fabricating results
+        assert client.get("/api/explainability/global?model_name=Random%20Forest&n_repeats=5").status_code == 409
+        assert client.get("/api/explainability/coefficients").status_code == 409
+        assert client.get("/api/explainability/test-records").status_code == 409
+
+        # Load Pima and verify all 4 XAI endpoints + caching
+        assert client.post("/api/dataset/load-sample").status_code == 200
+        g1 = client.get("/api/explainability/global?model_name=Random%20Forest&n_repeats=5")
+        assert g1.status_code == 200
+        assert g1.json()["cached"] is False
+        assert g1.json()["sampled"] is False
+
+        g2 = client.get("/api/explainability/global?model_name=Random%20Forest&n_repeats=5")
+        assert g2.status_code == 200
+        assert g2.json()["cached"] is True
+
+        coef = client.get("/api/explainability/coefficients")
+        assert coef.status_code == 200
+        assert len(coef.json()["lr_coefficients"]) == 8
+
+        assert client.get("/api/explainability/global?model_name=UnknownModel&n_repeats=5").status_code == 400
+
+        tr = client.get("/api/explainability/test-records?limit=5")
+        assert tr.status_code == 200
+        rec = tr.json()["records"][0]["features"]
+        loc = client.post(
+            "/api/explainability/local",
+            json={"patient": rec, "model_name": "Random Forest", "threshold": 0.5, "what_if_feature": "Glucose"},
+        )
+        assert loc.status_code == 200
+        assert len(loc.json()["shapley"]["contributions"]) == 8
+        assert client.get("/api/explainability/uncertainty?band=0.1").status_code == 200

@@ -1005,15 +1005,15 @@ def explainability_global(
         raise HTTPException(status_code=400, detail=f"Unknown model '{model_name}'.")
 
     cache = s.setdefault("cache", {})
-    eff_repeats = min(n_repeats, 8) if len(X_test) > 2000 else n_repeats
+    eff_repeats = min(n_repeats, 6) if len(X_test) > 2000 else n_repeats
     comp_key = ("xai_global_comp", report["trained_at_utc"], report["dataset_sha256"], eff_repeats)
     was_cached = comp_key in cache
     if not was_cached:
         with _XAI_GLOBAL_LOCK:
             was_cached = comp_key in cache
             if not was_cached:
-                eval_n = min(len(X_test), 600)
-                comp = xai.importance_comparison(models, X_test, y_test, n_repeats=eff_repeats, max_samples=600)
+                eval_n = min(len(X_test), 500)
+                comp = xai.importance_comparison(models, X_test, y_test, n_repeats=eff_repeats, max_samples=500)
                 lr_coef = xai.lr_coefficients(models["Logistic Regression"]).to_dict(orient="records")
                 pivot = comp.pivot(index="feature", columns="model", values="importance_mean").reset_index()
                 order = comp.groupby("feature")["importance_mean"].mean().sort_values(ascending=False).index.tolist()
@@ -1036,11 +1036,14 @@ def explainability_global(
     cached_bundle = cache[comp_key]
     eval_n = cached_bundle.get("eval_n_samples", len(X_test))
     used_repeats = cached_bundle.get("effective_repeats", eff_repeats)
+    n_total_test = int(len(X_test))
     return {
         "model_name": model_name,
         "n_repeats": used_repeats,
         "cached": was_cached,
         "eval_n_samples": eval_n,
+        "n_total_test": n_total_test,
+        "sampled": eval_n < n_total_test,
         "selected_importance": cached_bundle["per_model"][model_name],
         "cross_model_comparison": cached_bundle["cross_model_comparison"],
         "lr_coefficients": cached_bundle["lr_coefficients"],

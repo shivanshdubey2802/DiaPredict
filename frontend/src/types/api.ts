@@ -336,6 +336,9 @@ export interface GlobalExplainResponse {
   model_name: string;
   n_repeats: number;
   cached?: boolean;
+  eval_n_samples?: number;
+  n_total_test?: number;
+  sampled?: boolean;
   selected_importance: Array<{
     feature: string;
     importance_mean: number;

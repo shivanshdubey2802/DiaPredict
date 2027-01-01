@@ -112,7 +112,7 @@ async function request<T>(path: string, options?: RequestInit, timeoutMs = 30000
     }
     if (err instanceof TypeError) {
       throw new ApiError(
-        `Cannot reach FastAPI backend at ${BASE_URL}. Ensure uvicorn is running on 127.0.0.1:8000 and retry.`,
+        `Cannot reach FastAPI backend at ${BASE_URL}. Ensure the backend service is running and reachable, then retry.`,
         0,
       );
     }

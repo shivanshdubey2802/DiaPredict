@@ -8,7 +8,6 @@ import threading
 import time
 from pathlib import Path
 
-import torch
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
@@ -27,15 +26,12 @@ from src.vision.config import (
     save_aptos_dir,
 )
 from src.vision.dataset import dataset_status, run_dataset_integrity_report, validate_aptos_dataset
-from src.vision.gradcam import generate_gradcam
-from src.vision.model import HAS_TORCHVISION, load_trained_checkpoint, preprocess_pil_to_tensor
 from src.vision.quality import (
     ImageValidationError,
     apply_perturbation,
     assess_image_quality,
     validate_and_load_image,
 )
-from src.vision.train import train_vision_model
 
 vision_router = APIRouter(prefix="/api/vision", tags=["vision-lab"])
 
@@ -66,6 +62,9 @@ def _img_to_data_url(img) -> str:
 
 @vision_router.get("/status")
 def get_vision_status():
+    import torch
+    from src.vision.model import HAS_TORCHVISION
+
     ds = dataset_status()
     ckpt_exists = CHECKPOINT_PATH.exists()
     ready = ckpt_exists and HAS_TORCHVISION
@@ -127,6 +126,10 @@ async def predict_retinal_image(file: UploadFile = File(...)):
         "normalization": "ImageNet mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]",
         "tensor_shape": "[1, 3, 224, 224]",
     }
+    import torch
+    from src.vision.gradcam import generate_gradcam
+    from src.vision.model import load_trained_checkpoint, preprocess_pil_to_tensor
+
     loaded = load_trained_checkpoint(CHECKPOINT_PATH, device="cpu")
     if loaded is None:
         return {
@@ -186,6 +189,9 @@ async def image_quality_robustness(file: UploadFile = File(...)):
         ("contrast", 0.6, "Reduced Contrast (0.6x)"),
         ("jpeg_compression", 20.0, "JPEG Compression (q=20)"),
     ]
+
+    import torch
+    from src.vision.model import load_trained_checkpoint, preprocess_pil_to_tensor
 
     loaded = load_trained_checkpoint(CHECKPOINT_PATH, device="cpu")
     base_pred = None
@@ -411,6 +417,9 @@ def get_vision_integrity_report():
 
 @vision_router.post("/train")
 def start_vision_training(body: VisionTrainRequest):
+    from src.vision.model import HAS_TORCHVISION
+    from src.vision.train import train_vision_model
+
     val = validate_aptos_dataset(deep_image_check=False)
     if not val["validation_passed"]:
         reasons = val["missing_files"] + val["validation_errors"]
