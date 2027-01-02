@@ -27,6 +27,7 @@ from .schemas import LocalExplainRequest, PredictRequest
 router = APIRouter(prefix="/api", tags=["diapredict"])
 _TRAIN_LOCK = threading.Lock()
 _XAI_GLOBAL_LOCK = threading.Lock()
+_ANALYTICS_LOCK = threading.Lock()
 
 
 def _state(request: Request) -> dict:
@@ -517,73 +518,88 @@ def get_dataset_explorer(
     if selected_feature not in feats:
         raise HTTPException(status_code=400, detail=f"Unknown feature '{selected_feature}'.")
 
-    q = data_quality_report(df, features=feats, target=target)
     filtered = df if outcome == "all" else df[df[target] == int(outcome)]
     page_df = filtered.iloc[offset: offset + limit]
 
-    desc = df.describe().T.round(3)
-    descriptive_stats = [
-        {
-            "feature": idx,
-            "count": int(row["count"]),
-            "mean": float(row["mean"]),
-            "std": float(row["std"]),
-            "min": float(row["min"]),
-            "q25": float(row["25%"]),
-            "median": float(row["50%"]),
-            "q75": float(row["75%"]),
-            "max": float(row["max"]),
-        }
-        for idx, row in desc.iterrows()
-    ]
+    cache = s.setdefault("cache", {})
+    exp_key = ("explorer_static", s.get("dataset_id"), s.get("activated_at_utc"))
+    static_stats = cache.get(exp_key)
+    if static_stats is None:
+        q = data_quality_report(df, features=feats, target=target)
+        desc = df.describe().T.round(3)
+        descriptive_stats = [
+            {
+                "feature": idx,
+                "count": int(row["count"]),
+                "mean": float(row["mean"]),
+                "std": float(row["std"]),
+                "min": float(row["min"]),
+                "q25": float(row["25%"]),
+                "median": float(row["50%"]),
+                "q75": float(row["75%"]),
+                "max": float(row["max"]),
+            }
+            for idx, row in desc.iterrows()
+        ]
 
-    z_inv = [c for c in ZERO_INVALID if c in feats]
-    invalid_zeros = [
-        {
-            "feature": c,
-            "zero_count": int((df[c] == 0).sum()),
-            "zero_pct": round(100.0 * float((df[c] == 0).sum()) / len(df), 4),
-        }
-        for c in z_inv
-    ]
-    c_clean = df.copy()
-    if z_inv:
-        c_clean[z_inv] = c_clean[z_inv].replace(0, np.nan)
-    corr = c_clean[feats + [target]].corr().fillna(0.0).round(3)
-    corr_matrix = [
-        {"feature": row_name, **{col: float(corr.loc[row_name, col]) for col in corr.columns}}
-        for row_name in corr.index
-    ]
+        z_inv = [c for c in ZERO_INVALID if c in feats]
+        invalid_zeros = [
+            {
+                "feature": c,
+                "zero_count": int((df[c] == 0).sum()),
+                "zero_pct": round(100.0 * float((df[c] == 0).sum()) / len(df), 4),
+            }
+            for c in z_inv
+        ]
+        if z_inv:
+            c_clean = df[feats + [target]].copy()
+            c_clean[z_inv] = c_clean[z_inv].replace(0, np.nan)
+        else:
+            c_clean = df[feats + [target]]
+        corr = c_clean.corr().fillna(0.0).round(3)
+        corr_matrix = [
+            {"feature": row_name, **{col: float(corr.loc[row_name, col]) for col in corr.columns}}
+            for row_name in corr.index
+        ]
 
-    top_zero = max(invalid_zeros, key=lambda r: r["zero_pct"]) if invalid_zeros else None
-    g_pos = g_neg = None
-    if "Glucose" in feats:
-        g_means = c_clean.groupby(target)["Glucose"].mean()
-        g_pos = round(float(g_means.get(1, 0.0)), 1)
-        g_neg = round(float(g_means.get(0, 0.0)), 1)
+        top_zero = max(invalid_zeros, key=lambda r: r["zero_pct"]) if invalid_zeros else None
+        g_pos = g_neg = None
+        if "Glucose" in feats:
+            g_means = c_clean.groupby(target)["Glucose"].mean()
+            g_pos = round(float(g_means.get(1, 0.0)), 1)
+            g_neg = round(float(g_means.get(0, 0.0)), 1)
+
+        static_stats = {
+            "quality": q,
+            "descriptive_stats": descriptive_stats,
+            "invalid_zeros": invalid_zeros,
+            "corr_matrix": corr_matrix,
+            "observations": {
+                "positive_pct": round(q["class_pct"].get(1, 0.0), 1),
+                "top_zero_feature": top_zero,
+                "mean_glucose_pos": g_pos,
+                "mean_glucose_neg": g_neg,
+                "age_min": int(df["Age"].min()) if "Age" in feats else None,
+                "age_max": int(df["Age"].max()) if "Age" in feats else None,
+                "age_median": float(df["Age"].median()) if "Age" in feats else None,
+            },
+        }
+        cache[exp_key] = static_stats
 
     return {
         "status": "ready",
         "dataset_meta": meta,
         "features": feats,
         "target": target,
-        "quality": q,
+        "quality": static_stats["quality"],
         "feature_specs": {f: FEATURE_SPECS.get(f, {"label": f, "unit": "", "help": f"Numeric feature {f}"}) for f in feats},
         "feature_ranges": s["ranges"],
-        "descriptive_stats": descriptive_stats,
-        "invalid_zeros": invalid_zeros,
+        "descriptive_stats": static_stats["descriptive_stats"],
+        "invalid_zeros": static_stats["invalid_zeros"],
         "selected_feature": selected_feature,
         "histogram": _histogram_bins(df, selected_feature, nbins=24, target=target),
-        "correlation_matrix": corr_matrix,
-        "observations": {
-            "positive_pct": round(q["class_pct"].get(1, 0.0), 1),
-            "top_zero_feature": top_zero,
-            "mean_glucose_pos": g_pos,
-            "mean_glucose_neg": g_neg,
-            "age_min": int(df["Age"].min()) if "Age" in feats else None,
-            "age_max": int(df["Age"].max()) if "Age" in feats else None,
-            "age_median": float(df["Age"].median()) if "Age" in feats else None,
-        },
+        "correlation_matrix": static_stats["corr_matrix"],
+        "observations": static_stats["observations"],
         "preview": {
             "total_filtered": int(len(filtered)),
             "limit": limit,
@@ -685,18 +701,23 @@ def get_health_analytics(request: Request):
             bins = pd.qcut(df["Age"], q=min(6, n_uniq_age), duplicates="drop")
             grp_series = bins.astype(str)
             order = [str(c) for c in grp_series.cat.categories] if hasattr(grp_series, "cat") else sorted(grp_series.unique())
-        tmp_age = df.assign(_age_grp=grp_series)
+        agg_cols = [active_target] + (["BMI"] if "BMI" in df.columns else [])
+        grouped = df[agg_cols].groupby(grp_series, observed=True)
+        counts_s = grouped[active_target].count()
+        pos_s = grouped[active_target].sum()
+        bmi_s = grouped["BMI"].mean() if "BMI" in df.columns else None
         for g_label in order:
-            sub = tmp_age[tmp_age["_age_grp"] == g_label]
-            if len(sub) == 0:
+            cnt = int(counts_s.get(g_label, 0))
+            if cnt == 0:
                 continue
+            positives = int(pos_s.get(g_label, 0))
             age_groups_list.append({
                 "Age group": g_label,
-                "records": int(len(sub)),
-                "positives": int((sub[active_target] == 1).sum()),
-                "positive_rate_pct": round(100.0 * float((sub[active_target] == 1).mean()), 2),
+                "records": cnt,
+                "positives": positives,
+                "positive_rate_pct": round(100.0 * positives / cnt, 2),
                 "avg_glucose": None,
-                "avg_bmi": round(float(sub["BMI"].mean()), 2) if "BMI" in sub.columns else None,
+                "avg_bmi": round(float(bmi_s.get(g_label)), 2) if bmi_s is not None and g_label in bmi_s.index else None,
             })
 
     target_corrs = df[active_features].corrwith(df[active_target]).dropna()
