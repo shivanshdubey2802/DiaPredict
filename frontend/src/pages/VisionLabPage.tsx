@@ -584,6 +584,26 @@ export function VisionLabPage() {
             title="APTOS 2019 Dataset Folder &amp; Validation"
             subtitle="Select your local aptos2019 folder (e.g. D:\Datasets\aptos2019) without uploading the 5.5 GB dataset. Training stays blocked until validation passes."
           >
+            {!st.dataset.validation_passed && (
+              <div className="mb-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+                <div className="font-semibold text-slate-900">Local Windows Dataset vs. Cloud Deployment</div>
+                <p className="mt-1 leading-relaxed">
+                  A Windows local path (such as <code className="rounded bg-slate-200/70 px-1">D:\Datasets\aptos2019</code>) is
+                  not accessible to the deployed Render cloud backend. To train EfficientNet-B0 or run Grad-CAM on APTOS 2019:
+                </p>
+                <ol className="mt-1.5 list-decimal space-y-0.5 pl-4 text-[11px] text-slate-600">
+                  <li>
+                    Run the backend locally (<code className="rounded bg-slate-200/70 px-1">uvicorn backend.main:app --host 127.0.0.1 --port 8000</code>) and frontend (<code className="rounded bg-slate-200/70 px-1">npm run dev</code>).
+                  </li>
+                  <li>
+                    Place <code className="rounded bg-slate-200/70 px-1">train.csv</code>, <code className="rounded bg-slate-200/70 px-1">test.csv</code>, <code className="rounded bg-slate-200/70 px-1">sample_submission.csv</code>, <code className="rounded bg-slate-200/70 px-1">train_images/</code>, and <code className="rounded bg-slate-200/70 px-1">test_images/</code> in your local folder.
+                  </li>
+                  <li>
+                    Use <strong>Browse Dataset Folder</strong> or <strong>Validate &amp; Set Folder</strong> locally; <strong>Select Dataset Folder</strong> inspects the folder in-browser without uploading.
+                  </li>
+                </ol>
+              </div>
+            )}
             <form onSubmit={handleSetDatasetPath} className="flex flex-wrap items-center gap-2">
               <button
                 type="button"

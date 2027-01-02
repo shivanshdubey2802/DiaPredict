@@ -390,6 +390,14 @@ def get_vision_training_status():
 @vision_router.post("/dataset-path")
 def set_vision_dataset_path(body: DatasetPathRequest):
     raw = body.dataset_dir.strip()
+    if os.name != "nt" and len(raw) >= 2 and raw[1] == ":" and raw[0].isalpha():
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"Windows local path '{raw}' cannot be accessed by the remote Linux cloud server. "
+                "Run DiaPredict locally on Windows to validate and train on local APTOS 2019 folders."
+            ),
+        )
     target = Path(raw) if raw else DEFAULT_APTOS_DIR
     if not target.exists() or not target.is_dir():
         raise HTTPException(status_code=422, detail=f"Folder does not exist: {target}")

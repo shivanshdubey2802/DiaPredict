@@ -458,22 +458,22 @@ export const api = {
   exportVisionExperimentsUrl: () => `${BASE_URL}/api/vision/experiments/export`,
   getAgentInfo: (signal?: AbortSignal) =>
     request<{ agents: AgentInfoItem[]; audit_log: AgentAuditEntry[] }>('/api/agent/info', { signal }),
-  queryAgent: async (query: string, confirm = false, authorizationToken?: string) => {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 35000);
+  queryAgent: async (query: string, confirm = false, authorizationToken?: string, signal?: AbortSignal) => {
     try {
-      return await request<AgentQueryResponse>('/api/agent/query', {
-        method: 'POST',
-        body: JSON.stringify({ query, confirm, authorization_token: authorizationToken ?? null }),
-        signal: controller.signal,
-      });
+      return await request<AgentQueryResponse>(
+        '/api/agent/query',
+        {
+          method: 'POST',
+          body: JSON.stringify({ query, confirm, authorization_token: authorizationToken ?? null }),
+          signal,
+        },
+        55000,
+      );
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
-        throw new ApiError('Agent request timed out after 35s. Please retry or narrow your query.', 408);
+        throw new ApiError('Agent request cancelled.', 499);
       }
       throw err;
-    } finally {
-      window.clearTimeout(timer);
     }
   },
 };
