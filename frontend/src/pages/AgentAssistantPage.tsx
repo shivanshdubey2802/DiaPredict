@@ -33,7 +33,7 @@ const EXAMPLE_QUERIES = [
 function statusBadgeClass(status: string) {
   if (status === 'completed' || status === 'ok') return 'bg-teal-50 text-teal-800 border-teal-200';
   if (status === 'blocked') return 'bg-rose-50 text-rose-800 border-rose-200';
-  if (status === 'pending_confirmation') return 'bg-amber-50 text-amber-900 border-amber-200';
+  if (status === 'pending_confirmation' || status === 'training_required') return 'bg-amber-50 text-amber-900 border-amber-200';
   if (status === 'partial_failure' || status === 'failed' || status === 'error' || status === 'timeout' || status === 'unavailable') {
     return 'bg-rose-50 text-rose-800 border-rose-200';
   }
@@ -45,6 +45,7 @@ export function AgentAssistantPage() {
   const [query, setQuery] = useState('');
   const [lastQuery, setLastQuery] = useState('');
   const [running, setRunning] = useState(false);
+  const [trainingModels, setTrainingModels] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useState<AgentQueryResponse[]>([]);
   const [activeIdx, setActiveIdx] = useState<number>(0);
@@ -66,6 +67,20 @@ export function AgentAssistantPage() {
     runningRef.current = false;
     setRunning(false);
     setError('Agent execution cancelled. You can submit a new query.');
+  };
+
+  const handleTrainAndRetry = async (retryQuery: string) => {
+    if (trainingModels || runningRef.current) return;
+    setTrainingModels(true);
+    setError(null);
+    try {
+      await api.trainActiveDataset(true);
+      await submitQuery(retryQuery);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Model training failed.');
+    } finally {
+      setTrainingModels(false);
+    }
   };
 
   const submitQuery = async (text: string, confirm = false, authToken?: string) => {
@@ -305,15 +320,34 @@ export function AgentAssistantPage() {
                 {(response.selected_agents ?? []).join(', ') || 'Safety Guard'}
               </span>
             </div>
-            {(response.status === 'partial_failure' || response.status === 'failed') && (
-              <div className="mt-1 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
-                <strong>Partial / Failed Execution:</strong>{' '}
-                {response.concise_result || 'One or more tools could not complete.'}{' '}
-                {(response.tool_trace ?? []).some((t) => t.error?.includes('Train models first')) && (
-                  <span>
-                    Active dataset models are not trained yet—train models in <strong>Overview</strong> or{' '}
-                    <strong>Dataset Explorer</strong>, then re-run this query. Successful tool outputs are preserved below.
-                  </span>
+            {(response.status === 'partial_failure' ||
+              response.status === 'failed' ||
+              response.status === 'training_required' ||
+              response.training_required) && (
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-2 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+                <div>
+                  <strong>
+                    {response.training_required ? 'Model Training Required:' : 'Partial / Failed Execution:'}
+                  </strong>{' '}
+                  {response.concise_result || 'One or more tools could not complete.'}{' '}
+                  {(response.training_required ||
+                    (response.tool_trace ?? []).some((t) => t.error?.includes('Train models first'))) && (
+                    <span>
+                      {response.dataset_loaded === false
+                        ? 'Load a dataset in Dataset Explorer first, then train models.'
+                        : 'Train models on the active dataset and re-run this query.'}
+                    </span>
+                  )}
+                </div>
+                {response.training_required && response.dataset_loaded !== false && (
+                  <button
+                    type="button"
+                    disabled={trainingModels || running}
+                    onClick={() => void handleTrainAndRetry(response.query)}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+                  >
+                    {trainingModels ? 'Training Models...' : 'Train Models Now'}
+                  </button>
                 )}
               </div>
             )}

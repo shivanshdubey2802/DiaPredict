@@ -19,6 +19,24 @@ AUDIT_LOG_PATH = MODELS_DIR / "agent_audit_log.json"
 CONFIRM_TOKEN = "CONFIRMED_STATE_CHANGE"
 TOOL_TIMEOUT_SECONDS = 25.0
 
+_MODEL_DEPENDENT_TOOLS = frozenset({
+    "compare_models",
+    "get_cv_results",
+    "analyze_confusion_tradeoffs",
+    "get_feature_importance",
+    "get_calibration_uncertainty",
+    "explain_individual_prediction",
+})
+
+
+def _has_matching_trained_models(assets: dict) -> bool:
+    return bool(
+        assets.get("df") is not None
+        and assets.get("models")
+        and assets.get("report")
+        and assets["report"].get("dataset_sha256") == assets.get("dataset_sha256")
+    )
+
 
 def load_audit_log(limit: int = 50) -> list[dict]:
     if not AUDIT_LOG_PATH.exists():
@@ -306,6 +324,61 @@ def run_agent_query(
             "disclaimer": DISCLAIMER,
         }
 
+    models_ready = _has_matching_trained_models(assets)
+    has_dataset = assets.get("df") is not None
+    needs_models = any(t in _MODEL_DEPENDENT_TOOLS for t in tools_to_run)
+    if needs_models and not models_ready:
+        reason = (
+            f"Active dataset '{assets.get('dataset_name')}' ({assets.get('dataset_id')}) is loaded, "
+            "but its models (Logistic Regression, Random Forest, SVM) have not been trained yet."
+            if has_dataset
+            else "No active dataset is loaded. Load a dataset and train models in Overview or Dataset Explorer first."
+        )
+        if all(t in _MODEL_DEPENDENT_TOOLS for t in tools_to_run):
+            agents = []
+            pre_trace = []
+            for t in tools_to_run:
+                if t in registry:
+                    ag, perm, _ = registry[t]
+                    if ag not in agents:
+                        agents.append(ag)
+                    pre_trace.append({
+                        "agent": ag,
+                        "tool": t,
+                        "permission": perm,
+                        "status": "training_required",
+                        "duration_ms": 0.0,
+                        "error": reason,
+                    })
+            pre_status = "training_required" if has_dataset else "failed"
+            entry = {
+                "audit_id": entry_id,
+                "timestamp_utc": timestamp,
+                "query": query,
+                "selected_agents": agents,
+                "authorization_status": "authorized_read_only",
+                "status": pre_status,
+                "executed": False,
+                "tool_trace": pre_trace,
+                "concise_result": f"Training required before executing {len(pre_trace)} model-dependent tools.",
+                "llm_mode": "pre_execution_check",
+            }
+            _append_audit_entry(entry)
+            return {
+                **entry,
+                "training_required": True,
+                "dataset_loaded": has_dataset,
+                "dataset_id": assets.get("dataset_id"),
+                "dataset_name": assets.get("dataset_name"),
+                "confirmation_required": False,
+                "execution_timeline": _build_execution_timeline(tools_to_run, registry, pre_trace),
+                "rag_sources": rag_sources,
+                "report_preview": None,
+                "retrieved_measurements": {},
+                "synthesized_explanation": f"Training Required: {reason} Click 'Train Models Now' to train all 3 models and re-run this comparison.",
+                "disclaimer": DISCLAIMER,
+            }
+
     tool_trace: list[dict] = []
     tool_outputs: dict[str, Any] = {}
     failed_tools: list[str] = []
@@ -339,6 +412,24 @@ def run_agent_query(
                 "status": "blocked",
                 "duration_ms": 0.0,
                 "error": "Unauthorized state-changing tool call blocked.",
+            })
+            continue
+
+        if tool_name in _MODEL_DEPENDENT_TOOLS and not models_ready:
+            msg = (
+                f"Active dataset '{assets.get('dataset_name')}' ({assets.get('dataset_id')}) requires model training first."
+                if has_dataset
+                else "No active dataset is loaded. Load and train a dataset first."
+            )
+            failed_tools.append(tool_name)
+            tool_outputs[tool_name] = {"error": msg}
+            tool_trace.append({
+                "agent": agent_name,
+                "tool": tool_name,
+                "permission": permission,
+                "status": "training_required",
+                "duration_ms": 0.0,
+                "error": msg,
             })
             continue
 
@@ -458,6 +549,10 @@ def run_agent_query(
 
     return {
         **entry,
+        "training_required": bool(needs_models and not models_ready),
+        "dataset_loaded": has_dataset,
+        "dataset_id": assets.get("dataset_id"),
+        "dataset_name": assets.get("dataset_name"),
         "confirmation_required": False,
         "execution_timeline": execution_timeline,
         "rag_sources": rag_sources,

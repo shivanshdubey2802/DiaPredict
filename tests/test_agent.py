@@ -203,3 +203,66 @@ def test_invalid_tool_error_trace_recorded():
     assert "error" in by_tool["compile_experiment_summary"]
     assert by_tool["generate_structured_report"]["status"] == "unavailable"
     assert by_tool["get_report_export_links"]["status"] == "ok"
+
+
+def test_agent_model_comparison_untrained_trained_switch_and_cold_start():
+    with TestClient(app) as client:
+        # 1. Cold-start / empty state -> failed with training_required flag without executing 3 failing tools
+        r_empty = client.post("/api/agent/query", json={"query": "Compare all three ML models."})
+        assert r_empty.status_code == 200
+        d_empty = r_empty.json()
+        assert d_empty["status"] == "failed"
+        assert d_empty["training_required"] is True
+        assert d_empty["dataset_loaded"] is False
+        assert d_empty["executed"] is False
+
+        # 2. Load sample dataset and simulate untrained state -> training_required
+        r_load = client.post("/api/dataset/load-sample")
+        assert r_load.status_code == 200
+        app.state.assets["models"] = {}
+        app.state.assets["report"] = None
+        r_untrained = client.post("/api/agent/query", json={"query": "Compare all three ML models."})
+        assert r_untrained.status_code == 200
+        d_untrained = r_untrained.json()
+        assert d_untrained["status"] == "training_required"
+        assert d_untrained["training_required"] is True
+        assert d_untrained["dataset_loaded"] is True
+        assert all(t["status"] == "training_required" for t in d_untrained["tool_trace"])
+
+        # 3. Train models -> completed with all 3 genuine models
+        r_train = client.post("/api/dataset/train?fast=true")
+        assert r_train.status_code == 200
+        r_trained = client.post("/api/agent/query", json={"query": "Compare all three ML models."})
+        assert r_trained.status_code == 200
+        d_trained = r_trained.json()
+        assert d_trained["status"] == "completed"
+        assert d_trained["training_required"] is False
+        cmp = d_trained["retrieved_measurements"]["compare_models"]
+        assert len(cmp["metrics"]) == 3
+        assert cmp["dataset_id"] == app.state.assets["dataset_id"]
+
+        # 4. Switch dataset (upload custom binary CSV) -> models invalidated -> training_required -> retrain -> completed
+        csv_rows = ["f1,f2,f3,Outcome"]
+        for i in range(40):
+            y = 1 if i % 2 == 0 else 0
+            csv_rows.append(f"{10 + i * 0.5},{20 + y * 5},{1.5 + i * 0.1},{y}")
+        csv_bytes = "\n".join(csv_rows).encode("utf-8")
+        r_up = client.post(
+            "/api/dataset/upload",
+            files={"file": ("custom_switch.csv", csv_bytes, "text/csv")},
+            data={"target_column": "Outcome"},
+        )
+        assert r_up.status_code == 200
+        new_id = r_up.json()["dataset_id"]
+        r_sw = client.post("/api/agent/query", json={"query": "Compare all three ML models."})
+        assert r_sw.status_code == 200
+        assert r_sw.json()["status"] == "training_required"
+        assert r_sw.json()["dataset_id"] == new_id
+
+        r_train2 = client.post("/api/dataset/train?fast=true")
+        assert r_train2.status_code == 200
+        r_after_sw = client.post("/api/agent/query", json={"query": "Compare all three ML models."})
+        assert r_after_sw.status_code == 200
+        d_after = r_after_sw.json()
+        assert d_after["status"] == "completed"
+        assert d_after["retrieved_measurements"]["compare_models"]["dataset_id"] == new_id

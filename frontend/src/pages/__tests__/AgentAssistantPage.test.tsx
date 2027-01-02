@@ -195,4 +195,97 @@ describe('AgentAssistantPage integration', () => {
       expect(screen.getByRole('button', { name: /Run Assistant/i })).toBeEnabled();
     });
   });
+
+  it('shows Train Models Now for training_required and automatically re-runs query after training', async () => {
+    const user = userEvent.setup();
+    let trained = false;
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url.endsWith('/api/agent/info')) {
+        return Promise.resolve(makeJsonResponse({ agents: [], audit_log: [] }));
+      }
+      if (url.includes('/api/dataset/train')) {
+        trained = true;
+        return Promise.resolve(makeJsonResponse({ status: 'trained' }));
+      }
+      if (url.endsWith('/api/agent/query')) {
+        if (!trained) {
+          return Promise.resolve(
+            makeJsonResponse({
+              audit_id: 'agt-train-req',
+              timestamp_utc: '2027-01-02T10:05:00+00:00',
+              query: 'Compare all three ML models.',
+              selected_agents: ['Model Evaluation Agent'],
+              authorization_status: 'authorized_read_only',
+              status: 'training_required',
+              training_required: true,
+              dataset_loaded: true,
+              executed: false,
+              confirmation_required: false,
+              concise_result: 'Training required before executing 3 model-dependent tools.',
+              tool_trace: [
+                {
+                  agent: 'Model Evaluation Agent',
+                  tool: 'compare_models',
+                  permission: 'read_only',
+                  status: 'training_required',
+                  duration_ms: 0,
+                  error: 'Models not trained yet.',
+                },
+              ],
+              execution_timeline: [],
+              synthesized_explanation: 'Training Required: Click Train Models Now.',
+              rag_sources: [],
+              retrieved_measurements: {},
+              llm_mode: 'pre_execution_check',
+              disclaimer: 'Educational use only.',
+            }),
+          );
+        }
+        return Promise.resolve(
+          makeJsonResponse({
+            audit_id: 'agt-after-train',
+            timestamp_utc: '2027-01-02T10:06:00+00:00',
+            query: 'Compare all three ML models.',
+            selected_agents: ['Model Evaluation Agent'],
+            authorization_status: 'authorized_read_only',
+            status: 'completed',
+            training_required: false,
+            dataset_loaded: true,
+            executed: true,
+            confirmation_required: false,
+            tool_trace: [
+              {
+                agent: 'Model Evaluation Agent',
+                tool: 'compare_models',
+                permission: 'read_only',
+                status: 'ok',
+                duration_ms: 1.5,
+              },
+            ],
+            execution_timeline: [],
+            synthesized_explanation: 'Trained comparison complete: Random Forest ROC-AUC 0.84.',
+            rag_sources: [],
+            retrieved_measurements: {},
+            llm_mode: 'deterministic_tool_grounded_fallback',
+            disclaimer: 'Educational use only.',
+          }),
+        );
+      }
+      return Promise.reject(new Error(`Unexpected URL: ${url}`));
+    });
+
+    render(<AgentAssistantPage />);
+    const textarea = await screen.findByPlaceholderText(/Analyse my dataset/i);
+    await user.type(textarea, 'Compare all three ML models.');
+    await user.click(screen.getByRole('button', { name: /Run Assistant/i }));
+
+    const trainBtn = await screen.findByRole('button', { name: /Train Models Now/i });
+    await user.click(trainBtn);
+
+    expect(
+      await screen.findByText(/Trained comparison complete: Random Forest ROC-AUC 0\.84\./i),
+    ).toBeInTheDocument();
+  });
 });

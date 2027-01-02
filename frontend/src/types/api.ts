@@ -1031,6 +1031,10 @@ export interface AgentReportPreview {
 
 export interface AgentQueryResponse extends AgentAuditEntry {
   confirmation_required: boolean;
+  training_required?: boolean;
+  dataset_loaded?: boolean;
+  dataset_id?: string | null;
+  dataset_name?: string | null;
   execution_timeline?: AgentTimelineStep[];
   rag_sources?: AgentRagSource[];
   report_preview?: AgentReportPreview | null;
