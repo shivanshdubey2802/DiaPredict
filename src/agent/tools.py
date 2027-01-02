@@ -204,14 +204,14 @@ def analyze_confusion_tradeoffs(assets: dict, threshold: float = 0.5) -> dict[st
 def get_feature_importance(assets: dict, n_repeats: int = 10) -> dict[str, Any]:
     _, _, _, models, report = _require_active_models(assets)
     cache = assets.setdefault("cache", {})
-    eff_repeats = min(n_repeats, 6) if len(assets["X_test"]) > 2000 else n_repeats
+    eff_repeats = min(n_repeats, 5)
     comp_key = ("xai_global_comp", report["trained_at_utc"], report["dataset_sha256"], eff_repeats)
     if comp_key in cache:
         per_model = cache[comp_key]["per_model"]
         source = "cached"
     else:
         comp = xai.importance_comparison(
-            models, assets["X_test"], assets["y_test"], n_repeats=eff_repeats, max_samples=500
+            models, assets["X_test"], assets["y_test"], n_repeats=eff_repeats, max_samples=300
         )
         per_model = {
             m: comp[comp["model"] == m][["feature", "importance_mean", "importance_std"]]

@@ -305,6 +305,18 @@ export function AgentAssistantPage() {
                 {(response.selected_agents ?? []).join(', ') || 'Safety Guard'}
               </span>
             </div>
+            {(response.status === 'partial_failure' || response.status === 'failed') && (
+              <div className="mt-1 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+                <strong>Partial / Failed Execution:</strong>{' '}
+                {response.concise_result || 'One or more tools could not complete.'}{' '}
+                {(response.tool_trace ?? []).some((t) => t.error?.includes('Train models first')) && (
+                  <span>
+                    Active dataset models are not trained yet—train models in <strong>Overview</strong> or{' '}
+                    <strong>Dataset Explorer</strong>, then re-run this query. Successful tool outputs are preserved below.
+                  </span>
+                )}
+              </div>
+            )}
           </div>
 
           {response.execution_timeline && response.execution_timeline.length > 0 && (
