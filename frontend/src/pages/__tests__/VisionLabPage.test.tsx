@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { VisionLabPage } from '../VisionLabPage';
 
 function makeJsonResponse(body: unknown, status = 200) {
@@ -15,8 +16,9 @@ describe('VisionLabPage cloud mode', () => {
     vi.restoreAllMocks();
   });
 
-  it('shows Dataset Not Configured, hides Windows local path & Browse button, and hides stale epoch 5/5 in cloud mode', async () => {
-    vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+  it('shows 4 separate statuses, blocks Windows paths from being sent to Render, and disables verification/training', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
       const url = typeof input === 'string' ? input : input.toString();
       if (url.endsWith('/api/vision/status')) {
         return Promise.resolve(
@@ -80,11 +82,23 @@ describe('VisionLabPage cloud mode', () => {
     render(<VisionLabPage />);
 
     expect(await screen.findByText('Dataset Not Configured')).toBeInTheDocument();
-    expect(screen.getByText(/Cloud Mode: Dataset Not Configured/i)).toBeInTheDocument();
+    expect(screen.getByText('Browser Folder Inspected')).toBeInTheDocument();
+    expect(screen.getByText('Required Files Found')).toBeInTheDocument();
+    expect(screen.getByText('Backend Path Configured')).toBeInTheDocument();
+    expect(screen.getByText('Blocked (Cloud Mode)')).toBeInTheDocument();
+    expect(screen.getByText('Backend Validation Passed')).toBeInTheDocument();
+    expect(screen.getByText('Blocked / Not Validated')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Browse Dataset Folder/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/Epoch 5\/5/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Verify Splits & Tensor Preprocessing/i })).toBeDisabled();
+
+    // Entering a Windows path in cloud mode must block locally and NOT send to Render
+    const pathInput = screen.getByPlaceholderText(/D:\\Datasets\\aptos2019/i);
+    await user.type(pathInput, 'D:\\Datasets\\aptos2019');
+    await user.click(screen.getByRole('button', { name: /Validate & Set Folder/i }));
     expect(
-      screen.getByText(/Training is blocked because the APTOS 2019 dataset is not configured on this host/i),
+      await screen.findByText(/Do not send Windows paths to Render/i),
     ).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([u]) => String(u).endsWith('/api/vision/dataset-path'))).toBe(false);
   });
 });

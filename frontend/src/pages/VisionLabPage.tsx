@@ -57,7 +57,7 @@ export function VisionLabPage() {
 
   const [datasetPathInput, setDatasetPathInput] = useState('');
   const [datasetBusy, setDatasetBusy] = useState(false);
-  const [datasetActionMsg, setDatasetActionMsg] = useState<string | null>(null);
+  const [datasetNotice, setDatasetNotice] = useState<{ kind: 'success' | 'info' | 'warning'; text: string } | null>(null);
   const [datasetActionErr, setDatasetActionErr] = useState<string | null>(null);
   const [browserScan, setBrowserScan] = useState<BrowserScanSummary | null>(null);
   const [backendSamples, setBackendSamples] = useState<VisionSampleImage[]>([]);
@@ -128,15 +128,28 @@ export function VisionLabPage() {
   const handleSetDatasetPath = async (e: React.FormEvent) => {
     e.preventDefault();
     setDatasetActionErr(null);
-    setDatasetActionMsg(null);
+    setDatasetNotice(null);
+    const trimmed = datasetPathInput.trim();
+    if (statusQuery.data?.render_memory_limited && /^[A-Za-z]:[\\/]/.test(trimmed)) {
+      setDatasetActionErr(
+        `Windows local path '${trimmed}' cannot be accessed by the remote Render cloud server. Do not send Windows paths to Render—run DiaPredict locally on Windows to validate and train on local APTOS folders.`,
+      );
+      return;
+    }
     setDatasetBusy(true);
     try {
-      const res = await api.setVisionDatasetPath(datasetPathInput);
+      const res = await api.setVisionDatasetPath(trimmed);
       setBrowserScan(null);
-      setDatasetActionMsg(
+      setDatasetNotice(
         res.dataset.validation_passed
-          ? `Dataset validated (${res.dataset.valid_images ?? 0} valid training images, ${res.dataset.n_test_images ?? 0} test images).`
-          : 'Folder updated, but dataset validation reported missing or invalid items below.',
+          ? {
+              kind: 'success',
+              text: `Backend dataset validated (${res.dataset.valid_images ?? 0} valid training images, ${res.dataset.n_test_images ?? 0} test images).`,
+            }
+          : {
+              kind: 'warning',
+              text: 'Backend path updated, but dataset validation reported missing or invalid items below.',
+            },
       );
       statusQuery.reload();
     } catch (err) {
@@ -148,17 +161,23 @@ export function VisionLabPage() {
 
   const handleBrowseFolder = async () => {
     setDatasetActionErr(null);
-    setDatasetActionMsg(null);
+    setDatasetNotice(null);
     setDatasetBusy(true);
     try {
       const res = await api.browseVisionFolder();
       if (!res.cancelled && res.dataset) {
         setBrowserScan(null);
         setDatasetPathInput(res.dataset.expected_path);
-        setDatasetActionMsg(
+        setDatasetNotice(
           res.dataset.validation_passed
-            ? `Selected & validated (${res.dataset.valid_images ?? 0} valid training images, ${res.dataset.n_test_images ?? 0} test images).`
-            : 'Folder selected, but dataset validation reported missing or invalid items below.',
+            ? {
+                kind: 'success',
+                text: `Selected & backend validated (${res.dataset.valid_images ?? 0} valid training images, ${res.dataset.n_test_images ?? 0} test images).`,
+              }
+            : {
+                kind: 'warning',
+                text: 'Folder selected, but backend validation reported missing or invalid items below.',
+              },
         );
         statusQuery.reload();
       }
@@ -171,7 +190,7 @@ export function VisionLabPage() {
 
   const handleSelectDatasetFolder = async () => {
     setDatasetActionErr(null);
-    setDatasetActionMsg(null);
+    setDatasetNotice(null);
 
     const picker = (window as Window & {
       showDirectoryPicker?: (opts?: { mode?: 'read' | 'readwrite' }) => Promise<FileSystemDirectoryHandle>;
@@ -269,7 +288,11 @@ export function VisionLabPage() {
         { name: 'sample_submission.csv', present: sampleSubCsv.present, count: sampleSubCsv.rowCount, kind: 'rows' },
       ];
 
-      const resolved = await api.resolveLocalVisionFolder(dirHandle.name, datasetPathInput);
+      const foundCount = requiredItems.filter((item) => item.present).length;
+      const isCloud = Boolean(statusQuery.data?.render_memory_limited);
+      const resolved = isCloud
+        ? { matched: false, resolved_path: null as string | null, dataset: undefined }
+        : await api.resolveLocalVisionFolder(dirHandle.name, datasetPathInput);
       setBrowserScan({
         folderName: dirHandle.name,
         requiredItems,
@@ -280,14 +303,23 @@ export function VisionLabPage() {
 
       if (resolved.matched && resolved.resolved_path) {
         setDatasetPathInput(resolved.resolved_path);
-        setDatasetActionMsg(
-          `Selected '${dirHandle.name}' and connected FastAPI backend to ${resolved.resolved_path} (without uploading dataset).`,
-        );
+        setDatasetNotice({
+          kind: resolved.dataset?.validation_passed ? 'success' : 'warning',
+          text: resolved.dataset?.validation_passed
+            ? `Selected '${dirHandle.name}' and backend validated ${resolved.resolved_path} (without uploading dataset).`
+            : `Connected backend to ${resolved.resolved_path}, but backend validation reported missing or invalid items.`,
+        });
         statusQuery.reload();
+      } else if (isCloud) {
+        setDatasetNotice({
+          kind: 'info',
+          text: `Browser folder inspected ('${dirHandle.name}': ${foundCount}/5 required items found locally). Browser folder selection cannot expose a Windows directory to the remote Render backend—run DiaPredict locally on Windows to validate and train.`,
+        });
       } else {
-        setDatasetActionMsg(
-          `Inspected '${dirHandle.name}' locally in browser (zero upload). Confirm the local path (e.g. D:\\Datasets\\aptos2019) and click "Validate & Set Folder" to connect the backend.`,
-        );
+        setDatasetNotice({
+          kind: 'info',
+          text: `Browser folder inspected ('${dirHandle.name}': ${foundCount}/5 required items found). Browser security hides the full OS path—enter the local path (e.g. D:\\Datasets\\aptos2019) and click "Validate & Set Folder", or use "Browse Dataset Folder".`,
+        });
       }
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
@@ -666,10 +698,22 @@ export function VisionLabPage() {
               </button>
             </form>
 
-            {datasetActionMsg && (
-              <div className="mt-2.5 flex items-center gap-2 rounded-md border border-teal-200 bg-teal-50/70 px-3 py-2 text-xs font-medium text-teal-900">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-700" />
-                <span>{datasetActionMsg}</span>
+            {datasetNotice && (
+              <div
+                className={`mt-2.5 flex items-start gap-2 rounded-md border px-3 py-2 text-xs font-medium ${
+                  datasetNotice.kind === 'success'
+                    ? 'border-teal-200 bg-teal-50/70 text-teal-900'
+                    : datasetNotice.kind === 'warning'
+                    ? 'border-amber-200 bg-amber-50/70 text-amber-900'
+                    : 'border-blue-200 bg-blue-50/70 text-blue-900'
+                }`}
+              >
+                {datasetNotice.kind === 'success' ? (
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+                ) : (
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                )}
+                <span>{datasetNotice.text}</span>
               </div>
             )}
             {datasetActionErr && (
@@ -678,6 +722,48 @@ export function VisionLabPage() {
                 <span>{datasetActionErr}</span>
               </div>
             )}
+
+            {(() => {
+              const items = browserScan?.requiredItems ?? st.dataset.required_items ?? [];
+              const foundCount = items.filter((item) => item.present).length;
+              const backendConfigured = Boolean(st.dataset.available && !st.render_memory_limited);
+              return (
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                    <div className="text-slate-500">Browser Folder Inspected</div>
+                    <div className="mt-0.5 font-mono font-semibold text-slate-900">
+                      {browserScan ? `Yes (${browserScan.folderName})` : 'Not inspected'}
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                    <div className="text-slate-500">Required Files Found</div>
+                    <div className="mt-0.5 font-mono font-semibold text-slate-900">
+                      {items.length > 0 ? `${foundCount}/5` : '0/5'}
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                    <div className="text-slate-500">Backend Path Configured</div>
+                    <div className="mt-0.5 truncate font-mono font-semibold text-slate-900">
+                      {st.render_memory_limited
+                        ? 'Blocked (Cloud Mode)'
+                        : backendConfigured
+                        ? st.dataset.expected_path
+                        : 'Not configured'}
+                    </div>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                    <div className="text-slate-500">Backend Validation Passed</div>
+                    <div
+                      className={`mt-0.5 font-mono font-semibold ${
+                        st.dataset.validation_passed ? 'text-teal-800' : 'text-rose-800'
+                      }`}
+                    >
+                      {st.dataset.validation_passed ? 'Passed' : 'Blocked / Not Validated'}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             {(() => {
               const items = browserScan?.requiredItems ?? st.dataset.required_items ?? [];
@@ -784,7 +870,7 @@ export function VisionLabPage() {
                 <button
                   type="button"
                   onClick={handleRunIntegrityReport}
-                  disabled={integrityBusy || !st.dataset.available}
+                  disabled={integrityBusy || !st.dataset.validation_passed}
                   className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-40"
                 >
                   {integrityBusy && <Loader2 className="h-3 w-3 animate-spin" />}
