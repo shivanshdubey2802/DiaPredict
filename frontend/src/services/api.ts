@@ -217,7 +217,7 @@ export const api = {
   },
   getAnalytics: (signal?: AbortSignal) => request<HealthAnalyticsResponse>('/api/analytics', { signal }),
   evaluateModels: (threshold: number, signal?: AbortSignal) =>
-    request<ModelEvaluateResponse>(`/api/models/evaluate?threshold=${threshold}`, { signal }),
+    request<ModelEvaluateResponse>(`/api/models/evaluate?threshold=${threshold}`, { signal }, 90000),
   predict: (patient: PatientPayload, modelName: string, threshold: number) =>
     request<PredictResponse>('/api/predict', {
       method: 'POST',
