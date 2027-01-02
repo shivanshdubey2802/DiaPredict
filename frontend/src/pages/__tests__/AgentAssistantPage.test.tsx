@@ -205,6 +205,21 @@ describe('AgentAssistantPage integration', () => {
       if (url.endsWith('/api/agent/info')) {
         return Promise.resolve(makeJsonResponse({ agents: [], audit_log: [] }));
       }
+      if (url.endsWith('/api/ready')) {
+        return Promise.resolve(
+          makeJsonResponse({
+            state: trained ? 'ready' : 'training_required',
+            startup_phase: 'ready',
+            backend_reachable: true,
+            dataset_loaded: true,
+            dataset_id: 'ds-test',
+            dataset_name: 'Test',
+            models_trained: trained,
+            models: trained ? ['Logistic Regression', 'Random Forest', 'SVM'] : [],
+            trained_at_utc: trained ? '2027-01-02T10:06:00+00:00' : null,
+          }),
+        );
+      }
       if (url.includes('/api/dataset/train')) {
         trained = true;
         return Promise.resolve(makeJsonResponse({ status: 'trained' }));
@@ -287,5 +302,73 @@ describe('AgentAssistantPage integration', () => {
     expect(
       await screen.findByText(/Trained comparison complete: Random Forest ROC-AUC 0\.84\./i),
     ).toBeInTheDocument();
+  });
+
+  it('handles training failure without re-running agent query and resets Train Models Now button', async () => {
+    const user = userEvent.setup();
+    let agentQueryCalls = 0;
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url.endsWith('/api/agent/info')) {
+        return Promise.resolve(makeJsonResponse({ agents: [], audit_log: [] }));
+      }
+      if (url.endsWith('/api/ready')) {
+        return Promise.resolve(
+          makeJsonResponse({
+            state: 'training_required',
+            startup_phase: 'ready',
+            backend_reachable: true,
+            dataset_loaded: true,
+            dataset_id: 'ds-test',
+            dataset_name: 'Test',
+            models_trained: false,
+            models: [],
+            trained_at_utc: null,
+          }),
+        );
+      }
+      if (url.includes('/api/dataset/train')) {
+        return Promise.resolve(makeJsonResponse({ detail: 'Simulated training failure' }, 500));
+      }
+      if (url.endsWith('/api/agent/query')) {
+        agentQueryCalls += 1;
+        return Promise.resolve(
+          makeJsonResponse({
+            audit_id: 'agt-train-fail',
+            timestamp_utc: '2027-01-02T10:05:00+00:00',
+            query: 'Compare all three ML models.',
+            selected_agents: ['Model Evaluation Agent'],
+            authorization_status: 'authorized_read_only',
+            status: 'training_required',
+            training_required: true,
+            dataset_loaded: true,
+            executed: false,
+            confirmation_required: false,
+            concise_result: 'Training required.',
+            tool_trace: [],
+            execution_timeline: [],
+            synthesized_explanation: 'Training Required.',
+            rag_sources: [],
+            retrieved_measurements: {},
+            llm_mode: 'pre_execution_check',
+            disclaimer: 'Educational use only.',
+          }),
+        );
+      }
+      return Promise.reject(new Error(`Unexpected URL: ${url}`));
+    });
+
+    render(<AgentAssistantPage />);
+    const textarea = await screen.findByPlaceholderText(/Analyse my dataset/i);
+    await user.type(textarea, 'Compare all three ML models.');
+    await user.click(screen.getByRole('button', { name: /Run Assistant/i }));
+
+    const trainBtn = await screen.findByRole('button', { name: /Train Models Now/i });
+    await user.click(trainBtn);
+
+    expect(await screen.findByText(/Simulated training failure/i)).toBeInTheDocument();
+    expect(agentQueryCalls).toBe(1);
+    expect(screen.getByRole('button', { name: /Train Models Now/i })).toBeEnabled();
   });
 });

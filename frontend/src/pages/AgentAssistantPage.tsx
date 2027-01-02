@@ -75,6 +75,13 @@ export function AgentAssistantPage() {
     setError(null);
     try {
       await api.trainActiveDataset(true);
+      const readiness = await api.getReadiness();
+      if (readiness.state !== 'ready' || !readiness.models_trained) {
+        setError(
+          `Training finished, but backend readiness is '${readiness.state}' (models_trained=${String(readiness.models_trained)}). Please retry training before running the assistant.`,
+        );
+        return;
+      }
       await submitQuery(retryQuery);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Model training failed.');
@@ -346,7 +353,7 @@ export function AgentAssistantPage() {
                     onClick={() => void handleTrainAndRetry(response.query)}
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
                   >
-                    {trainingModels ? 'Training Models...' : 'Train Models Now'}
+                    {trainingModels ? 'Waking & Training Models...' : 'Train Models Now'}
                   </button>
                 )}
               </div>

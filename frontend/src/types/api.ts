@@ -1029,6 +1029,18 @@ export interface AgentReportPreview {
   export_links: Record<string, string>;
 }
 
+export interface BackendReadinessResponse {
+  state: 'starting' | 'ready' | 'training_required' | 'unavailable';
+  startup_phase: string;
+  backend_reachable: boolean;
+  dataset_loaded: boolean;
+  dataset_id: string | null;
+  dataset_name: string | null;
+  models_trained: boolean;
+  models: string[];
+  trained_at_utc: string | null;
+}
+
 export interface AgentQueryResponse extends AgentAuditEntry {
   confirmation_required: boolean;
   training_required?: boolean;

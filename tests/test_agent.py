@@ -266,3 +266,29 @@ def test_agent_model_comparison_untrained_trained_switch_and_cold_start():
         d_after = r_after_sw.json()
         assert d_after["status"] == "completed"
         assert d_after["retrieved_measurements"]["compare_models"]["dataset_id"] == new_id
+
+
+def test_readiness_endpoint_distinguishes_all_states():
+    with TestClient(app) as client:
+        r0 = client.get("/api/ready")
+        assert r0.status_code == 200
+        assert r0.json()["state"] == "training_required"
+        assert r0.json()["models_trained"] is False
+
+        app.state.startup_phase = "starting"
+        r_start = client.get("/api/ready")
+        assert r_start.json()["state"] == "starting"
+
+        app.state.startup_phase = "unavailable"
+        r_unavail = client.get("/api/ready")
+        assert r_unavail.json()["state"] == "unavailable"
+
+        app.state.startup_phase = "ready"
+        client.post("/api/dataset/load-sample")
+        client.post("/api/dataset/train?fast=true")
+        r_ready = client.get("/api/ready")
+        assert r_ready.status_code == 200
+        dr = r_ready.json()
+        assert dr["state"] == "ready"
+        assert dr["models_trained"] is True
+        assert len(dr["models"]) == 3

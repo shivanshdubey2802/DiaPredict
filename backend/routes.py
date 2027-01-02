@@ -196,6 +196,43 @@ def health(request: Request):
     }
 
 
+@router.get("/ready")
+def readiness(request: Request):
+    """Report backend readiness distinguishing starting, ready, training_required, and unavailable."""
+    startup_phase = getattr(request.app.state, "startup_phase", "ready")
+    s = getattr(request.app.state, "assets", None)
+    if startup_phase == "unavailable" or s is None:
+        return {
+            "state": "unavailable",
+            "startup_phase": startup_phase,
+            "backend_reachable": True,
+            "dataset_loaded": False,
+            "dataset_id": None,
+            "dataset_name": None,
+            "models_trained": False,
+            "models": [],
+            "trained_at_utc": None,
+        }
+    matched = _models_match_active_dataset(s)
+    if startup_phase == "starting":
+        state = "starting"
+    elif matched:
+        state = "ready"
+    else:
+        state = "training_required"
+    return {
+        "state": state,
+        "startup_phase": startup_phase,
+        "backend_reachable": True,
+        "dataset_loaded": s.get("df") is not None,
+        "dataset_id": s.get("dataset_id"),
+        "dataset_name": s.get("dataset_name"),
+        "models_trained": matched,
+        "models": list(s["models"].keys()) if matched else [],
+        "trained_at_utc": s["report"]["trained_at_utc"] if matched and s.get("report") else None,
+    }
+
+
 @router.get("/dataset/status")
 def get_dataset_status(request: Request):
     return _dataset_status_payload(_state(request))

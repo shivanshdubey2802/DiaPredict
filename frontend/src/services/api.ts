@@ -28,6 +28,7 @@ import type {
   AgentAuditEntry,
   AgentInfoItem,
   AgentQueryResponse,
+  BackendReadinessResponse,
 } from '../types/api';
 
 export const API_BASE_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || 'http://127.0.0.1:8000';
@@ -77,7 +78,7 @@ async function request<T>(path: string, options?: RequestInit, timeoutMs = 65000
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
   const isIdempotentGet = !options?.method || options.method.toUpperCase() === 'GET';
-  const maxRetries = isIdempotentGet ? 2 : 0;
+  const maxRetries = isIdempotentGet ? 3 : 0;
 
   if (isIdempotentGet && _attempt === 0 && !options?.signal) {
     const dedupKey = `${path}::${token ?? ''}`;
@@ -224,14 +225,47 @@ export const api = {
   clearDataset: () => request<DatasetStatusResponse>('/api/dataset/clear', { method: 'POST' }),
   loadSampleDataset: () => request<DatasetStatusResponse>('/api/dataset/load-sample', { method: 'POST' }, 15000),
   loadBrfssDataset: () => request<DatasetStatusResponse>('/api/dataset/load-brfss', { method: 'POST' }, 180000),
-  trainActiveDataset: (fast = true) =>
-    request<DatasetStatusResponse & { n_train: number; n_test: number }>(
+  getReadiness: (signal?: AbortSignal) => request<BackendReadinessResponse>('/api/ready', { signal }, 25000),
+  waitForBackendReady: async (opts?: { maxAttempts?: number; signal?: AbortSignal }): Promise<BackendReadinessResponse> => {
+    const maxAttempts = opts?.maxAttempts ?? 4;
+    let lastErr: unknown = null;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      if (opts?.signal?.aborted) {
+        throw new ApiError('Backend readiness check cancelled.', 499);
+      }
+      try {
+        const res = await request<BackendReadinessResponse>('/api/ready', { signal: opts?.signal }, 25000);
+        if (res.state === 'unavailable') {
+          throw new ApiError('FastAPI backend reported unavailable state.', 503);
+        }
+        if (res.state === 'ready' || res.state === 'training_required') {
+          return res;
+        }
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 503 && err.message.includes('unavailable')) {
+          throw err;
+        }
+        lastErr = err;
+      }
+      if (attempt < maxAttempts - 1) {
+        const delayMs = Math.min(2000 * (attempt + 1), 6000);
+        await new Promise((r) => window.setTimeout(r, delayMs));
+      }
+    }
+    throw lastErr instanceof Error
+      ? lastErr
+      : new ApiError(`Cannot reach FastAPI backend at ${BASE_URL}. Please retry after cold start.`, 0);
+  },
+  trainActiveDataset: async (fast = true) => {
+    await api.waitForBackendReady();
+    return request<DatasetStatusResponse & { n_train: number; n_test: number }>(
       `/api/dataset/train?fast=${fast}`,
       {
         method: 'POST',
       },
       180000,
-    ),
+    );
+  },
   getDatasetExplorer: (params: { feature?: string; outcome: string; limit: number; offset: number }, signal?: AbortSignal) => {
     const q = new URLSearchParams({
       outcome: params.outcome,

@@ -83,6 +83,7 @@ def load_assets() -> dict:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    app.state.startup_phase = "starting"
     try:
         init_auth_db()
     except AuthDatabaseError as exc:
@@ -107,6 +108,7 @@ async def lifespan(app: FastAPI):
             app.state.assets = empty_assets()
     else:
         app.state.assets = empty_assets()
+    app.state.startup_phase = "ready"
     yield
 
 
