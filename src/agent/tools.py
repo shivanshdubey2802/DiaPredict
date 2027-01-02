@@ -362,16 +362,50 @@ def suggest_next_experiments(assets: dict) -> dict[str, Any]:
 
 def check_vision_status(_assets: dict) -> dict[str, Any]:
     import importlib.util
+    import os
 
     has_tv = importlib.util.find_spec("torchvision") is not None
     ds = dataset_status()
     ckpt = CHECKPOINT_PATH.exists()
+    is_render = os.getenv("RENDER", "").lower() == "true"
+    allow_render = os.getenv("ALLOW_RENDER_VISION_INFERENCE", "0") == "1"
+    render_limited = is_render and not allow_render
+
+    training_mode = None
+    if EVAL_REPORT_PATH.exists():
+        try:
+            ev = json.loads(EVAL_REPORT_PATH.read_text(encoding="utf-8"))
+            if ev.get("smoke_test"):
+                training_mode = "smoke_test"
+            elif ev.get("cpu_lite"):
+                training_mode = "cpu_lite"
+            else:
+                training_mode = "full"
+        except Exception:
+            pass
+
+    dataset_validated = bool(ds.get("validation_passed"))
+    inference_ready = bool(ckpt and has_tv and not render_limited)
+    if not dataset_validated and not ckpt:
+        v_status = "dataset_unavailable"
+    elif render_limited:
+        v_status = "inference_unavailable_render_memory_limit"
+    elif ckpt and has_tv and dataset_validated:
+        v_status = "ready"
+    elif ckpt and has_tv:
+        v_status = "checkpoint_loaded_dataset_unavailable"
+    else:
+        v_status = "pending_dataset_and_training"
+
     return {
         "dataset_available": ds["available"],
+        "dataset_validated": dataset_validated,
         "checkpoint_exists": ckpt,
+        "training_mode": training_mode,
         "torchvision_installed": has_tv,
-        "inference_ready": bool(ckpt and has_tv),
-        "status": "ready" if (ckpt and has_tv) else "pending_dataset_and_training",
+        "render_memory_limited": render_limited,
+        "inference_ready": inference_ready,
+        "status": v_status,
     }
 
 
@@ -411,7 +445,11 @@ def generate_structured_report(assets: dict) -> dict[str, Any]:
     if has_active:
         df, feats, target, models, rep = _require_active_models(assets)
         X_test, y_test = assets["X_test"], assets["y_test"]
-        evals = {name: evaluate_model(m, X_test, y_test, threshold=0.5) for name, m in models.items()}
+        use_cached = all("test_metrics" in rm for rm in rep.get("models", {}).values())
+        evals = {
+            name: (rep["models"][name]["test_metrics"] if use_cached else evaluate_model(m, X_test, y_test, threshold=0.5))
+            for name, m in models.items()
+        }
         best_model = max(evals, key=lambda k: evals[k]["roc_auc"])
         exp_id = experiments._make_experiment_id(rep)
         ds_name = assets.get("dataset_name") or "active_dataset"

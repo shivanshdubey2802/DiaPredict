@@ -399,14 +399,20 @@ export function VisionLabPage() {
   }
 
   const st = statusQuery.data;
-  const visionState: 'Training' | 'Trained' | 'Pending Training' | 'Pending Dataset' =
+  const visionState =
     trainQuery.data?.status === 'running'
       ? 'Training'
-      : st.inference_ready
+      : st.render_memory_limited && !st.inference_ready
+      ? 'Inference Unavailable (512 MB Limit)'
+      : st.inference_ready && st.training_mode === 'smoke_test'
+      ? 'Smoke Test Completed'
+      : st.inference_ready && st.dataset.validation_passed
       ? 'Trained'
+      : st.checkpoint_exists && !st.dataset.validation_passed
+      ? 'Checkpoint Loaded · Dataset Unavailable'
       : st.dataset.validation_passed
-      ? 'Pending Training'
-      : 'Pending Dataset';
+      ? 'Dataset Validated · Pending Training'
+      : 'Dataset Unavailable';
 
   const stateBadgeClass =
     visionState === 'Trained'
@@ -475,9 +481,23 @@ export function VisionLabPage() {
             />
             <MetricCard
               label="EfficientNet-B0 Checkpoint"
-              value={st.checkpoint_exists ? 'Loaded' : 'Pending'}
-              sublabel="models/vision/efficientnet_b0_aptos.pt"
-              accent={st.checkpoint_exists ? 'teal' : 'slate'}
+              value={
+                st.checkpoint_exists
+                  ? st.inference_ready
+                    ? st.training_mode === 'smoke_test'
+                      ? 'Smoke Test'
+                      : 'Loaded'
+                    : 'Artifact Only'
+                  : 'Pending'
+              }
+              sublabel={
+                st.render_memory_limited
+                  ? 'Inference disabled on 512 MB Free Tier'
+                  : st.training_mode === 'cpu_lite'
+                  ? 'CPU-Lite checkpoint (models/vision/)'
+                  : 'models/vision/efficientnet_b0_aptos.pt'
+              }
+              accent={st.checkpoint_exists && st.inference_ready ? 'teal' : 'slate'}
             />
             <MetricCard
               label="PyTorch Runtime"
@@ -852,7 +872,10 @@ export function VisionLabPage() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-slate-900 uppercase">
-                    Status: {trainQuery.data.status} · Epoch {trainQuery.data.current_epoch}/{trainQuery.data.total_epochs}
+                    {trainQuery.data.stale_without_dataset
+                      ? `Pre-computed Artifact (Dataset Missing on Host) · ${trainQuery.data.training_mode ?? 'checkpoint'}`
+                      : `Status: ${trainQuery.data.status}`}{' '}
+                    · Epoch {trainQuery.data.current_epoch}/{trainQuery.data.total_epochs}
                   </span>
                   {trainQuery.data.best_val_qwk !== undefined && (
                     <span className="font-mono text-slate-600">
@@ -920,13 +943,22 @@ python -m src.vision.train --cpu-lite --epochs 5`}
               />
               <button
                 type="submit"
-                disabled={!selectedFile || predicting}
+                disabled={!selectedFile || predicting || (Boolean(st.render_memory_limited) && !st.inference_ready)}
                 className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-40"
               >
                 <Upload className="h-3.5 w-3.5" />
                 {predicting ? 'Analyzing Image...' : 'Analyze Retinal Image'}
               </button>
             </form>
+            {st.render_memory_limited && !st.inference_ready && (
+              <div className="mt-3 flex items-start gap-2 rounded border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  {st.inference_unavailable_reason ||
+                    'PyTorch + EfficientNet-B0 inference and Grad-CAM are unavailable on Render Free Tier (512 MB RAM). Run locally for live retinal image inference.'}
+                </span>
+              </div>
+            )}
             {clientFileError && (
               <div className="mt-3 rounded border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
                 {clientFileError}

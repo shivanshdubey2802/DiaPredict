@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -54,6 +55,24 @@ def _img_to_data_url(img) -> str:
     return f"data:image/png;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
 
 
+def _is_render_memory_limited() -> bool:
+    return os.getenv("RENDER", "").lower() == "true" and os.getenv("ALLOW_RENDER_VISION_INFERENCE", "0") != "1"
+
+
+def _read_training_mode() -> str | None:
+    if not EVAL_REPORT_PATH.exists():
+        return None
+    try:
+        ev = json.loads(EVAL_REPORT_PATH.read_text(encoding="utf-8"))
+        if ev.get("smoke_test"):
+            return "smoke_test"
+        if ev.get("cpu_lite"):
+            return "cpu_lite"
+        return "full"
+    except Exception:
+        return None
+
+
 @vision_router.get("/status")
 def get_vision_status():
     import importlib.metadata
@@ -70,16 +89,31 @@ def get_vision_status():
 
     ds = dataset_status()
     ckpt_exists = CHECKPOINT_PATH.exists()
-    ready = ckpt_exists and tv_installed
+    render_limited = _is_render_memory_limited()
+    ready = ckpt_exists and tv_installed and not render_limited
+    training_mode = _read_training_mode()
     model_version = None
     if EVAL_REPORT_PATH.exists():
         try:
             model_version = json.loads(EVAL_REPORT_PATH.read_text(encoding="utf-8")).get("model_version")
         except Exception:
             pass
+    unavailable_reason = (
+        "PyTorch + EfficientNet-B0 inference and Grad-CAM are disabled on Render Free Tier (512 MB RAM) to prevent out-of-memory restarts. Run locally for live retinal inference."
+        if render_limited
+        else None
+    )
     return {
         "inference_ready": ready,
-        "status": "ready" if ready else "pending_dataset_and_training",
+        "render_memory_limited": render_limited,
+        "inference_unavailable_reason": unavailable_reason,
+        "dataset_validated": bool(ds.get("validation_passed")),
+        "training_mode": training_mode,
+        "status": (
+            "ready"
+            if ready
+            else ("inference_unavailable_memory_limit" if render_limited else "pending_dataset_and_training")
+        ),
         "dataset": ds,
         "checkpoint_exists": ckpt_exists,
         "checkpoint_path": str(CHECKPOINT_PATH),
@@ -133,6 +167,14 @@ async def predict_retinal_image(file: UploadFile = File(...)):
         "normalization": "ImageNet mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]",
         "tensor_shape": "[1, 3, 224, 224]",
     }
+    if _is_render_memory_limited():
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Retinal image EfficientNet-B0 + Grad-CAM inference is unavailable on Render Free Tier (512 MB RAM) "
+                "to prevent out-of-memory restarts. Run DiaPredict locally to execute PyTorch inference."
+            ),
+        )
     try:
         import torch
         from src.vision.gradcam import generate_gradcam
@@ -213,6 +255,14 @@ async def image_quality_robustness(file: UploadFile = File(...)):
         ("jpeg_compression", 20.0, "JPEG Compression (q=20)"),
     ]
 
+    if _is_render_memory_limited():
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Retinal image robustness inference is unavailable on Render Free Tier (512 MB RAM) "
+                "to prevent out-of-memory restarts. Run DiaPredict locally to execute PyTorch inference."
+            ),
+        )
     try:
         import torch
         from src.vision.model import load_trained_checkpoint, preprocess_pil_to_tensor
@@ -316,9 +366,25 @@ def export_vision_experiments():
 
 @vision_router.get("/training-status")
 def get_vision_training_status():
+    ds = dataset_status()
+    training_mode = _read_training_mode()
     if not TRAINING_STATUS_PATH.exists():
-        return {"status": "idle", "current_epoch": 0, "total_epochs": 0, "history": []}
-    return json.loads(TRAINING_STATUS_PATH.read_text(encoding="utf-8"))
+        return {
+            "status": "idle",
+            "current_epoch": 0,
+            "total_epochs": 0,
+            "history": [],
+            "dataset_available": bool(ds.get("available")),
+            "dataset_validated": bool(ds.get("validation_passed")),
+            "training_mode": training_mode,
+            "stale_without_dataset": False,
+        }
+    data = json.loads(TRAINING_STATUS_PATH.read_text(encoding="utf-8"))
+    data["dataset_available"] = bool(ds.get("available"))
+    data["dataset_validated"] = bool(ds.get("validation_passed"))
+    data["training_mode"] = data.get("training_mode") or training_mode
+    data["stale_without_dataset"] = bool(data.get("status") == "completed" and not ds.get("validation_passed"))
+    return data
 
 
 @vision_router.post("/dataset-path")

@@ -48,10 +48,18 @@ def select_tools(query: str) -> tuple[list[str], str]:
         return ["log_isolated_experiment"], "state_changing"
 
     selected: list[str] = []
+    is_vision_query = any(w in q for w in ("vision", "retinal", "grad-cam", "gradcam", "aptos", "image", "efficientnet", "dr "))
+    is_history_query = any(w in q for w in ("history", "historical", "reproduc", "next experiment", "suggest", "past experiment"))
+    has_tabular_terms = any(w in q for w in ("logistic", "random forest", "svm", "tabular", "roc", "auc", "precision", "recall", "confusion", "cv", "all three", "all models"))
+
     if any(w in q for w in ("missing", "zero", "schema", "duplicate", "dataset", "quality", "rows", "outlier", "imbalance", "analyse", "analyze")):
         selected.extend(["inspect_dataset_schema", "analyze_missing_values", "get_dataset_summary"])
 
-    if any(w in q for w in ("compare", "model", "recall", "precision", "accuracy", "roc", "auc", "random forest", "svm", "logistic", "confusion", "cv", "best")):
+    if has_tabular_terms or (
+        any(w in q for w in ("compare", "model", "accuracy", "best"))
+        and not is_vision_query
+        and not is_history_query
+    ):
         selected.extend(["compare_models", "analyze_confusion_tradeoffs", "get_cv_results"])
 
     if any(w in q for w in ("shap", "importance", "explain", "calibration", "brier", "uncertainty", "feature")):
@@ -59,13 +67,13 @@ def select_tools(query: str) -> tuple[list[str], str]:
     if any(w in q for w in ("individual", "patient", "record", "what-if", "what if", "local", "predict")):
         selected.append("explain_individual_prediction")
 
-    if any(w in q for w in ("history", "historical", "reproduc", "next experiment", "suggest", "past experiment")):
+    if is_history_query:
         selected.extend(["list_historical_experiments", "compare_historical_experiments", "suggest_next_experiments"])
 
-    if any(w in q for w in ("vision", "retinal", "grad-cam", "gradcam", "aptos", "image", "efficientnet", "dr ")):
+    if is_vision_query:
         selected.extend(["check_vision_status", "get_vision_evaluation"])
 
-    if any(w in q for w in ("report", "export", "summary", "latest")):
+    if any(w in q for w in ("research report", "generate report", "export", "summary", "latest")):
         selected.extend(["compile_experiment_summary", "generate_structured_report", "get_report_export_links"])
     elif "experiment" in q and "list_historical_experiments" not in selected:
         selected.extend(["list_historical_experiments", "compile_experiment_summary"])

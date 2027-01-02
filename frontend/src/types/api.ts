@@ -784,6 +784,10 @@ export interface VisionQualityMetrics {
 
 export interface VisionStatusResponse {
   inference_ready: boolean;
+  render_memory_limited?: boolean;
+  inference_unavailable_reason?: string | null;
+  dataset_validated?: boolean;
+  training_mode?: 'smoke_test' | 'cpu_lite' | 'full' | null;
   status: string;
   dataset: {
     available: boolean;
@@ -957,6 +961,10 @@ export interface VisionTrainingStatusResponse {
   duration_sec?: number;
   device?: string;
   error?: string;
+  dataset_available?: boolean;
+  dataset_validated?: boolean;
+  training_mode?: 'smoke_test' | 'cpu_lite' | 'full' | null;
+  stale_without_dataset?: boolean;
   history: Array<{
     epoch: number;
     train_loss: number;

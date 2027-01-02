@@ -68,13 +68,27 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, options?: RequestInit, timeoutMs = 65000, _retry = true): Promise<T> {
+const _inflightGets = new Map<string, Promise<unknown>>();
+
+async function request<T>(path: string, options?: RequestInit, timeoutMs = 65000, _attempt = 0): Promise<T> {
   const token = getAuthToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
   const isIdempotentGet = !options?.method || options.method.toUpperCase() === 'GET';
+  const maxRetries = isIdempotentGet ? 2 : 0;
+
+  if (isIdempotentGet && _attempt === 0 && !options?.signal) {
+    const dedupKey = `${path}::${token ?? ''}`;
+    const existing = _inflightGets.get(dedupKey);
+    if (existing) return existing as Promise<T>;
+    const p = request<T>(path, options, timeoutMs, 1).finally(() => {
+      _inflightGets.delete(dedupKey);
+    });
+    _inflightGets.set(dedupKey, p);
+    return p;
+  }
 
   const controller = new AbortController();
   let timedOut = false;
@@ -112,9 +126,10 @@ async function request<T>(path: string, options?: RequestInit, timeoutMs = 65000
       );
     }
     if (err instanceof TypeError) {
-      if (_retry && isIdempotentGet && !externalSignal?.aborted) {
-        await new Promise((r) => window.setTimeout(r, 2500));
-        return request<T>(path, options, timeoutMs, false);
+      if (_attempt <= maxRetries && isIdempotentGet && !externalSignal?.aborted) {
+        const delayMs = 2000 * Math.pow(2, Math.max(0, _attempt - 1));
+        await new Promise((r) => window.setTimeout(r, Math.min(delayMs, 6000)));
+        return request<T>(path, options, timeoutMs, _attempt + 1);
       }
       throw new ApiError(
         `Cannot reach FastAPI backend at ${BASE_URL}. Ensure the backend service is running and reachable, then retry.`,
@@ -127,9 +142,10 @@ async function request<T>(path: string, options?: RequestInit, timeoutMs = 65000
     if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
   }
 
-  if (!res.ok && _retry && isIdempotentGet && (res.status === 502 || res.status === 503 || res.status === 504) && !externalSignal?.aborted) {
-    await new Promise((r) => window.setTimeout(r, 2500));
-    return request<T>(path, options, timeoutMs, false);
+  if (!res.ok && _attempt <= maxRetries && isIdempotentGet && (res.status === 502 || res.status === 503 || res.status === 504) && !externalSignal?.aborted) {
+    const delayMs = 2000 * Math.pow(2, Math.max(0, _attempt - 1));
+    await new Promise((r) => window.setTimeout(r, Math.min(delayMs, 6000)));
+    return request<T>(path, options, timeoutMs, _attempt + 1);
   }
 
   if (!res.ok) {
