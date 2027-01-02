@@ -16,6 +16,16 @@ import { ErrorState, LoadingState, MetricCard, SectionCard } from '../components
 import { useAsync } from '../hooks/useAsync';
 import { api } from '../services/api';
 import { formatFixed, formatSignedFixed } from '../utils/format';
+import {
+  SYNTHETIC_CLASS_COUNTS,
+  SYNTHETIC_DEMO_DISCLAIMER,
+  SYNTHETIC_EVAL_RESPONSE,
+  SYNTHETIC_PREDICT_RESPONSE,
+  SYNTHETIC_REQUIRED_ITEMS,
+  SYNTHETIC_ROBUSTNESS_RESPONSE,
+  SYNTHETIC_SAMPLES,
+  SYNTHETIC_TRAINING_STATUS,
+} from '../data/visionSyntheticDemo';
 import type {
   VisionExperimentCompareResponse,
   VisionIntegrityReportResponse,
@@ -42,6 +52,7 @@ const DR_LABEL_MAP: Record<string, string> = {
 
 export function VisionLabPage() {
   const [tab, setTab] = useState<'overview' | 'predict' | 'evaluation' | 'robustness' | 'experiments'>('overview');
+  const [demoMode, setDemoMode] = useState(false);
   const statusQuery = useAsync((signal) => api.getVisionStatus(signal), []);
   const evalQuery = useAsync((signal) => api.getVisionEvaluation(), []);
   const expQuery = useAsync((signal) => api.getVisionExperiments(), []);
@@ -433,29 +444,36 @@ export function VisionLabPage() {
   }
 
   const st = statusQuery.data;
-  const visionState =
-    trainQuery.data?.status === 'running'
-      ? 'Training'
-      : st.render_memory_limited && !st.inference_ready
-      ? 'Inference Unavailable (512 MB Limit)'
-      : st.inference_ready && st.training_mode === 'smoke_test'
-      ? 'Smoke Test Completed'
-      : st.inference_ready && st.dataset.validation_passed
-      ? 'Trained'
-      : st.checkpoint_exists && !st.dataset.validation_passed
-      ? 'Checkpoint Loaded · Dataset Unavailable'
-      : st.dataset.validation_passed
-      ? 'Dataset Validated · Pending Training'
-      : st.render_memory_limited
-      ? 'Dataset Not Configured (Cloud Mode)'
-      : 'Dataset Not Found';
+  const activePredict = demoMode ? SYNTHETIC_PREDICT_RESPONSE : predictRes;
+  const activeEval = demoMode ? SYNTHETIC_EVAL_RESPONSE : evalQuery.data;
+  const activeRob = demoMode ? SYNTHETIC_ROBUSTNESS_RESPONSE : robRes;
+  const activeTrain = demoMode ? SYNTHETIC_TRAINING_STATUS : trainQuery.data;
 
-  const stateBadgeClass =
-    visionState === 'Trained'
-      ? 'border-teal-300 bg-teal-50 text-teal-900'
-      : visionState === 'Training'
-      ? 'border-blue-300 bg-blue-50 text-blue-900'
-      : 'border-amber-300 bg-amber-50 text-amber-900';
+  const visionState = demoMode
+    ? 'Synthetic Demo Mode'
+    : trainQuery.data?.status === 'running'
+    ? 'Training'
+    : st.render_memory_limited && !st.inference_ready
+    ? 'Inference Unavailable (512 MB Limit)'
+    : st.inference_ready && st.training_mode === 'smoke_test'
+    ? 'Smoke Test Completed'
+    : st.inference_ready && st.dataset.validation_passed
+    ? 'Trained'
+    : st.checkpoint_exists && !st.dataset.validation_passed
+    ? 'Checkpoint Loaded · Dataset Unavailable'
+    : st.dataset.validation_passed
+    ? 'Dataset Validated · Pending Training'
+    : st.render_memory_limited
+    ? 'Dataset Not Configured (Cloud Mode)'
+    : 'Dataset Not Found';
+
+  const stateBadgeClass = demoMode
+    ? 'border-indigo-300 bg-indigo-50 text-indigo-900'
+    : visionState === 'Trained'
+    ? 'border-teal-300 bg-teal-50 text-teal-900'
+    : visionState === 'Training'
+    ? 'border-blue-300 bg-blue-50 text-blue-900'
+    : 'border-amber-300 bg-amber-50 text-amber-900';
 
   return (
     <div className="space-y-6">
@@ -469,10 +487,42 @@ export function VisionLabPage() {
             using EfficientNet-B0 and Grad-CAM (separate from the Pima tabular diabetes model).
           </p>
         </div>
-        <span className={`rounded-md border px-3 py-1 font-mono text-xs font-semibold ${stateBadgeClass}`}>
-          {visionState.toUpperCase()}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setDemoMode((v) => !v)}
+            className={`rounded-md border px-3 py-1 text-xs font-semibold transition ${
+              demoMode
+                ? 'border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700'
+                : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
+            }`}
+          >
+            {demoMode ? 'Synthetic Demo Mode: ON' : 'Enable Synthetic Demo Mode'}
+          </button>
+          <span className={`rounded-md border px-3 py-1 font-mono text-xs font-semibold ${stateBadgeClass}`}>
+            {visionState.toUpperCase()}
+          </span>
+        </div>
       </div>
+
+      {demoMode && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/80 px-4 py-3 text-xs text-indigo-950">
+          <div>
+            <strong>Synthetic Demo Mode Active:</strong> {SYNTHETIC_DEMO_DISCLAIMER}{' '}
+            <span className="text-indigo-800">
+              (The real APTOS 2019 dataset is not configured on the cloud backend; backend validation remains{' '}
+              <code>{String(Boolean(st.dataset.validation_passed))}</code>.)
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDemoMode(false)}
+            className="rounded border border-indigo-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-indigo-900 hover:bg-indigo-100"
+          >
+            Exit Demo Mode
+          </button>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2 border-b border-slate-200">
         {[
@@ -502,7 +552,9 @@ export function VisionLabPage() {
             <MetricCard
               label="APTOS 2019 Dataset"
               value={
-                st.dataset.validation_passed
+                demoMode
+                  ? '3,662 Train · 1,928 Test'
+                  : st.dataset.validation_passed
                   ? 'Validated'
                   : st.dataset.available
                   ? 'Validation Failed'
@@ -511,13 +563,15 @@ export function VisionLabPage() {
                   : 'Not Found'
               }
               sublabel={
-                st.dataset.available
+                demoMode
+                  ? 'Illustrative demo counts (real backend unvalidated)'
+                  : st.dataset.available
                   ? `${st.dataset.n_rows.toLocaleString()} train · ${(st.dataset.n_test_rows ?? 0).toLocaleString()} test`
                   : st.render_memory_limited
                   ? 'Cloud mode: configure APTOS_DATASET_DIR or run locally'
                   : 'Configure local folder (e.g. D:\\Datasets\\aptos2019)'
               }
-              accent={st.dataset.validation_passed ? 'teal' : 'red'}
+              accent={demoMode ? 'navy' : st.dataset.validation_passed ? 'teal' : 'red'}
             />
             <MetricCard
               label="EfficientNet-B0 Checkpoint"
@@ -568,15 +622,24 @@ export function VisionLabPage() {
           )}
 
           {(() => {
-            const activeClassCounts =
-              st.dataset.class_counts && Object.keys(st.dataset.class_counts).length > 0
-                ? st.dataset.class_counts
-                : browserScan?.classCounts ?? {};
+            const activeClassCounts = demoMode
+              ? SYNTHETIC_CLASS_COUNTS
+              : st.dataset.class_counts && Object.keys(st.dataset.class_counts).length > 0
+              ? st.dataset.class_counts
+              : browserScan?.classCounts ?? {};
             if (Object.keys(activeClassCounts).length === 0) return null;
             return (
               <SectionCard
-                title="APTOS 2019 Class Distribution (DR Severity 0–4)"
-                subtitle="Class imbalance across diabetic retinopathy severity grades from train.csv"
+                title={
+                  demoMode
+                    ? 'APTOS 2019 Class Distribution (Synthetic Demo Data)'
+                    : 'APTOS 2019 Class Distribution (DR Severity 0–4)'
+                }
+                subtitle={
+                  demoMode
+                    ? 'Illustrative 5-class distribution (3,662 train · 1,928 test) – not live backend data'
+                    : 'Class imbalance across diabetic retinopathy severity grades from train.csv'
+                }
               >
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart
@@ -724,7 +787,9 @@ export function VisionLabPage() {
             )}
 
             {(() => {
-              const items = browserScan?.requiredItems ?? st.dataset.required_items ?? [];
+              const items = demoMode
+                ? SYNTHETIC_REQUIRED_ITEMS
+                : browserScan?.requiredItems ?? st.dataset.required_items ?? [];
               const foundCount = items.filter((item) => item.present).length;
               const backendConfigured = Boolean(st.dataset.available && !st.render_memory_limited);
               return (
@@ -821,7 +886,7 @@ export function VisionLabPage() {
               </div>
             </div>
 
-            {!st.dataset.validation_passed && (
+            {!st.dataset.validation_passed && !demoMode && (
               <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50/70 p-3 text-xs text-rose-900">
                 <div className="font-semibold">Validation Issues (Training Blocked)</div>
                 <ul className="mt-1 list-disc space-y-0.5 pl-4 font-mono text-[11px]">
@@ -836,7 +901,11 @@ export function VisionLabPage() {
             )}
 
             {(() => {
-              const previewSamples = backendSamples.length > 0 ? backendSamples : browserScan?.samples ?? [];
+              const previewSamples = demoMode
+                ? SYNTHETIC_SAMPLES
+                : backendSamples.length > 0
+                ? backendSamples
+                : browserScan?.samples ?? [];
               if (previewSamples.length === 0) return null;
               return (
                 <div className="mt-4">
@@ -1001,29 +1070,30 @@ export function VisionLabPage() {
               </div>
             </div>
             {trainActionErr && <p className="mb-2 text-xs text-rose-700">{trainActionErr}</p>}
-            {trainQuery.data && trainQuery.data.status !== 'idle' && !trainQuery.data.stale_without_dataset ? (
+            {activeTrain && activeTrain.status !== 'idle' && (demoMode || !activeTrain.stale_without_dataset) ? (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-slate-900 uppercase">
-                    Status: {trainQuery.data.status} · Epoch {trainQuery.data.current_epoch}/{trainQuery.data.total_epochs}
+                    {demoMode ? 'SYNTHETIC DEMO · ' : ''}Status: {activeTrain.status} · Epoch{' '}
+                    {activeTrain.current_epoch}/{activeTrain.total_epochs}
                   </span>
-                  {trainQuery.data.best_val_qwk !== undefined && (
+                  {activeTrain.best_val_qwk !== undefined && (
                     <span className="font-mono text-slate-600">
-                      Best Val QWK: {trainQuery.data.best_val_qwk} (Epoch {trainQuery.data.best_epoch})
+                      Best Val QWK: {activeTrain.best_val_qwk} (Epoch {activeTrain.best_epoch})
                     </span>
                   )}
                 </div>
-                {trainQuery.data.total_epochs > 0 && (
+                {activeTrain.total_epochs > 0 && (
                   <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
                     <div
                       className="h-full bg-slate-900 transition-all"
-                      style={{ width: `${Math.min(100, Math.round((trainQuery.data.current_epoch / trainQuery.data.total_epochs) * 100))}%` }}
+                      style={{ width: `${Math.min(100, Math.round((activeTrain.current_epoch / activeTrain.total_epochs) * 100))}%` }}
                     />
                   </div>
                 )}
-                {trainQuery.data.history.length > 0 && (
+                {activeTrain.history.length > 0 && (
                   <ResponsiveContainer width="100%" height={240}>
-                    <LineChart data={trainQuery.data.history} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
+                    <LineChart data={activeTrain.history} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                       <XAxis dataKey="epoch" tick={{ fontSize: 11 }} />
                       <YAxis tick={{ fontSize: 11 }} />
@@ -1082,7 +1152,7 @@ python -m src.vision.train --cpu-lite --epochs 5`}
                 {predicting ? 'Analyzing Image...' : 'Analyze Retinal Image'}
               </button>
             </form>
-            {st.render_memory_limited && !st.inference_ready && (
+            {st.render_memory_limited && !st.inference_ready && !demoMode && (
               <div className="mt-3 flex items-start gap-2 rounded border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
@@ -1117,14 +1187,19 @@ python -m src.vision.train --cpu-lite --epochs 5`}
             </p>
           </SectionCard>
 
-          {predictRes && (
+          {activePredict && (
             <div className="space-y-6">
-              {predictRes.status === 'pending_model' && (
+              {demoMode && (
+                <div className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-medium text-indigo-900">
+                  Illustrative – not actual model inference. Showing deterministic synthetic retinal fundus &amp; Grad-CAM demonstration.
+                </div>
+              )}
+              {activePredict.status === 'pending_model' && (
                 <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <div>
                     <div className="font-semibold">Model Inference &amp; Grad-CAM Pending Training</div>
-                    <p className="mt-1">{predictRes.message}</p>
+                    <p className="mt-1">{activePredict.message}</p>
                   </div>
                 </div>
               )}
@@ -1132,63 +1207,66 @@ python -m src.vision.train --cpu-lite --epochs 5`}
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <MetricCard
                   label="Resolution"
-                  value={`${predictRes.quality.width} × ${predictRes.quality.height}`}
-                  sublabel={predictRes.quality.resolution_ok ? 'Meets 224×224 min' : 'Below 224px'}
-                  accent={predictRes.quality.resolution_ok ? 'teal' : 'red'}
+                  value={`${activePredict.quality.width} × ${activePredict.quality.height}`}
+                  sublabel={activePredict.quality.resolution_ok ? 'Meets 224×224 min' : 'Below 224px'}
+                  accent={activePredict.quality.resolution_ok ? 'teal' : 'red'}
                 />
                 <MetricCard
                   label="Sharpness (Laplacian Var)"
-                  value={predictRes.quality.blur_laplacian_var}
+                  value={activePredict.quality.blur_laplacian_var}
                   sublabel="Higher = sharper edges"
                   accent="navy"
                 />
                 <MetricCard
                   label="Brightness (Mean)"
-                  value={`${predictRes.quality.brightness_mean} / 255`}
+                  value={`${activePredict.quality.brightness_mean} / 255`}
                   accent="slate"
                 />
                 <MetricCard
                   label="Contrast (RMS Std)"
-                  value={predictRes.quality.contrast_std}
+                  value={activePredict.quality.contrast_std}
                   accent="slate"
                 />
               </div>
 
-              {predictRes.quality.technical_warnings.length > 0 && (
+              {activePredict.quality.technical_warnings.length > 0 && (
                 <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
                   <div className="font-semibold">Technical Quality Warnings</div>
                   <ul className="mt-1 list-disc pl-4">
-                    {predictRes.quality.technical_warnings.map((w, i) => (
+                    {activePredict.quality.technical_warnings.map((w, i) => (
                       <li key={i}>{w}</li>
                     ))}
                   </ul>
                 </div>
               )}
 
-              {predictRes.status === 'ready' && predictRes.probabilities && predictRes.gradcam && (
+              {activePredict.status === 'ready' && activePredict.probabilities && activePredict.gradcam && (
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <MetricCard
                       label="Predicted DR Severity"
-                      value={`${predictRes.predicted_class} – ${predictRes.predicted_label}`}
-                      sublabel="Research estimate only"
+                      value={`${activePredict.predicted_class} – ${activePredict.predicted_label}`}
+                      sublabel={demoMode ? 'Illustrative – not actual model inference' : 'Research estimate only'}
                       accent="navy"
                     />
                     <MetricCard
                       label="Processing Time"
-                      value={`${predictRes.processing_time_ms} ms`}
+                      value={`${activePredict.processing_time_ms} ms`}
                       accent="teal"
                     />
                     <MetricCard
                       label="Model Version"
-                      value={predictRes.model_version || 'efficientnet_b0'}
+                      value={activePredict.model_version || 'efficientnet_b0'}
                       accent="slate"
                     />
                   </div>
 
-                  <SectionCard title="5-Class Probability Distribution" subtitle="Softmax model scores across DR grades">
+                  <SectionCard
+                    title={demoMode ? '5-Class Probability Distribution (Synthetic Demo)' : '5-Class Probability Distribution'}
+                    subtitle="Softmax model scores across DR grades"
+                  >
                     <ResponsiveContainer width="100%" height={240}>
-                      <BarChart data={predictRes.probabilities}>
+                      <BarChart data={activePredict.probabilities}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="class_name" tick={{ fontSize: 11 }} />
                         <YAxis domain={[0, 1]} tick={{ fontSize: 11 }} />
@@ -1199,20 +1277,20 @@ python -m src.vision.train --cpu-lite --epochs 5`}
                   </SectionCard>
 
                   <SectionCard
-                    title="Grad-CAM Explainability Visualization"
-                    subtitle={predictRes.gradcam.explanation_note}
+                    title={demoMode ? 'Grad-CAM Demonstration (Illustrative – Not Actual Model Inference)' : 'Grad-CAM Explainability Visualization'}
+                    subtitle={activePredict.gradcam.explanation_note}
                   >
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                       <div className="text-center">
-                        <img src={predictRes.gradcam.original_data_url} alt="Original" className="mx-auto rounded-lg border border-slate-200" />
+                        <img src={activePredict.gradcam.original_data_url} alt="Original" className="mx-auto rounded-lg border border-slate-200" />
                         <p className="mt-1.5 text-xs font-medium text-slate-700">Original (224×224)</p>
                       </div>
                       <div className="text-center">
-                        <img src={predictRes.gradcam.heatmap_data_url} alt="Grad-CAM Heatmap" className="mx-auto rounded-lg border border-slate-200" />
+                        <img src={activePredict.gradcam.heatmap_data_url} alt="Grad-CAM Heatmap" className="mx-auto rounded-lg border border-slate-200" />
                         <p className="mt-1.5 text-xs font-medium text-slate-700">Grad-CAM Heatmap</p>
                       </div>
                       <div className="text-center">
-                        <img src={predictRes.gradcam.overlay_data_url} alt="Grad-CAM Overlay" className="mx-auto rounded-lg border border-slate-200" />
+                        <img src={activePredict.gradcam.overlay_data_url} alt="Grad-CAM Overlay" className="mx-auto rounded-lg border border-slate-200" />
                         <p className="mt-1.5 text-xs font-medium text-slate-700">Overlay Visualization</p>
                       </div>
                     </div>
@@ -1220,17 +1298,17 @@ python -m src.vision.train --cpu-lite --epochs 5`}
                 </div>
               )}
 
-              {predictRes.preview_data_url && (
+              {activePredict.preview_data_url && (
                 <SectionCard
                   title="Original vs. Preprocessed Model Input (224×224 RGB)"
                   subtitle={
-                    predictRes.preprocessing
-                      ? `Resized from ${predictRes.preprocessing.original_size} → ${predictRes.preprocessing.target_size} ${predictRes.preprocessing.color_space}, ${predictRes.preprocessing.normalization}, tensor ${predictRes.preprocessing.tensor_shape}`
-                      : predictRes.quality.note
+                    activePredict.preprocessing
+                      ? `Resized from ${activePredict.preprocessing.original_size} → ${activePredict.preprocessing.target_size} ${activePredict.preprocessing.color_space}, ${activePredict.preprocessing.normalization}, tensor ${activePredict.preprocessing.tensor_shape}`
+                      : activePredict.quality.note
                   }
                 >
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {localPreviewUrl && (
+                    {localPreviewUrl && !demoMode && (
                       <div className="text-center">
                         <img
                           src={localPreviewUrl}
@@ -1238,13 +1316,13 @@ python -m src.vision.train --cpu-lite --epochs 5`}
                           className="mx-auto h-56 w-56 rounded-lg border border-slate-200 object-contain bg-slate-50"
                         />
                         <p className="mt-1.5 text-xs font-medium text-slate-700">
-                          Original ({predictRes.quality.width}×{predictRes.quality.height})
+                          Original ({activePredict.quality.width}×{activePredict.quality.height})
                         </p>
                       </div>
                     )}
                     <div className="text-center">
                       <img
-                        src={predictRes.preview_data_url}
+                        src={activePredict.preview_data_url}
                         alt="Preprocessed 224x224 RGB input"
                         className="mx-auto h-56 w-56 rounded-lg border border-slate-200 object-cover"
                       />
@@ -1259,48 +1337,51 @@ python -m src.vision.train --cpu-lite --epochs 5`}
       )}
 
       {tab === 'evaluation' && (
-        <SectionCard title="Validation &amp; Held-Out Test Evaluation Dashboard" subtitle="Validation and untouched test metrics reported separately">
-          {evalQuery.loading ? (
+        <SectionCard
+          title={demoMode ? 'Validation & Held-Out Test Evaluation Dashboard (Synthetic Demo Data)' : 'Validation & Held-Out Test Evaluation Dashboard'}
+          subtitle={demoMode ? 'Illustrative evaluation metrics on synthetic demo data — not actual clinical validation' : 'Validation and untouched test metrics reported separately'}
+        >
+          {evalQuery.loading && !demoMode ? (
             <LoadingState />
-          ) : evalQuery.data?.status === 'ready' && evalQuery.data.test_metrics ? (
+          ) : activeEval?.status === 'ready' && activeEval.test_metrics ? (
             <div className="space-y-6">
-              {evalQuery.data.val_metrics && (
+              {activeEval.val_metrics && (
                 <div>
                   <h3 className="mb-2 text-xs font-semibold text-slate-700 uppercase">
-                    Validation Split (n={evalQuery.data.val_metrics.n_samples})
+                    Validation Split (n={activeEval.val_metrics.n_samples})
                   </h3>
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    <MetricCard label="Val Accuracy" value={formatFixed(evalQuery.data.val_metrics.accuracy, 3)} accent="slate" />
+                    <MetricCard label="Val Accuracy" value={formatFixed(activeEval.val_metrics.accuracy, 3)} accent="slate" />
                     <MetricCard
                       label="Val Balanced Acc"
-                      value={formatFixed(evalQuery.data.val_metrics.balanced_accuracy, 3, 'N/A')}
+                      value={formatFixed(activeEval.val_metrics.balanced_accuracy, 3, 'N/A')}
                       accent="slate"
                     />
-                    <MetricCard label="Val QWK" value={formatFixed(evalQuery.data.val_metrics.quadratic_weighted_kappa, 3)} accent="teal" />
-                    <MetricCard label="Val Macro F1" value={formatFixed(evalQuery.data.val_metrics.macro_f1, 3)} accent="slate" />
-                    <MetricCard label="Val Macro Recall" value={formatFixed(evalQuery.data.val_metrics.macro_recall, 3)} accent="slate" />
-                    <MetricCard label="Val OvR AUC" value={formatFixed(evalQuery.data.val_metrics.ovr_roc_auc, 3, 'N/A')} accent="teal" />
+                    <MetricCard label="Val QWK" value={formatFixed(activeEval.val_metrics.quadratic_weighted_kappa, 3)} accent="teal" />
+                    <MetricCard label="Val Macro F1" value={formatFixed(activeEval.val_metrics.macro_f1, 3)} accent="slate" />
+                    <MetricCard label="Val Macro Recall" value={formatFixed(activeEval.val_metrics.macro_recall, 3)} accent="slate" />
+                    <MetricCard label="Val OvR AUC" value={formatFixed(activeEval.val_metrics.ovr_roc_auc, 3, 'N/A')} accent="teal" />
                   </div>
                 </div>
               )}
 
               <div>
                 <h3 className="mb-2 text-xs font-semibold text-slate-900 uppercase">
-                  Held-Out Test Split (n={evalQuery.data.test_metrics.n_samples})
+                  Held-Out Test Split (n={activeEval.test_metrics.n_samples}){demoMode ? ' — Synthetic Demo Data' : ''}
                 </h3>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                  <MetricCard label="Test Accuracy" value={formatFixed(evalQuery.data.test_metrics.accuracy, 3)} accent="navy" />
+                  <MetricCard label="Test Accuracy" value={formatFixed(activeEval.test_metrics.accuracy, 3)} accent="navy" />
                   <MetricCard
                     label="Test Balanced Acc"
-                    value={formatFixed(evalQuery.data.test_metrics.balanced_accuracy, 3, 'N/A')}
+                    value={formatFixed(activeEval.test_metrics.balanced_accuracy, 3, 'N/A')}
                     accent="navy"
                   />
-                  <MetricCard label="Test QWK" value={formatFixed(evalQuery.data.test_metrics.quadratic_weighted_kappa, 3)} accent="teal" />
-                  <MetricCard label="Test Macro F1" value={formatFixed(evalQuery.data.test_metrics.macro_f1, 3)} accent="navy" />
-                  <MetricCard label="Test Macro Recall" value={formatFixed(evalQuery.data.test_metrics.macro_recall, 3)} accent="slate" />
+                  <MetricCard label="Test QWK" value={formatFixed(activeEval.test_metrics.quadratic_weighted_kappa, 3)} accent="teal" />
+                  <MetricCard label="Test Macro F1" value={formatFixed(activeEval.test_metrics.macro_f1, 3)} accent="navy" />
+                  <MetricCard label="Test Macro Recall" value={formatFixed(activeEval.test_metrics.macro_recall, 3)} accent="slate" />
                   <MetricCard
                     label="Test OvR ROC-AUC"
-                    value={formatFixed(evalQuery.data.test_metrics.ovr_roc_auc, 3, 'N/A')}
+                    value={formatFixed(activeEval.test_metrics.ovr_roc_auc, 3, 'N/A')}
                     accent="teal"
                   />
                 </div>
@@ -1319,7 +1400,7 @@ python -m src.vision.train --cpu-lite --epochs 5`}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {evalQuery.data.test_metrics.per_class.map((c) => (
+                    {activeEval.test_metrics.per_class.map((c) => (
                       <tr key={c.class_id}>
                         <td className="py-2 pr-3 font-medium text-slate-900">{c.class_id} – {c.class_name}</td>
                         <td className="px-2 py-2 font-mono">{c.support}</td>
@@ -1333,12 +1414,14 @@ python -m src.vision.train --cpu-lite --epochs 5`}
                 </table>
               </div>
 
-              {evalQuery.data.history && evalQuery.data.history.length > 0 && (
+              {activeEval.history && activeEval.history.length > 0 && (
                 <div>
-                  <h3 className="mb-2 text-xs font-semibold text-slate-800">Training &amp; Validation Loss Curve</h3>
+                  <h3 className="mb-2 text-xs font-semibold text-slate-800">
+                    Training &amp; Validation Loss Curve{demoMode ? ' (Synthetic Demo Data)' : ''}
+                  </h3>
                   <div className="h-56 w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={evalQuery.data.history}>
+                      <LineChart data={activeEval.history}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                         <XAxis dataKey="epoch" tick={{ fontSize: 11 }} />
                         <YAxis tick={{ fontSize: 11 }} />
@@ -1352,9 +1435,11 @@ python -m src.vision.train --cpu-lite --epochs 5`}
                 </div>
               )}
 
-              {evalQuery.data.test_metrics.confusion_matrix && (
+              {activeEval.test_metrics.confusion_matrix && (
                 <div>
-                  <h3 className="mb-2 text-xs font-semibold text-slate-800">5×5 Test Confusion Matrix (Rows = Actual, Cols = Predicted)</h3>
+                  <h3 className="mb-2 text-xs font-semibold text-slate-800">
+                    5×5 Test Confusion Matrix (Rows = Actual, Cols = Predicted){demoMode ? ' — Synthetic Demo Data' : ''}
+                  </h3>
                   <div className="overflow-x-auto">
                     <table className="border-collapse text-center font-mono text-xs">
                       <thead>
@@ -1366,7 +1451,7 @@ python -m src.vision.train --cpu-lite --epochs 5`}
                         </tr>
                       </thead>
                       <tbody>
-                        {evalQuery.data.test_metrics.confusion_matrix.map((row, rIdx) => (
+                        {activeEval.test_metrics.confusion_matrix.map((row, rIdx) => (
                           <tr key={rIdx}>
                             <td className="border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-semibold text-slate-700">{rIdx}</td>
                             {row.map((val, cIdx) => (
@@ -1398,12 +1483,12 @@ python -m src.vision.train --cpu-lite --epochs 5`}
 
       {tab === 'robustness' && (
         <SectionCard
-          title="Image Quality &amp; Perturbation Robustness"
+          title={demoMode ? 'Image Quality & Perturbation Robustness (Synthetic Demo Data)' : 'Image Quality & Perturbation Robustness'}
           subtitle="Upload an image in the 'Retinal Analysis & Grad-CAM' tab to inspect measured quality degradation under blur, exposure, contrast, and JPEG compression."
         >
-          {robRes ? (
+          {activeRob ? (
             <div className="space-y-3">
-              <p className="text-xs text-slate-600">{robRes.note}</p>
+              <p className="text-xs text-slate-600">{activeRob.note}</p>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
@@ -1416,7 +1501,7 @@ python -m src.vision.train --cpu-lite --epochs 5`}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {robRes.conditions.map((c) => (
+                    {activeRob.conditions.map((c) => (
                       <tr key={c.condition}>
                         <td className="py-2 pr-3 font-medium text-slate-900">{c.condition}</td>
                         <td className="px-2 py-2 font-mono">{c.blur_laplacian_var}</td>
