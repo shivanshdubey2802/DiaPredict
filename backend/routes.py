@@ -597,6 +597,10 @@ def get_dataset_explorer(
 def get_health_analytics(request: Request):
     s = _state(request)
     df = _require_dataset(s)
+    cache = s.setdefault("cache", {})
+    ckey = ("analytics", s.get("dataset_id"), s.get("activated_at_utc"))
+    if ckey in cache:
+        return cache[ckey]
     active_target = s.get("target") or TARGET
     active_features = list(s.get("features") or [c for c in df.columns if c != active_target])
     required_pima = set(ZERO_INVALID + ["Age"])
@@ -628,7 +632,7 @@ def get_health_analytics(request: Request):
             for _, r in clean.iterrows()
         ]
 
-        return {
+        payload = {
             "schema_mode": "pima",
             "dataset_name": s.get("dataset_name"),
             "target": active_target,
@@ -650,6 +654,8 @@ def get_health_analytics(request: Request):
             "correlation_matrix": corr_matrix,
             "correlation_with_outcome": corr_outcome,
         }
+        cache[ckey] = payload
+        return payload
 
     # Dynamic cohort analytics for CDC BRFSS 2015 or custom numeric binary datasets
     total = int(len(df))
@@ -707,7 +713,7 @@ def get_health_analytics(request: Request):
     ]
 
     hist_col = "BMI" if "BMI" in df.columns else (display_features[0] if display_features else None)
-    return {
+    payload = {
         "schema_mode": "dynamic",
         "dataset_name": s.get("dataset_name"),
         "target": active_target,
@@ -730,6 +736,8 @@ def get_health_analytics(request: Request):
         "correlation_matrix": corr_matrix,
         "correlation_with_outcome": corr_outcome,
     }
+    cache[ckey] = payload
+    return payload
 
 
 @router.get("/models/evaluate")

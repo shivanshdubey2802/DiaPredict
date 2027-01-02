@@ -68,12 +68,13 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, options?: RequestInit, timeoutMs = 30000): Promise<T> {
+async function request<T>(path: string, options?: RequestInit, timeoutMs = 65000, _retry = true): Promise<T> {
   const token = getAuthToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
+  const isIdempotentGet = !options?.method || options.method.toUpperCase() === 'GET';
 
   const controller = new AbortController();
   let timedOut = false;
@@ -106,11 +107,15 @@ async function request<T>(path: string, options?: RequestInit, timeoutMs = 30000
   } catch (err) {
     if (timedOut) {
       throw new ApiError(
-        `Request timed out after ${Math.round(timeoutMs / 1000)}s. Check that the FastAPI backend is responsive and retry.`,
+        `Request timed out after ${Math.round(timeoutMs / 1000)}s. Render free-tier instances may be waking up—please retry.`,
         408,
       );
     }
     if (err instanceof TypeError) {
+      if (_retry && isIdempotentGet && !externalSignal?.aborted) {
+        await new Promise((r) => window.setTimeout(r, 2500));
+        return request<T>(path, options, timeoutMs, false);
+      }
       throw new ApiError(
         `Cannot reach FastAPI backend at ${BASE_URL}. Ensure the backend service is running and reachable, then retry.`,
         0,
@@ -120,6 +125,11 @@ async function request<T>(path: string, options?: RequestInit, timeoutMs = 30000
   } finally {
     window.clearTimeout(timer);
     if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
+  }
+
+  if (!res.ok && _retry && isIdempotentGet && (res.status === 502 || res.status === 503 || res.status === 504) && !externalSignal?.aborted) {
+    await new Promise((r) => window.setTimeout(r, 2500));
+    return request<T>(path, options, timeoutMs, false);
   }
 
   if (!res.ok) {
