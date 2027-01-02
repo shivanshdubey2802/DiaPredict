@@ -1,6 +1,7 @@
 """CDC BRFSS 2015 Diabetes Binary pipeline with leakage-free 70/15/15 stratified group split."""
 from __future__ import annotations
 
+import gc
 import hashlib
 import json
 import platform
@@ -163,7 +164,7 @@ def train_brfss_all(
     specs = {
         "Logistic Regression": LogisticRegression(max_iter=1000, class_weight="balanced", random_state=seed),
         "Random Forest": RandomForestClassifier(
-            n_estimators=100, max_depth=12, min_samples_leaf=5, class_weight="balanced", n_jobs=-1, random_state=seed
+            n_estimators=100, max_depth=12, min_samples_leaf=5, class_weight="balanced", n_jobs=1, random_state=seed
         ),
         "SVM (Calibrated Linear)": CalibratedClassifierCV(
             LinearSVC(class_weight="balanced", random_state=seed, max_iter=2000),
@@ -213,6 +214,8 @@ def train_brfss_all(
         joblib.dump(pipe, models_dir / BRFSS_MODEL_FILES[name])
         val_ev = evaluate_model(pipe, X_val, y_val, threshold=0.5)
         test_ev = evaluate_model(pipe, X_test, y_test, threshold=0.5)
+        del pipe
+        gc.collect()
         report["models"][name] = {
             "file": BRFSS_MODEL_FILES[name],
             "best_params": {},
@@ -256,6 +259,45 @@ def brfss_models_usable(models_dir: str | Path | None = None) -> bool:
         return rep.get("environment", {}).get("scikit-learn") == sklearn.__version__
     except Exception:
         return False
+
+
+def populate_brfss_state(state: dict, ranges_fn) -> dict:
+    """Load CDC BRFSS 2015 into state and attach pre-trained models only if runtime-compatible."""
+    df = load_brfss_data()
+    ds_sha = brfss_csv_sha256()
+    state["df"] = df
+    state["dataset_id"] = f"ds-{ds_sha[:12]}"
+    state["dataset_name"] = "CDC BRFSS 2015 Diabetes Binary (LLCP2015.XPT)"
+    state["source_file"] = "data/brfss2015_diabetes_binary.csv"
+    state["dataset_sha256"] = ds_sha
+    state["features"] = list(BRFSS_FEATURES)
+    state["target"] = BRFSS_TARGET
+    state["is_sample"] = False
+    state["uploaded_at_utc"] = None
+    state["activated_at_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    state["ranges"] = ranges_fn(df, features=list(BRFSS_FEATURES))
+    state["cache"] = {}
+
+    rp = BRFSS_MODELS_DIR / BRFSS_REPORT_NAME
+    if brfss_models_usable() and rp.exists():
+        rep = json.loads(rp.read_text(encoding="utf-8"))
+        if rep.get("dataset_sha256") == ds_sha or rep.get("xpt_sha256") == BRFSS_XPT_SHA256:
+            X_train, _X_val, X_test, y_train, _y_val, y_test, _meta = stratified_group_split_70_15_15(df)
+            state["models"] = load_brfss_models()
+            state["report"] = rep
+            state["X_train"] = X_train
+            state["X_test"] = X_test
+            state["y_train"] = y_train
+            state["y_test"] = y_test
+            return state
+
+    state["models"] = {}
+    state["report"] = None
+    state["X_train"] = None
+    state["X_test"] = None
+    state["y_train"] = None
+    state["y_test"] = None
+    return state
 
 
 if __name__ == "__main__":

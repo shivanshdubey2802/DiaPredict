@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { AlertCircle, Database, Loader2, RefreshCw } from 'lucide-react';
+import { api } from '../services/api';
 
 export function MetricCard({
   label,
@@ -62,9 +63,24 @@ export function LoadingState({ message = 'Loading live backend results...' }: { 
 }
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  const [training, setTraining] = useState(false);
+  const [trainError, setTrainError] = useState<string | null>(null);
   const lower = message.toLowerCase();
   const isNoDataset = lower.includes('no active dataset');
   const isTrainingRequired = lower.includes('train models') || lower.includes('not been trained') || lower.includes('training required');
+
+  const handleTrainNow = async () => {
+    setTraining(true);
+    setTrainError(null);
+    try {
+      await api.trainActiveDataset(true);
+      onRetry?.();
+    } catch (err) {
+      setTrainError(err instanceof Error ? err.message : 'Model training failed');
+    } finally {
+      setTraining(false);
+    }
+  };
 
   if (isNoDataset || isTrainingRequired) {
     return (
@@ -78,7 +94,23 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
               {isNoDataset ? 'No Active Dataset Loaded' : 'Model Training Required'}
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">{message}</p>
+            {trainError && (
+              <div className="mt-2 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+                {trainError}
+              </div>
+            )}
             <div className="mt-4 flex flex-wrap items-center gap-2">
+              {isTrainingRequired && (
+                <button
+                  type="button"
+                  disabled={training}
+                  onClick={handleTrainNow}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-800 disabled:opacity-60"
+                >
+                  {training && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  {training ? 'Training Models...' : 'Train Models Now'}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {
@@ -91,8 +123,9 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
               {onRetry && (
                 <button
                   type="button"
+                  disabled={training}
                   onClick={onRetry}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   Retry

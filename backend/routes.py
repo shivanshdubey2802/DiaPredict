@@ -273,42 +273,8 @@ def load_sample_dataset(request: Request):
 
 @router.post("/dataset/load-brfss")
 def load_brfss_dataset(request: Request):
-    import json
     s = _state(request)
-    df = brfss.load_brfss_data()
-    ds_sha = brfss.brfss_csv_sha256()
-    s["df"] = df
-    s["dataset_id"] = f"ds-{ds_sha[:12]}"
-    s["dataset_name"] = "CDC BRFSS 2015 Diabetes Binary (LLCP2015.XPT)"
-    s["source_file"] = "data/brfss2015_diabetes_binary.csv"
-    s["dataset_sha256"] = ds_sha
-    s["features"] = list(brfss.BRFSS_FEATURES)
-    s["target"] = brfss.BRFSS_TARGET
-    s["is_sample"] = False
-    s["uploaded_at_utc"] = None
-    s["activated_at_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    s["ranges"] = feature_ranges(df, features=list(brfss.BRFSS_FEATURES))
-    s["cache"] = {}
-
-    rp = brfss.BRFSS_MODELS_DIR / brfss.BRFSS_REPORT_NAME
-    if brfss.brfss_models_usable() and rp.exists():
-        rep = json.loads(rp.read_text(encoding="utf-8"))
-        if rep.get("dataset_sha256") == ds_sha:
-            X_train, _X_val, X_test, y_train, _y_val, y_test, _meta = brfss.stratified_group_split_70_15_15(df)
-            s["models"] = brfss.load_brfss_models()
-            s["report"] = rep
-            s["X_train"] = X_train
-            s["X_test"] = X_test
-            s["y_train"] = y_train
-            s["y_test"] = y_test
-            return _dataset_status_payload(s)
-
-    s["models"] = {}
-    s["report"] = None
-    s["X_train"] = None
-    s["X_test"] = None
-    s["y_train"] = None
-    s["y_test"] = None
+    brfss.populate_brfss_state(s, feature_ranges)
     return _dataset_status_payload(s)
 
 

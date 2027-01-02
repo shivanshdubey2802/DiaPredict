@@ -86,6 +86,22 @@ async def lifespan(app: FastAPI):
     init_auth_db()
     if os.getenv("DIAPREDICT_PRELOAD_SAMPLE", "0") == "1":
         app.state.assets = load_assets()
+    elif (
+        os.getenv("DIAPREDICT_PRELOAD_BRFSS", "0") == "1"
+        or (os.getenv("RENDER", "").lower() == "true" and not os.getenv("PYTEST_CURRENT_TEST"))
+    ):
+        try:
+            from src import brfss
+
+            app.state.assets = brfss.populate_brfss_state(empty_assets(), feature_ranges)
+            logger.info(
+                "Preloaded BRFSS dataset (%s) with %d models.",
+                app.state.assets.get("dataset_id"),
+                len(app.state.assets.get("models") or {}),
+            )
+        except Exception as exc:
+            logger.warning("BRFSS startup preload skipped (%s); starting with empty state.", exc)
+            app.state.assets = empty_assets()
     else:
         app.state.assets = empty_assets()
     yield
