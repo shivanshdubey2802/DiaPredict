@@ -17,7 +17,7 @@ from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
@@ -160,6 +160,12 @@ def train_brfss_all(
     models_dir.mkdir(parents=True, exist_ok=True)
 
     X_train, X_val, X_test, y_train, y_val, y_test, split_meta = stratified_group_split_70_15_15(df, seed=seed)
+    X_fit, y_fit = X_train, y_train
+    if fast and len(X_train) > 45_000:
+        sss = StratifiedShuffleSplit(n_splits=1, train_size=45_000, random_state=seed)
+        fit_idx, _ = next(sss.split(X_train, y_train))
+        X_fit = X_train.iloc[fit_idx]
+        y_fit = y_train.iloc[fit_idx]
     csv_sha = brfss_csv_sha256()
 
     specs = {
@@ -167,7 +173,7 @@ def train_brfss_all(
             max_iter=500 if fast else 1000, class_weight="balanced", random_state=seed
         ),
         "Random Forest": RandomForestClassifier(
-            n_estimators=40 if fast else 100,
+            n_estimators=25 if fast else 100,
             max_depth=10 if fast else 12,
             min_samples_leaf=5,
             class_weight="balanced",
@@ -193,7 +199,7 @@ def train_brfss_all(
         "val_size": round(len(X_val) / len(df), 4),
         "cv_folds": 2 if fast else 3,
         "fast_mode": bool(fast),
-        "n_train": int(len(X_train)),
+        "n_train": int(len(X_fit)),
         "n_val": int(len(X_val)),
         "n_test": int(len(X_test)),
         "split_meta": split_meta,
@@ -218,7 +224,7 @@ def train_brfss_all(
     for name, est in specs.items():
         mt0 = time.perf_counter()
         pipe = _build_brfss_pipeline(est)
-        pipe.fit(X_train, y_train)
+        pipe.fit(X_fit, y_fit)
         joblib.dump(pipe, models_dir / BRFSS_MODEL_FILES[name])
         val_ev = evaluate_model(pipe, X_val, y_val, threshold=0.5)
         test_ev = evaluate_model(pipe, X_test, y_test, threshold=0.5)
