@@ -889,7 +889,9 @@ def research_profile_data(state: dict) -> dict:
     cache = state.setdefault("cache", {})
     ckey = ("research_profile", report["trained_at_utc"], report["dataset_sha256"])
     if ckey in cache:
-        return cache[ckey]
+        val = cache.pop(ckey)
+        cache[ckey] = val
+        return val
 
     from . import drift as drift_mod
     from . import efficiency as eff_mod
@@ -997,7 +999,10 @@ def research_profile_data(state: dict) -> dict:
             },
         },
     }
+    cache.pop(ckey, None)
     cache[ckey] = payload
+    while len(cache) > 8:
+        cache.pop(next(iter(cache)), None)
     return payload
 
 

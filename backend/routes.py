@@ -28,7 +28,35 @@ from .schemas import LocalExplainRequest, PredictRequest
 router = APIRouter(prefix="/api", tags=["diapredict"])
 _TRAIN_LOCK = threading.Lock()
 _XAI_GLOBAL_LOCK = threading.Lock()
+_XAI_LOCAL_LOCK = threading.Lock()
 _ANALYTICS_LOCK = threading.Lock()
+_EVAL_LOCK = threading.Lock()
+_ROBUSTNESS_LOCK = threading.Lock()
+_EFFICIENCY_LOCK = threading.Lock()
+_PROFILE_LOCK = threading.Lock()
+_CACHE_LOCK = threading.Lock()
+_MAX_CACHE_ENTRIES = 8
+
+
+def _cache_get(cache: dict, key):
+    """Retrieve a cached payload and refresh its LRU position."""
+    with _CACHE_LOCK:
+        if key not in cache:
+            return None
+        val = cache.pop(key)
+        cache[key] = val
+        return val
+
+
+def _cache_set(cache: dict, key, value, max_entries: int = _MAX_CACHE_ENTRIES) -> None:
+    """Store a payload in the bounded LRU cache and trigger GC."""
+    with _CACHE_LOCK:
+        cache.pop(key, None)
+        cache[key] = value
+        while len(cache) > max_entries:
+            oldest = next(iter(cache))
+            cache.pop(oldest, None)
+    gc.collect()
 
 
 def _state(request: Request) -> dict:
@@ -353,8 +381,9 @@ def get_overview(request: Request):
 
     cache = s.setdefault("cache", {})
     ckey = ("overview", s.get("dataset_sha256"), matched, report["trained_at_utc"] if report else None)
-    if ckey in cache:
-        return cache[ckey]
+    cached_ov = _cache_get(cache, ckey)
+    if cached_ov is not None:
+        return cached_ov
 
     total = int(len(df))
     n_pos = int((df[target] == 1).sum())
@@ -474,35 +503,34 @@ def get_overview(request: Request):
             "trained_at_utc": None,
             "experiment_id": None,
         }
-        cache[ckey] = payload
+        _cache_set(cache, ckey, payload)
         return payload
 
-    models, X_test, y_test = s["models"], s["X_test"], s["y_test"]
-    table = comparison_table(models, X_test, y_test, threshold=0.5)
-    best_model = str(table["roc_auc"].idxmax())
-    model_rows = [{"model": name, **evaluate_model(models[name], X_test, y_test, threshold=0.5)} for name in models]
+    with _EVAL_LOCK:
+        cached_ov = _cache_get(cache, ckey)
+        if cached_ov is not None:
+            return cached_ov
+        models, X_test, y_test = s["models"], s["X_test"], s["y_test"]
+        table = comparison_table(models, X_test, y_test, threshold=0.5)
+        best_model = str(table["roc_auc"].idxmax())
+        model_rows = [{"model": name, **evaluate_model(models[name], X_test, y_test, threshold=0.5)} for name in models]
 
-    payload = {
-        "status": "trained",
-        "disclaimer": DISCLAIMER,
-        "provenance": provenance,
-        "dataset": dataset_info,
-        "quality": quality_summary,
-        "preprocessing": preprocessing_info,
-        "split": split_info,
-        "best_model": best_model,
-        "best_metrics": evaluate_model(models[best_model], X_test, y_test, threshold=0.5),
-        "models": model_rows,
-        "trained_at_utc": report["trained_at_utc"],
-        "experiment_id": experiments._make_experiment_id(report),
-    }
-    cache[ckey] = payload
-    if len(cache) > 8:
-        oldest = next(iter(cache))
-        if oldest != ckey:
-            cache.pop(oldest, None)
-    gc.collect()
-    return payload
+        payload = {
+            "status": "trained",
+            "disclaimer": DISCLAIMER,
+            "provenance": provenance,
+            "dataset": dataset_info,
+            "quality": quality_summary,
+            "preprocessing": preprocessing_info,
+            "split": split_info,
+            "best_model": best_model,
+            "best_metrics": evaluate_model(models[best_model], X_test, y_test, threshold=0.5),
+            "models": model_rows,
+            "trained_at_utc": report["trained_at_utc"],
+            "experiment_id": experiments._make_experiment_id(report),
+        }
+        _cache_set(cache, ckey, payload)
+        return payload
 
 
 @router.get("/dataset/explorer")
@@ -530,68 +558,71 @@ def get_dataset_explorer(
 
     cache = s.setdefault("cache", {})
     exp_key = ("explorer_static", s.get("dataset_id"), s.get("activated_at_utc"))
-    static_stats = cache.get(exp_key)
+    static_stats = _cache_get(cache, exp_key)
     if static_stats is None:
-        q = data_quality_report(df, features=feats, target=target)
-        desc = df.describe().T.round(3)
-        descriptive_stats = [
-            {
-                "feature": idx,
-                "count": int(row["count"]),
-                "mean": float(row["mean"]),
-                "std": float(row["std"]),
-                "min": float(row["min"]),
-                "q25": float(row["25%"]),
-                "median": float(row["50%"]),
-                "q75": float(row["75%"]),
-                "max": float(row["max"]),
-            }
-            for idx, row in desc.iterrows()
-        ]
+        with _ANALYTICS_LOCK:
+            static_stats = _cache_get(cache, exp_key)
+            if static_stats is None:
+                q = data_quality_report(df, features=feats, target=target)
+                desc = df.describe().T.round(3)
+                descriptive_stats = [
+                    {
+                        "feature": idx,
+                        "count": int(row["count"]),
+                        "mean": float(row["mean"]),
+                        "std": float(row["std"]),
+                        "min": float(row["min"]),
+                        "q25": float(row["25%"]),
+                        "median": float(row["50%"]),
+                        "q75": float(row["75%"]),
+                        "max": float(row["max"]),
+                    }
+                    for idx, row in desc.iterrows()
+                ]
 
-        z_inv = [c for c in ZERO_INVALID if c in feats]
-        invalid_zeros = [
-            {
-                "feature": c,
-                "zero_count": int((df[c] == 0).sum()),
-                "zero_pct": round(100.0 * float((df[c] == 0).sum()) / len(df), 4),
-            }
-            for c in z_inv
-        ]
-        if z_inv:
-            c_clean = df[feats + [target]].copy()
-            c_clean[z_inv] = c_clean[z_inv].replace(0, np.nan)
-        else:
-            c_clean = df[feats + [target]]
-        corr = c_clean.corr().fillna(0.0).round(3)
-        corr_matrix = [
-            {"feature": row_name, **{col: float(corr.loc[row_name, col]) for col in corr.columns}}
-            for row_name in corr.index
-        ]
+                z_inv = [c for c in ZERO_INVALID if c in feats]
+                invalid_zeros = [
+                    {
+                        "feature": c,
+                        "zero_count": int((df[c] == 0).sum()),
+                        "zero_pct": round(100.0 * float((df[c] == 0).sum()) / len(df), 4),
+                    }
+                    for c in z_inv
+                ]
+                if z_inv:
+                    c_clean = df[feats + [target]].copy()
+                    c_clean[z_inv] = c_clean[z_inv].replace(0, np.nan)
+                else:
+                    c_clean = df[feats + [target]]
+                corr = c_clean.corr().fillna(0.0).round(3)
+                corr_matrix = [
+                    {"feature": row_name, **{col: float(corr.loc[row_name, col]) for col in corr.columns}}
+                    for row_name in corr.index
+                ]
 
-        top_zero = max(invalid_zeros, key=lambda r: r["zero_pct"]) if invalid_zeros else None
-        g_pos = g_neg = None
-        if "Glucose" in feats:
-            g_means = c_clean.groupby(target)["Glucose"].mean()
-            g_pos = round(float(g_means.get(1, 0.0)), 1)
-            g_neg = round(float(g_means.get(0, 0.0)), 1)
+                top_zero = max(invalid_zeros, key=lambda r: r["zero_pct"]) if invalid_zeros else None
+                g_pos = g_neg = None
+                if "Glucose" in feats:
+                    g_means = c_clean.groupby(target)["Glucose"].mean()
+                    g_pos = round(float(g_means.get(1, 0.0)), 1)
+                    g_neg = round(float(g_means.get(0, 0.0)), 1)
 
-        static_stats = {
-            "quality": q,
-            "descriptive_stats": descriptive_stats,
-            "invalid_zeros": invalid_zeros,
-            "corr_matrix": corr_matrix,
-            "observations": {
-                "positive_pct": round(q["class_pct"].get(1, 0.0), 1),
-                "top_zero_feature": top_zero,
-                "mean_glucose_pos": g_pos,
-                "mean_glucose_neg": g_neg,
-                "age_min": int(df["Age"].min()) if "Age" in feats else None,
-                "age_max": int(df["Age"].max()) if "Age" in feats else None,
-                "age_median": float(df["Age"].median()) if "Age" in feats else None,
-            },
-        }
-        cache[exp_key] = static_stats
+                static_stats = {
+                    "quality": q,
+                    "descriptive_stats": descriptive_stats,
+                    "invalid_zeros": invalid_zeros,
+                    "corr_matrix": corr_matrix,
+                    "observations": {
+                        "positive_pct": round(q["class_pct"].get(1, 0.0), 1),
+                        "top_zero_feature": top_zero,
+                        "mean_glucose_pos": g_pos,
+                        "mean_glucose_neg": g_neg,
+                        "age_min": int(df["Age"].min()) if "Age" in feats else None,
+                        "age_max": int(df["Age"].max()) if "Age" in feats else None,
+                        "age_median": float(df["Age"].median()) if "Age" in feats else None,
+                    },
+                }
+                _cache_set(cache, exp_key, static_stats)
 
     return {
         "status": "ready",
@@ -622,8 +653,17 @@ def get_health_analytics(request: Request):
     df = _require_dataset(s)
     cache = s.setdefault("cache", {})
     ckey = ("analytics", s.get("dataset_id"), s.get("activated_at_utc"))
-    if ckey in cache:
-        return cache[ckey]
+    cached = _cache_get(cache, ckey)
+    if cached is not None:
+        return cached
+    with _ANALYTICS_LOCK:
+        cached = _cache_get(cache, ckey)
+        if cached is not None:
+            return cached
+        return _compute_health_analytics(s, df, cache, ckey)
+
+
+def _compute_health_analytics(s: dict, df: pd.DataFrame, cache: dict, ckey: tuple) -> dict:
     active_target = s.get("target") or TARGET
     active_features = list(s.get("features") or [c for c in df.columns if c != active_target])
     required_pima = set(ZERO_INVALID + ["Age"])
@@ -677,7 +717,7 @@ def get_health_analytics(request: Request):
             "correlation_matrix": corr_matrix,
             "correlation_with_outcome": corr_outcome,
         }
-        cache[ckey] = payload
+        _cache_set(cache, ckey, payload)
         return payload
 
     # Dynamic cohort analytics for CDC BRFSS 2015 or custom numeric binary datasets
@@ -764,12 +804,7 @@ def get_health_analytics(request: Request):
         "correlation_matrix": corr_matrix,
         "correlation_with_outcome": corr_outcome,
     }
-    cache[ckey] = payload
-    if len(cache) > 8:
-        oldest = next(iter(cache))
-        if oldest != ckey:
-            cache.pop(oldest, None)
-    gc.collect()
+    _cache_set(cache, ckey, payload)
     return payload
 
 
@@ -782,61 +817,62 @@ def evaluate_models(
     report = s["report"]
     cache = s.setdefault("cache", {})
     ckey = ("evaluate", report["trained_at_utc"], round(threshold, 4))
-    if ckey in cache:
-        return cache[ckey]
+    cached = _cache_get(cache, ckey)
+    if cached is not None:
+        return cached
 
-    models = s["models"]
-    X_train, y_train = s["X_train"], s["y_train"]
-    X_test, y_test = s["X_test"], s["y_test"]
+    with _EVAL_LOCK:
+        cached = _cache_get(cache, ckey)
+        if cached is not None:
+            return cached
+        models = s["models"]
+        X_train, y_train = s["X_train"], s["y_train"]
+        X_test, y_test = s["X_test"], s["y_test"]
 
-    metrics_list = []
-    roc_curves = {}
-    for name, m in models.items():
-        ev = evaluate_model(m, X_test, y_test, threshold=threshold)
-        metrics_list.append({
-            "model": name,
-            **ev,
-            "best_params": report["models"][name]["best_params"],
-            "cv_mean": report["models"][name]["cv_mean"],
-            "cv_std": report["models"][name]["cv_std"],
-        })
-        fpr, tpr, auc = roc_points(m, X_test, y_test)
-        roc_curves[name] = {
-            "auc": auc,
-            "points": [{"fpr": float(x), "tpr": float(y)} for x, y in zip(fpr, tpr)],
+        metrics_list = []
+        roc_curves = {}
+        for name, m in models.items():
+            ev = evaluate_model(m, X_test, y_test, threshold=threshold)
+            metrics_list.append({
+                "model": name,
+                **ev,
+                "best_params": report["models"][name]["best_params"],
+                "cv_mean": report["models"][name]["cv_mean"],
+                "cv_std": report["models"][name]["cv_std"],
+            })
+            fpr, tpr, auc = roc_points(m, X_test, y_test)
+            roc_curves[name] = {
+                "auc": auc,
+                "points": [{"fpr": float(x), "tpr": float(y)} for x, y in zip(fpr, tpr)],
+            }
+
+        cal_key = ("calibration", report["trained_at_utc"])
+        calibration = _cache_get(cache, cal_key)
+        if calibration is None:
+            calibration = research.calibration_analysis(models, X_test, y_test, n_bins=8)
+            _cache_set(cache, cal_key, calibration)
+        fairness = (
+            research.subgroup_fairness_analysis(models, X_test, y_test, threshold=threshold)
+            if "Age" in X_test.columns
+            else {"subgroups": [], "note": "Age column is not present in the active dataset; age-subgroup fairness is skipped."}
+        )
+        rob = research.train_vs_test_comparison(models, X_train, y_train, X_test, y_test, threshold=threshold)
+
+        payload = {
+            "threshold": threshold,
+            "n_train": report["n_train"],
+            "n_test": report["n_test"],
+            "cv_folds": report["cv_folds"],
+            "random_state": report["random_state"],
+            "models": metrics_list,
+            "roc_curves": roc_curves,
+            "calibration": calibration,
+            "fairness": fairness,
+            "robustness": rob,
+            "disclaimer": DISCLAIMER,
         }
-
-    cal_key = ("calibration", report["trained_at_utc"])
-    if cal_key not in cache:
-        cache[cal_key] = research.calibration_analysis(models, X_test, y_test, n_bins=8)
-    calibration = cache[cal_key]
-    fairness = (
-        research.subgroup_fairness_analysis(models, X_test, y_test, threshold=threshold)
-        if "Age" in X_test.columns
-        else {"subgroups": [], "note": "Age column is not present in the active dataset; age-subgroup fairness is skipped."}
-    )
-    rob = research.train_vs_test_comparison(models, X_train, y_train, X_test, y_test, threshold=threshold)
-
-    payload = {
-        "threshold": threshold,
-        "n_train": report["n_train"],
-        "n_test": report["n_test"],
-        "cv_folds": report["cv_folds"],
-        "random_state": report["random_state"],
-        "models": metrics_list,
-        "roc_curves": roc_curves,
-        "calibration": calibration,
-        "fairness": fairness,
-        "robustness": rob,
-        "disclaimer": DISCLAIMER,
-    }
-    cache[ckey] = payload
-    if len(cache) > 8:
-        oldest = next(iter(cache))
-        if oldest != ckey:
-            cache.pop(oldest, None)
-    gc.collect()
-    return payload
+        _cache_set(cache, ckey, payload)
+        return payload
 
 
 class DynamicPredictRequest(BaseModel):
@@ -1019,11 +1055,12 @@ def explainability_global(
     cache = s.setdefault("cache", {})
     eff_repeats = min(n_repeats, 6) if len(X_test) > 2000 else n_repeats
     comp_key = ("xai_global_comp", report["trained_at_utc"], report["dataset_sha256"], eff_repeats)
-    was_cached = comp_key in cache
-    if not was_cached:
+    cached_bundle = _cache_get(cache, comp_key)
+    was_cached = cached_bundle is not None
+    if cached_bundle is None:
         with _XAI_GLOBAL_LOCK:
-            was_cached = comp_key in cache
-            if not was_cached:
+            cached_bundle = _cache_get(cache, comp_key)
+            if cached_bundle is None:
                 eval_n = min(len(X_test), 500)
                 comp = xai.importance_comparison(models, X_test, y_test, n_repeats=eff_repeats, max_samples=500)
                 lr_coef = xai.lr_coefficients(models["Logistic Regression"]).to_dict(orient="records")
@@ -1037,15 +1074,14 @@ def explainability_global(
                     .to_dict(orient="records")
                     for m in models
                 }
-                cache[comp_key] = {
+                cached_bundle = {
                     "per_model": per_model,
                     "cross_model_comparison": pivot.to_dict(orient="records"),
                     "lr_coefficients": lr_coef,
                     "eval_n_samples": int(eval_n),
                     "effective_repeats": int(eff_repeats),
                 }
-
-    cached_bundle = cache[comp_key]
+                _cache_set(cache, comp_key, cached_bundle)
     eval_n = cached_bundle.get("eval_n_samples", len(X_test))
     used_repeats = cached_bundle.get("effective_repeats", eff_repeats)
     n_total_test = int(len(X_test))
@@ -1075,12 +1111,14 @@ def explainability_coefficients(request: Request):
         raise HTTPException(status_code=400, detail="Logistic Regression model is not available for the active dataset.")
     cache = s.setdefault("cache", {})
     ckey = ("xai_lr_coef", report["trained_at_utc"], report["dataset_sha256"])
-    if ckey not in cache:
-        cache[ckey] = xai.lr_coefficients(models["Logistic Regression"]).to_dict(orient="records")
+    coefs = _cache_get(cache, ckey)
+    if coefs is None:
+        coefs = xai.lr_coefficients(models["Logistic Regression"]).to_dict(orient="records")
+        _cache_set(cache, ckey, coefs)
     return {
         "dataset_id": s.get("dataset_id"),
         "dataset_name": s.get("dataset_name"),
-        "lr_coefficients": cache[ckey],
+        "lr_coefficients": coefs,
     }
 
 
@@ -1118,7 +1156,7 @@ def get_explainability_test_records(
 @router.post("/explainability/local")
 def explainability_local(request: Request, body: LocalExplainRequest):
     s = _require_trained_models(_state(request))
-    models, ranges = s["models"], s["ranges"]
+    models, ranges, report = s["models"], s["ranges"], s["report"]
     feats = list(s.get("features") or FEATURES)
     if body.model_name not in models:
         raise HTTPException(status_code=400, detail=f"Unknown model '{body.model_name}'.")
@@ -1127,46 +1165,67 @@ def explainability_local(request: Request, body: LocalExplainRequest):
         raise HTTPException(status_code=400, detail=f"Unknown feature '{what_if_feat}'.")
 
     raw_values = dict(body.patient)
-    try:
-        agree = xai.model_agreement(models, raw_values, threshold=body.threshold, ranges=ranges, features=feats)
-        ref = xai.reference_values(ranges, features=feats)
-        eff = xai.local_effects(models[body.model_name], raw_values, ref, ranges=ranges, features=feats)
-        shap = research.exact_shapley_values(models[body.model_name], raw_values, ref, ranges=ranges, features=feats)
-        curve = xai.what_if_curve(
-            models[body.model_name], raw_values, what_if_feat, ranges, n_points=body.n_points, features=feats
-        )
-    except InputValidationError as exc:
-        raise HTTPException(status_code=422, detail={"errors": exc.errors})
+    cache = s.setdefault("cache", {})
+    lkey = (
+        "xai_local",
+        report["trained_at_utc"],
+        report["dataset_sha256"],
+        body.model_name,
+        round(body.threshold, 4),
+        what_if_feat,
+        body.n_points,
+        tuple((f, _clean_float(raw_values.get(f))) for f in feats),
+    )
+    cached_local = _cache_get(cache, lkey)
+    if cached_local is not None:
+        return cached_local
 
-    return {
-        "model_name": body.model_name,
-        "threshold": body.threshold,
-        "model_agreement": agree.to_dict(orient="records"),
-        "unanimous": int(agree["prediction"].nunique()) == 1,
-        "local_effects": [
-            {
-                "feature": row["feature"],
-                "value": _clean_float(row["value"]),
-                "reference": float(row["reference"]),
-                "delta_probability": float(row["delta_probability"]),
-            }
-            for _, row in eff.iterrows()
-        ],
-        "probability": float(eff.attrs["probability"]),
-        "shapley": shap,
-        "what_if": {
-            "feature": what_if_feat,
-            "unit": FEATURE_SPECS.get(what_if_feat, {}).get("unit", "value"),
-            "current_value": _clean_float(raw_values.get(what_if_feat)),
-            "points": [{"x": float(r["x"]), "probability": float(r["probability"])} for _, r in curve.iterrows()],
-            "note": (
-                "What-if sensitivity varies one model input across its observed range while holding "
-                "all other inputs fixed. It illustrates model behavior only and does not imply a "
-                "medical intervention or treatment recommendation."
-            ),
-        },
-        "disclaimer": DISCLAIMER,
-    }
+    with _XAI_LOCAL_LOCK:
+        cached_local = _cache_get(cache, lkey)
+        if cached_local is not None:
+            return cached_local
+        try:
+            agree = xai.model_agreement(models, raw_values, threshold=body.threshold, ranges=ranges, features=feats)
+            ref = xai.reference_values(ranges, features=feats)
+            eff = xai.local_effects(models[body.model_name], raw_values, ref, ranges=ranges, features=feats)
+            shap = research.exact_shapley_values(models[body.model_name], raw_values, ref, ranges=ranges, features=feats)
+            curve = xai.what_if_curve(
+                models[body.model_name], raw_values, what_if_feat, ranges, n_points=body.n_points, features=feats
+            )
+        except InputValidationError as exc:
+            raise HTTPException(status_code=422, detail={"errors": exc.errors})
+
+        payload = {
+            "model_name": body.model_name,
+            "threshold": body.threshold,
+            "model_agreement": agree.to_dict(orient="records"),
+            "unanimous": int(agree["prediction"].nunique()) == 1,
+            "local_effects": [
+                {
+                    "feature": row["feature"],
+                    "value": _clean_float(row["value"]),
+                    "reference": float(row["reference"]),
+                    "delta_probability": float(row["delta_probability"]),
+                }
+                for _, row in eff.iterrows()
+            ],
+            "probability": float(eff.attrs["probability"]),
+            "shapley": shap,
+            "what_if": {
+                "feature": what_if_feat,
+                "unit": FEATURE_SPECS.get(what_if_feat, {}).get("unit", "value"),
+                "current_value": _clean_float(raw_values.get(what_if_feat)),
+                "points": [{"x": float(r["x"]), "probability": float(r["probability"])} for _, r in curve.iterrows()],
+                "note": (
+                    "What-if sensitivity varies one model input across its observed range while holding "
+                    "all other inputs fixed. It illustrates model behavior only and does not imply a "
+                    "medical intervention or treatment recommendation."
+                ),
+            },
+            "disclaimer": DISCLAIMER,
+        }
+        _cache_set(cache, lkey, payload)
+        return payload
 
 
 @router.get("/model-card")
@@ -1206,7 +1265,8 @@ def export_model_card(request: Request, format: Literal["json", "pdf"] = Query("
 def get_research_profile(request: Request):
     s = _state(request)
     if _models_match_active_dataset(s):
-        return research.research_profile_data(s)
+        with _PROFILE_LOCK:
+            return research.research_profile_data(s)
     return research.research_profile_untrained(s)
 
 
@@ -1285,29 +1345,29 @@ def get_robustness(
 
     cache = s.setdefault("cache", {})
     ckey = ("robustness", report["trained_at_utc"], report["dataset_sha256"], round(threshold, 4), tuple(seeds), tuple(n_lvls), tuple(m_lvls))
-    if ckey in cache:
-        return cache[ckey]
+    cached = _cache_get(cache, ckey)
+    if cached is not None:
+        return cached
 
-    models, X_train, X_test, y_test = s["models"], s["X_train"], s["X_test"], s["y_test"]
-    suite = robustness.run_robustness_suite(
-        models,
-        X_train,
-        X_test,
-        y_test,
-        report,
-        threshold=threshold,
-        noise_levels=n_lvls,
-        missing_rates=m_lvls,
-        seeds=seeds,
-    )
-    payload = {**suite, "disclaimer": DISCLAIMER}
-    cache[ckey] = payload
-    if len(cache) > 8:
-        oldest = next(iter(cache))
-        if oldest != ckey:
-            cache.pop(oldest, None)
-    gc.collect()
-    return payload
+    with _ROBUSTNESS_LOCK:
+        cached = _cache_get(cache, ckey)
+        if cached is not None:
+            return cached
+        models, X_train, X_test, y_test = s["models"], s["X_train"], s["X_test"], s["y_test"]
+        suite = robustness.run_robustness_suite(
+            models,
+            X_train,
+            X_test,
+            y_test,
+            report,
+            threshold=threshold,
+            noise_levels=n_lvls,
+            missing_rates=m_lvls,
+            seeds=seeds,
+        )
+        payload = {**suite, "disclaimer": DISCLAIMER}
+        _cache_set(cache, ckey, payload)
+        return payload
 
 
 @router.get("/robustness/export")
@@ -1347,18 +1407,25 @@ def get_efficiency(
     report = s["report"]
     cache = s.setdefault("cache", {})
     ckey = ("efficiency", report["trained_at_utc"], warmup_runs, single_runs, batch_runs)
-    if not refresh and ckey in cache:
-        return cache[ckey]
-    res = efficiency.benchmark_models(
-        s["models"],
-        s["X_test"],
-        s["y_test"],
-        warmup_runs=warmup_runs,
-        single_runs=single_runs,
-        batch_runs=batch_runs,
-    )
-    cache[ckey] = res
-    return res
+    if not refresh:
+        cached = _cache_get(cache, ckey)
+        if cached is not None:
+            return cached
+    with _EFFICIENCY_LOCK:
+        if not refresh:
+            cached = _cache_get(cache, ckey)
+            if cached is not None:
+                return cached
+        res = efficiency.benchmark_models(
+            s["models"],
+            s["X_test"],
+            s["y_test"],
+            warmup_runs=warmup_runs,
+            single_runs=single_runs,
+            batch_runs=batch_runs,
+        )
+        _cache_set(cache, ckey, res)
+        return res
 
 
 @router.get("/efficiency/export")
@@ -1407,12 +1474,7 @@ def get_uncertainty(request: Request, band: float = Query(0.10, gt=0.0, lt=0.45)
         "uncertainty": research.uncertainty_analysis(models, X_test, y_test, uncertainty_band=band),
         "disclaimer": DISCLAIMER,
     }
-    cache[ckey] = payload
-    if len(cache) > 8:
-        oldest = next(iter(cache))
-        if oldest != ckey:
-            cache.pop(oldest, None)
-    gc.collect()
+    _cache_set(cache, ckey, payload)
     return payload
 
 

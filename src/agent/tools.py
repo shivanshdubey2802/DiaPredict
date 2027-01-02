@@ -216,7 +216,10 @@ def get_feature_importance(assets: dict, n_repeats: int = 10) -> dict[str, Any]:
             .to_dict(orient="records")
             for m in models
         }
+        cache.pop(comp_key, None)
         cache[comp_key] = {"per_model": per_model}
+        while len(cache) > 8:
+            cache.pop(next(iter(cache)), None)
         source = "computed_live"
     return {
         "source": source,
