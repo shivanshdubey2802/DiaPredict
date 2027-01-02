@@ -204,12 +204,15 @@ def analyze_confusion_tradeoffs(assets: dict, threshold: float = 0.5) -> dict[st
 def get_feature_importance(assets: dict, n_repeats: int = 10) -> dict[str, Any]:
     _, _, _, models, report = _require_active_models(assets)
     cache = assets.setdefault("cache", {})
-    comp_key = ("xai_global_comp", report["trained_at_utc"], report["dataset_sha256"], n_repeats)
+    eff_repeats = min(n_repeats, 6) if len(assets["X_test"]) > 2000 else n_repeats
+    comp_key = ("xai_global_comp", report["trained_at_utc"], report["dataset_sha256"], eff_repeats)
     if comp_key in cache:
         per_model = cache[comp_key]["per_model"]
         source = "cached"
     else:
-        comp = xai.importance_comparison(models, assets["X_test"], assets["y_test"], n_repeats=n_repeats)
+        comp = xai.importance_comparison(
+            models, assets["X_test"], assets["y_test"], n_repeats=eff_repeats, max_samples=500
+        )
         per_model = {
             m: comp[comp["model"] == m][["feature", "importance_mean", "importance_std"]]
             .sort_values("importance_mean", ascending=False)
@@ -223,7 +226,7 @@ def get_feature_importance(assets: dict, n_repeats: int = 10) -> dict[str, Any]:
         source = "computed_live"
     return {
         "source": source,
-        "n_repeats": n_repeats,
+        "n_repeats": eff_repeats,
         "top_features_per_model": {k: v[:4] for k, v in per_model.items()},
         "causation_note": "Permutation importance reflects model reliance on held-out test data, not biological causation.",
     }
@@ -258,29 +261,25 @@ def explain_individual_prediction(
     raw_values = {f: float(row[f]) for f in feats}
     ranges = assets["ranges"]
 
-    pred = predict_one(models[model_name], raw_values, threshold=0.5, ranges=ranges)
-    ref = xai.reference_values(ranges)
-    if len(feats) <= 10:
-        shap = research.exact_shapley_values(models[model_name], raw_values, ref, ranges=ranges)
-        top_contribs = shap["contributions"][:4]
-        method = shap["method"]
-        base_val = round(float(shap["base_value"]), 4)
-    else:
-        eff = xai.local_effects(models[model_name], raw_values, ref, ranges=ranges)
-        top_contribs = eff[:4]
-        method = "Single-feature marginal ablation relative to training medians"
-        base_val = None
+    ref = xai.reference_values(ranges, features=feats)
+    eff = xai.local_effects(models[model_name], raw_values, ref, ranges=ranges, features=feats)
+    prob = float(eff.attrs["probability"])
+    pred_label = int(prob >= 0.5)
+    shap = research.exact_shapley_values(models[model_name], raw_values, ref, ranges=ranges, features=feats)
+    top_contribs = shap["contributions"][:4]
+    method = shap["method"]
+    base_val = round(float(shap["base_value"]), 4)
 
     top_feat = top_contribs[0]["feature"] if top_contribs else feats[0]
-    what_if = xai.what_if_curve(models[model_name], raw_values, top_feat, ranges, n_points=5)
+    what_if = xai.what_if_curve(models[model_name], raw_values, top_feat, ranges, n_points=5, features=feats)
     has_wi = not what_if.empty
 
     return {
         "test_index": test_idx,
         "actual_outcome": actual_outcome,
         "model_name": model_name,
-        "predicted_probability": round(float(pred["probability"]), 4),
-        "predicted_label": int(pred["prediction"]),
+        "predicted_probability": round(prob, 4),
+        "predicted_label": pred_label,
         "explanation_method": method,
         "base_value": base_val,
         "top_contributions": top_contribs,
