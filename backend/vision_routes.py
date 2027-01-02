@@ -26,12 +26,6 @@ from src.vision.config import (
     save_aptos_dir,
 )
 from src.vision.dataset import dataset_status, run_dataset_integrity_report, validate_aptos_dataset
-from src.vision.quality import (
-    ImageValidationError,
-    apply_perturbation,
-    assess_image_quality,
-    validate_and_load_image,
-)
 
 vision_router = APIRouter(prefix="/api/vision", tags=["vision-lab"])
 
@@ -103,6 +97,8 @@ def get_vision_status():
 
 @vision_router.post("/inspect-quality")
 async def inspect_quality(file: UploadFile = File(...)):
+    from src.vision.quality import ImageValidationError, assess_image_quality, validate_and_load_image
+
     raw = await file.read()
     try:
         img = validate_and_load_image(raw, filename=file.filename or "upload.png")
@@ -120,6 +116,8 @@ async def inspect_quality(file: UploadFile = File(...)):
 
 @vision_router.post("/predict")
 async def predict_retinal_image(file: UploadFile = File(...)):
+    from src.vision.quality import ImageValidationError, assess_image_quality, validate_and_load_image
+
     raw = await file.read()
     try:
         img = validate_and_load_image(raw, filename=file.filename or "upload.png")
@@ -135,11 +133,20 @@ async def predict_retinal_image(file: UploadFile = File(...)):
         "normalization": "ImageNet mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]",
         "tensor_shape": "[1, 3, 224, 224]",
     }
-    import torch
-    from src.vision.gradcam import generate_gradcam
-    from src.vision.model import load_trained_checkpoint, preprocess_pil_to_tensor
+    try:
+        import torch
+        from src.vision.gradcam import generate_gradcam
+        from src.vision.model import load_trained_checkpoint, preprocess_pil_to_tensor
 
-    loaded = load_trained_checkpoint(CHECKPOINT_PATH, device="cpu")
+        loaded = load_trained_checkpoint(CHECKPOINT_PATH, device="cpu")
+    except (MemoryError, OSError, ImportError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Retinal image inference is unavailable on this server due to memory or runtime "
+                f"constraints ({type(exc).__name__}). PyTorch + EfficientNet-B0 requires >512 MB RAM."
+            ),
+        )
     if loaded is None:
         return {
             "status": "pending_model",
@@ -184,6 +191,13 @@ async def predict_retinal_image(file: UploadFile = File(...)):
 
 @vision_router.post("/robustness")
 async def image_quality_robustness(file: UploadFile = File(...)):
+    from src.vision.quality import (
+        ImageValidationError,
+        apply_perturbation,
+        assess_image_quality,
+        validate_and_load_image,
+    )
+
     raw = await file.read()
     try:
         img = validate_and_load_image(raw, filename=file.filename or "upload.png")
@@ -199,10 +213,19 @@ async def image_quality_robustness(file: UploadFile = File(...)):
         ("jpeg_compression", 20.0, "JPEG Compression (q=20)"),
     ]
 
-    import torch
-    from src.vision.model import load_trained_checkpoint, preprocess_pil_to_tensor
+    try:
+        import torch
+        from src.vision.model import load_trained_checkpoint, preprocess_pil_to_tensor
 
-    loaded = load_trained_checkpoint(CHECKPOINT_PATH, device="cpu")
+        loaded = load_trained_checkpoint(CHECKPOINT_PATH, device="cpu")
+    except (MemoryError, OSError, ImportError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Retinal image robustness inference is unavailable on this server due to memory or "
+                f"runtime constraints ({type(exc).__name__}). PyTorch + EfficientNet-B0 requires >512 MB RAM."
+            ),
+        )
     base_pred = None
     results = []
 
