@@ -1,6 +1,7 @@
 """FastAPI REST API routes for DiaPredict."""
 from __future__ import annotations
 
+import gc
 import math
 import threading
 from datetime import datetime, timezone
@@ -317,6 +318,7 @@ def train_active_dataset(request: Request, fast: bool = Query(True)):
         s["y_train"] = y_train
         s["y_test"] = y_test
         s["cache"] = {}
+        gc.collect()
         return {
             **_dataset_status_payload(s),
             "n_train": report["n_train"],
@@ -495,6 +497,11 @@ def get_overview(request: Request):
         "experiment_id": experiments._make_experiment_id(report),
     }
     cache[ckey] = payload
+    if len(cache) > 8:
+        oldest = next(iter(cache))
+        if oldest != ckey:
+            cache.pop(oldest, None)
+    gc.collect()
     return payload
 
 
@@ -758,6 +765,11 @@ def get_health_analytics(request: Request):
         "correlation_with_outcome": corr_outcome,
     }
     cache[ckey] = payload
+    if len(cache) > 8:
+        oldest = next(iter(cache))
+        if oldest != ckey:
+            cache.pop(oldest, None)
+    gc.collect()
     return payload
 
 
@@ -819,6 +831,11 @@ def evaluate_models(
         "disclaimer": DISCLAIMER,
     }
     cache[ckey] = payload
+    if len(cache) > 8:
+        oldest = next(iter(cache))
+        if oldest != ckey:
+            cache.pop(oldest, None)
+    gc.collect()
     return payload
 
 
@@ -1285,6 +1302,11 @@ def get_robustness(
     )
     payload = {**suite, "disclaimer": DISCLAIMER}
     cache[ckey] = payload
+    if len(cache) > 8:
+        oldest = next(iter(cache))
+        if oldest != ckey:
+            cache.pop(oldest, None)
+    gc.collect()
     return payload
 
 
@@ -1386,6 +1408,11 @@ def get_uncertainty(request: Request, band: float = Query(0.10, gt=0.0, lt=0.45)
         "disclaimer": DISCLAIMER,
     }
     cache[ckey] = payload
+    if len(cache) > 8:
+        oldest = next(iter(cache))
+        if oldest != ckey:
+            cache.pop(oldest, None)
+    gc.collect()
     return payload
 
 

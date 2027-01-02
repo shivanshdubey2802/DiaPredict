@@ -149,7 +149,10 @@ def get_dataset_summary(assets: dict) -> dict[str, Any]:
 def compare_models(assets: dict, threshold: float = 0.5) -> dict[str, Any]:
     _, _, _, models, rep = _require_active_models(assets)
     X_test, y_test = assets["X_test"], assets["y_test"]
-    rows = {name: evaluate_model(m, X_test, y_test, threshold=threshold) for name, m in models.items()}
+    if abs(threshold - 0.5) < 1e-9 and all("test_metrics" in rm for rm in rep.get("models", {}).values()):
+        rows = {name: dict(rm["test_metrics"]) for name, rm in rep["models"].items()}
+    else:
+        rows = {name: evaluate_model(m, X_test, y_test, threshold=threshold) for name, m in models.items()}
     best_auc = max(rows, key=lambda k: rows[k]["roc_auc"])
     best_rec = max(rows, key=lambda k: rows[k]["recall"])
     return {
@@ -180,11 +183,12 @@ def get_cv_results(assets: dict) -> dict[str, Any]:
 
 
 def analyze_confusion_tradeoffs(assets: dict, threshold: float = 0.5) -> dict[str, Any]:
-    _, _, _, models, _ = _require_active_models(assets)
+    _, _, _, models, rep = _require_active_models(assets)
     X_test, y_test = assets["X_test"], assets["y_test"]
     out = {}
+    use_cached = abs(threshold - 0.5) < 1e-9 and all("test_metrics" in rm for rm in rep.get("models", {}).values())
     for name, m in models.items():
-        ev = evaluate_model(m, X_test, y_test, threshold=threshold)
+        ev = rep["models"][name]["test_metrics"] if use_cached else evaluate_model(m, X_test, y_test, threshold=threshold)
         out[name] = {
             "tn": ev["tn"],
             "fp": ev["fp"],
