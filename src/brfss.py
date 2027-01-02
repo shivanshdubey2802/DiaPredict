@@ -55,7 +55,7 @@ def load_brfss_data(path: str | Path | None = None) -> pd.DataFrame:
     missing = [c for c in req if c not in df.columns]
     if missing:
         raise ValueError(f"BRFSS CSV missing columns: {missing}")
-    return df[BRFSS_FEATURES + [BRFSS_TARGET]].astype(int).reset_index(drop=True)
+    return df[BRFSS_FEATURES + [BRFSS_TARGET]].astype("int16").reset_index(drop=True)
 
 
 def brfss_csv_sha256(path: str | Path | None = None) -> str:
@@ -161,11 +161,12 @@ def train_brfss_all(
 
     X_train, X_val, X_test, y_train, y_val, y_test, split_meta = stratified_group_split_70_15_15(df, seed=seed)
     X_fit, y_fit = X_train, y_train
-    if fast and len(X_train) > 45_000:
-        sss = StratifiedShuffleSplit(n_splits=1, train_size=45_000, random_state=seed)
+    if fast and len(X_train) > 25_000:
+        sss = StratifiedShuffleSplit(n_splits=1, train_size=25_000, random_state=seed)
         fit_idx, _ = next(sss.split(X_train, y_train))
         X_fit = X_train.iloc[fit_idx]
         y_fit = y_train.iloc[fit_idx]
+    gc.collect()
     csv_sha = brfss_csv_sha256()
 
     specs = {
@@ -173,8 +174,8 @@ def train_brfss_all(
             max_iter=500 if fast else 1000, class_weight="balanced", random_state=seed
         ),
         "Random Forest": RandomForestClassifier(
-            n_estimators=25 if fast else 100,
-            max_depth=10 if fast else 12,
+            n_estimators=20 if fast else 100,
+            max_depth=8 if fast else 12,
             min_samples_leaf=5,
             class_weight="balanced",
             n_jobs=1,
