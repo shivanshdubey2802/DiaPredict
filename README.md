@@ -84,6 +84,7 @@ python scripts/capture_screenshots.py
 2. **Build command:** `pip install -r requirements.txt`
 3. **Start command:** `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
 4. Set `CORS_ORIGINS` to your deployed frontend URL.
+5. **Persistent Authentication (`DATABASE_URL`):** Set `DATABASE_URL` (PostgreSQL connection string, e.g. from Neon, Supabase, or Render Postgres) on Render so registered user accounts and sessions persist across deployments and restarts. When `DATABASE_URL` is unset (local dev), `backend/auth.py` automatically falls back to SQLite at `models/users.db` (or `DIAPREDICT_AUTH_DB`).
 
 ### Frontend on Vercel / Netlify
 1. Set root directory to `frontend`.

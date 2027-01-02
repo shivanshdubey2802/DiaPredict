@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel, Field
 
-from .auth import authenticate_user, get_user_by_token, register_user, revoke_token
+from .auth import AuthDatabaseError, authenticate_user, get_user_by_token, register_user, revoke_token
 
 auth_router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -34,6 +34,8 @@ def register(body: RegisterRequest):
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except AuthDatabaseError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {"user": user, "access_token": token, "token_type": "bearer"}
 
 
@@ -43,13 +45,18 @@ def login(body: LoginRequest):
         user, token = authenticate_user(body.email, body.password)
     except PermissionError as exc:
         raise HTTPException(status_code=401, detail=str(exc)) from exc
+    except AuthDatabaseError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {"user": user, "access_token": token, "token_type": "bearer"}
 
 
 @auth_router.get("/me")
 def me(authorization: str | None = Header(None)):
     token = _extract_bearer(authorization)
-    user = get_user_by_token(token)
+    try:
+        user = get_user_by_token(token)
+    except AuthDatabaseError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     if user is None:
         raise HTTPException(status_code=401, detail="Invalid or expired session token.")
     return {"user": user}
@@ -58,5 +65,8 @@ def me(authorization: str | None = Header(None)):
 @auth_router.post("/logout")
 def logout(authorization: str | None = Header(None)):
     token = _extract_bearer(authorization)
-    revoke_token(token)
+    try:
+        revoke_token(token)
+    except AuthDatabaseError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {"logged_out": True}

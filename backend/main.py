@@ -16,7 +16,7 @@ from src.preprocessing import dataset_sha256, feature_ranges, load_data, split_d
 from src.train import ensure_models, read_training_report
 
 from .agent_routes import agent_router
-from .auth import init_auth_db
+from .auth import AuthDatabaseError, init_auth_db
 from .auth_routes import auth_router
 from .routes import router
 from .vision_routes import vision_router
@@ -83,7 +83,10 @@ def load_assets() -> dict:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_auth_db()
+    try:
+        init_auth_db()
+    except AuthDatabaseError as exc:
+        logger.warning("Auth database initialization deferred: %s", exc)
     if os.getenv("DIAPREDICT_PRELOAD_SAMPLE", "0") == "1":
         app.state.assets = load_assets()
     elif (
