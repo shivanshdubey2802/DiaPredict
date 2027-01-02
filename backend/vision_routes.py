@@ -55,8 +55,45 @@ def _img_to_data_url(img) -> str:
     return f"data:image/png;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
 
 
+def _external_inference_url() -> str:
+    return os.getenv("VISION_INFERENCE_URL", "").strip().rstrip("/")
+
+
 def _is_render_memory_limited() -> bool:
-    return os.getenv("RENDER", "").lower() == "true" and os.getenv("ALLOW_RENDER_VISION_INFERENCE", "0") != "1"
+    return (
+        os.getenv("RENDER", "").lower() == "true"
+        and os.getenv("ALLOW_RENDER_VISION_INFERENCE", "0") != "1"
+        and not _external_inference_url()
+    )
+
+
+async def _forward_to_external_vision(endpoint: str, raw: bytes, filename: str, content_type: str) -> dict:
+    import httpx
+
+    base = _external_inference_url()
+    api_key = os.getenv("VISION_INFERENCE_API_KEY", "").strip()
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    url = f"{base}/{endpoint.lstrip('/')}"
+    try:
+        async with httpx.AsyncClient(timeout=30.0) as client:
+            resp = await client.post(
+                url,
+                files={"file": (filename or "retinal.png", raw, content_type or "image/png")},
+                headers=headers,
+            )
+    except httpx.TimeoutException as exc:
+        raise HTTPException(status_code=504, detail=f"External vision inference service timed out ({exc}).")
+    except httpx.RequestError as exc:
+        raise HTTPException(status_code=502, detail=f"External vision inference service unreachable ({exc}).")
+    if resp.status_code >= 400:
+        raise HTTPException(status_code=502, detail=f"External vision inference error ({resp.status_code}).")
+    try:
+        data = resp.json()
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Invalid JSON from external vision inference service ({exc}).")
+    if not isinstance(data, dict):
+        raise HTTPException(status_code=502, detail="Unexpected response format from external vision inference service.")
+    return data
 
 
 def _read_training_mode() -> str | None:
@@ -89,8 +126,9 @@ def get_vision_status():
 
     ds = dataset_status()
     ckpt_exists = CHECKPOINT_PATH.exists()
+    ext_url = _external_inference_url()
     render_limited = _is_render_memory_limited()
-    ready = ckpt_exists and tv_installed and not render_limited
+    ready = bool(ext_url) or (ckpt_exists and tv_installed and not render_limited)
     training_mode = _read_training_mode()
     model_version = None
     if EVAL_REPORT_PATH.exists():
@@ -99,20 +137,25 @@ def get_vision_status():
         except Exception:
             pass
     unavailable_reason = (
-        "PyTorch + EfficientNet-B0 inference and Grad-CAM are disabled on Render Free Tier (512 MB RAM) to prevent out-of-memory restarts. Run locally for live retinal inference."
+        "PyTorch + EfficientNet-B0 inference and Grad-CAM are disabled on Render Free Tier (512 MB RAM) to prevent out-of-memory restarts. Configure VISION_INFERENCE_URL for external PyTorch inference or run locally."
         if render_limited
         else None
     )
     return {
         "inference_ready": ready,
+        "external_inference_configured": bool(ext_url),
         "render_memory_limited": render_limited,
         "inference_unavailable_reason": unavailable_reason,
         "dataset_validated": bool(ds.get("validation_passed")),
         "training_mode": training_mode,
         "status": (
-            "ready"
-            if ready
-            else ("inference_unavailable_memory_limit" if render_limited else "pending_dataset_and_training")
+            "ready_external_inference"
+            if ext_url
+            else (
+                "ready"
+                if ready
+                else ("inference_unavailable_memory_limit" if render_limited else "pending_dataset_and_training")
+            )
         ),
         "dataset": ds,
         "checkpoint_exists": ckpt_exists,
@@ -167,6 +210,12 @@ async def predict_retinal_image(file: UploadFile = File(...)):
         "normalization": "ImageNet mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]",
         "tensor_shape": "[1, 3, 224, 224]",
     }
+    if _external_inference_url():
+        ext = await _forward_to_external_vision("/predict", raw, file.filename or "upload.png", file.content_type or "image/png")
+        if ext.get("status") != "ready" or "predicted_class" not in ext:
+            raise HTTPException(status_code=502, detail="External vision inference service returned an incomplete prediction payload.")
+        return ext
+
     if _is_render_memory_limited():
         raise HTTPException(
             status_code=503,
@@ -254,6 +303,12 @@ async def image_quality_robustness(file: UploadFile = File(...)):
         ("contrast", 0.6, "Reduced Contrast (0.6x)"),
         ("jpeg_compression", 20.0, "JPEG Compression (q=20)"),
     ]
+
+    if _external_inference_url():
+        ext = await _forward_to_external_vision("/robustness", raw, file.filename or "upload.png", file.content_type or "image/png")
+        if not isinstance(ext.get("conditions"), list):
+            raise HTTPException(status_code=502, detail="External vision robustness service returned an invalid payload.")
+        return ext
 
     if _is_render_memory_limited():
         raise HTTPException(

@@ -282,18 +282,29 @@ export function AgentAssistantPage() {
 
       {response && (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs">
-            <span className="font-semibold text-slate-700">Execution Status:</span>
-            <span className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${statusBadgeClass(response.status)}`}>
-              {response.status}
-            </span>
-            <span className="ml-2 font-semibold text-slate-700">Authorization:</span>
-            <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">
-              {response.authorization_status ?? 'verified'}
-            </span>
-            <span className="ml-auto font-mono text-[11px] text-slate-500">
-              Executed: {String(response.executed ?? true)} · Audit: {response.audit_id}
-            </span>
+          <div className="space-y-1.5 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold text-slate-700">Execution Status:</span>
+              <span className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${statusBadgeClass(response.status)}`}>
+                {response.status}
+              </span>
+              <span className="ml-2 font-semibold text-slate-700">Authorization:</span>
+              <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">
+                {response.authorization_status ?? 'verified'}
+              </span>
+              <span className="ml-auto font-mono text-[11px] text-slate-500">
+                Executed: {String(response.executed ?? true)} · Audit: {response.audit_id}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-slate-100 pt-1.5 text-[11px] text-slate-700">
+              <span>
+                <strong className="text-slate-900">User Query:</strong> {response.query}
+              </span>
+              <span>
+                <strong className="text-slate-900">Agents:</strong>{' '}
+                {(response.selected_agents ?? []).join(', ') || 'Safety Guard'}
+              </span>
+            </div>
           </div>
 
           {response.execution_timeline && response.execution_timeline.length > 0 && (
@@ -351,15 +362,20 @@ export function AgentAssistantPage() {
                   {(response.tool_trace ?? []).map((t, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between rounded border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+                      className="flex items-start justify-between gap-3 rounded border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
                     >
-                      <div>
-                        <span className="font-semibold text-slate-900">{t.tool}</span>
-                        <span className="ml-2 text-[11px] text-slate-500">({t.agent})</span>
-                        {t.permission && (
-                          <span className="ml-2 rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] text-slate-700">
-                            {t.permission}
-                          </span>
+                      <div className="min-w-0 flex-1">
+                        <div>
+                          <span className="font-semibold text-slate-900">{t.tool}</span>
+                          <span className="ml-2 text-[11px] text-slate-500">({t.agent})</span>
+                          {t.permission && (
+                            <span className="ml-2 rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] text-slate-700">
+                              {t.permission}
+                            </span>
+                          )}
+                        </div>
+                        {t.error && (
+                          <div className="mt-1 rounded bg-rose-50 px-2 py-1 text-[11px] text-rose-800">{t.error}</div>
                         )}
                       </div>
                       <div className="flex items-center gap-2 font-mono text-[11px]">

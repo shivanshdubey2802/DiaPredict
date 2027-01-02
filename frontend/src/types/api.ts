@@ -987,6 +987,7 @@ export interface AgentToolTraceItem {
   permission?: string;
   status: string;
   duration_ms: number;
+  error?: string;
 }
 
 export interface AgentAuditEntry {
