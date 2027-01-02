@@ -75,10 +75,12 @@ export function VisionLabPage() {
   const [compareErr, setCompareErr] = useState<string | null>(null);
 
   useEffect(() => {
-    if (statusQuery.data?.dataset.expected_path && !datasetPathInput) {
-      setDatasetPathInput(statusQuery.data.dataset.expected_path);
+    const expPath = statusQuery.data?.dataset.expected_path;
+    const isCloud = Boolean(statusQuery.data?.render_memory_limited);
+    if (expPath && !datasetPathInput && !(isCloud && /^[A-Za-z]:[\\/]/.test(expPath))) {
+      setDatasetPathInput(expPath);
     }
-  }, [statusQuery.data?.dataset.expected_path, datasetPathInput]);
+  }, [statusQuery.data?.dataset.expected_path, statusQuery.data?.render_memory_limited, datasetPathInput]);
 
   useEffect(() => {
     if (!statusQuery.data?.dataset.available) {
@@ -412,7 +414,9 @@ export function VisionLabPage() {
       ? 'Checkpoint Loaded · Dataset Unavailable'
       : st.dataset.validation_passed
       ? 'Dataset Validated · Pending Training'
-      : 'Dataset Unavailable';
+      : st.render_memory_limited
+      ? 'Dataset Not Configured (Cloud Mode)'
+      : 'Dataset Not Found';
 
   const stateBadgeClass =
     visionState === 'Trained'
@@ -467,14 +471,18 @@ export function VisionLabPage() {
               label="APTOS 2019 Dataset"
               value={
                 st.dataset.validation_passed
-                  ? 'Found'
+                  ? 'Validated'
                   : st.dataset.available
                   ? 'Validation Failed'
+                  : st.render_memory_limited
+                  ? 'Dataset Not Configured'
                   : 'Not Found'
               }
               sublabel={
                 st.dataset.available
                   ? `${st.dataset.n_rows.toLocaleString()} train · ${(st.dataset.n_test_rows ?? 0).toLocaleString()} test`
+                  : st.render_memory_limited
+                  ? 'Cloud mode: configure APTOS_DATASET_DIR or run locally'
                   : 'Configure local folder (e.g. D:\\Datasets\\aptos2019)'
               }
               accent={st.dataset.validation_passed ? 'teal' : 'red'}
@@ -586,22 +594,39 @@ export function VisionLabPage() {
           >
             {!st.dataset.validation_passed && (
               <div className="mb-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
-                <div className="font-semibold text-slate-900">Local Windows Dataset vs. Cloud Deployment</div>
-                <p className="mt-1 leading-relaxed">
-                  A Windows local path (such as <code className="rounded bg-slate-200/70 px-1">D:\Datasets\aptos2019</code>) is
-                  not accessible to the deployed Render cloud backend. To train EfficientNet-B0 or run Grad-CAM on APTOS 2019:
-                </p>
-                <ol className="mt-1.5 list-decimal space-y-0.5 pl-4 text-[11px] text-slate-600">
-                  <li>
-                    Run the backend locally (<code className="rounded bg-slate-200/70 px-1">uvicorn backend.main:app --host 127.0.0.1 --port 8000</code>) and frontend (<code className="rounded bg-slate-200/70 px-1">npm run dev</code>).
-                  </li>
-                  <li>
-                    Place <code className="rounded bg-slate-200/70 px-1">train.csv</code>, <code className="rounded bg-slate-200/70 px-1">test.csv</code>, <code className="rounded bg-slate-200/70 px-1">sample_submission.csv</code>, <code className="rounded bg-slate-200/70 px-1">train_images/</code>, and <code className="rounded bg-slate-200/70 px-1">test_images/</code> in your local folder.
-                  </li>
-                  <li>
-                    Use <strong>Browse Dataset Folder</strong> or <strong>Validate &amp; Set Folder</strong> locally; <strong>Select Dataset Folder</strong> inspects the folder in-browser without uploading.
-                  </li>
-                </ol>
+                <div className="font-semibold text-slate-900">
+                  {st.render_memory_limited ? 'Cloud Mode: Dataset Not Configured' : 'Local Mode: Select & Validate APTOS 2019'}
+                </div>
+                {st.render_memory_limited ? (
+                  <div className="mt-1 space-y-1 leading-relaxed text-[11px] text-slate-600">
+                    <p>
+                      A Windows local path (such as <code className="rounded bg-slate-200/70 px-1">D:\Datasets\aptos2019</code>) cannot
+                      be accessed by the deployed Render Linux server. Training is blocked until a valid dataset is available.
+                    </p>
+                    <p>
+                      <strong>Cloud option:</strong> Set <code className="rounded bg-slate-200/70 px-1">APTOS_DATASET_DIR</code> on a
+                      persistent cloud volume containing the 5 APTOS files (note: Render Free Tier has no persistent disk and 512 MB RAM).
+                      <strong> Local Windows option:</strong> Run{' '}
+                      <code className="rounded bg-slate-200/70 px-1">uvicorn backend.main:app --host 127.0.0.1 --port 8000</code> and{' '}
+                      <code className="rounded bg-slate-200/70 px-1">npm run dev</code> locally, then select your local{' '}
+                      <code className="rounded bg-slate-200/70 px-1">aptos2019</code> folder.
+                    </p>
+                  </div>
+                ) : (
+                  <ol className="mt-1.5 list-decimal space-y-0.5 pl-4 text-[11px] text-slate-600">
+                    <li>
+                      Place <code className="rounded bg-slate-200/70 px-1">train.csv</code>,{' '}
+                      <code className="rounded bg-slate-200/70 px-1">test.csv</code>,{' '}
+                      <code className="rounded bg-slate-200/70 px-1">sample_submission.csv</code>,{' '}
+                      <code className="rounded bg-slate-200/70 px-1">train_images/</code>, and{' '}
+                      <code className="rounded bg-slate-200/70 px-1">test_images/</code> inside your local folder.
+                    </li>
+                    <li>
+                      Click <strong>Select Dataset Folder</strong>, <strong>Browse Dataset Folder</strong>, or enter the path and click{' '}
+                      <strong>Validate &amp; Set Folder</strong>.
+                    </li>
+                  </ol>
+                )}
               </div>
             )}
             <form onSubmit={handleSetDatasetPath} className="flex flex-wrap items-center gap-2">
@@ -621,15 +646,17 @@ export function VisionLabPage() {
                 placeholder="D:\Datasets\aptos2019 (containing train.csv, test.csv, train_images/, test_images/)"
                 className="min-w-[260px] flex-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs text-slate-900"
               />
-              <button
-                type="button"
-                onClick={handleBrowseFolder}
-                disabled={datasetBusy}
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-50"
-              >
-                <FolderOpen className="h-3.5 w-3.5" />
-                Browse Dataset Folder
-              </button>
+              {!st.render_memory_limited && (
+                <button
+                  type="button"
+                  onClick={handleBrowseFolder}
+                  disabled={datasetBusy}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-50"
+                >
+                  <FolderOpen className="h-3.5 w-3.5" />
+                  Browse Dataset Folder
+                </button>
+              )}
               <button
                 type="submit"
                 disabled={datasetBusy}
@@ -888,14 +915,11 @@ export function VisionLabPage() {
               </div>
             </div>
             {trainActionErr && <p className="mb-2 text-xs text-rose-700">{trainActionErr}</p>}
-            {trainQuery.data && trainQuery.data.status !== 'idle' ? (
+            {trainQuery.data && trainQuery.data.status !== 'idle' && !trainQuery.data.stale_without_dataset ? (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-slate-900 uppercase">
-                    {trainQuery.data.stale_without_dataset
-                      ? `Pre-computed Artifact (Dataset Missing on Host) · ${trainQuery.data.training_mode ?? 'checkpoint'}`
-                      : `Status: ${trainQuery.data.status}`}{' '}
-                    · Epoch {trainQuery.data.current_epoch}/{trainQuery.data.total_epochs}
+                    Status: {trainQuery.data.status} · Epoch {trainQuery.data.current_epoch}/{trainQuery.data.total_epochs}
                   </span>
                   {trainQuery.data.best_val_qwk !== undefined && (
                     <span className="font-mono text-slate-600">
@@ -929,7 +953,9 @@ export function VisionLabPage() {
               </div>
             ) : (
               <p className="text-xs text-slate-600">
-                No training run in progress (`status: idle`). Run the standalone training command below after placing the APTOS 2019 dataset.
+                {trainQuery.data?.stale_without_dataset
+                  ? 'Training is blocked because the APTOS 2019 dataset is not configured on this host (a pre-computed artifact exists in models/vision/ but is not proof of training on an active dataset).'
+                  : 'No training run in progress (status: idle). Validate the APTOS 2019 dataset first, then choose Smoke Test, CPU-Lite, or Full Training.'}
               </p>
             )}
           </SectionCard>
