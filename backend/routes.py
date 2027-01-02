@@ -291,7 +291,7 @@ def train_active_dataset(request: Request, fast: bool = Query(True)):
         if s.get("source_file") == "data/brfss2015_diabetes_binary.csv" or (
             target == brfss.BRFSS_TARGET and feats == brfss.BRFSS_FEATURES
         ):
-            report = brfss.train_brfss_all(df=df)
+            report = brfss.train_brfss_all(df=df, fast=fast)
             X_train, _X_val, X_test, y_train, _y_val, y_test, _meta = brfss.stratified_group_split_70_15_15(df)
             fitted = brfss.load_brfss_models()
         else:

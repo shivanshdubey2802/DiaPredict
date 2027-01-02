@@ -152,6 +152,7 @@ def train_brfss_all(
     df: pd.DataFrame | None = None,
     models_dir: str | Path | None = None,
     seed: int = RANDOM_STATE,
+    fast: bool = False,
 ) -> dict:
     t0 = time.perf_counter()
     df = load_brfss_data() if df is None else df
@@ -162,14 +163,21 @@ def train_brfss_all(
     csv_sha = brfss_csv_sha256()
 
     specs = {
-        "Logistic Regression": LogisticRegression(max_iter=1000, class_weight="balanced", random_state=seed),
+        "Logistic Regression": LogisticRegression(
+            max_iter=500 if fast else 1000, class_weight="balanced", random_state=seed
+        ),
         "Random Forest": RandomForestClassifier(
-            n_estimators=100, max_depth=12, min_samples_leaf=5, class_weight="balanced", n_jobs=1, random_state=seed
+            n_estimators=40 if fast else 100,
+            max_depth=10 if fast else 12,
+            min_samples_leaf=5,
+            class_weight="balanced",
+            n_jobs=1,
+            random_state=seed,
         ),
         "SVM (Calibrated Linear)": CalibratedClassifierCV(
-            LinearSVC(class_weight="balanced", random_state=seed, max_iter=2000),
+            LinearSVC(class_weight="balanced", random_state=seed, max_iter=1000 if fast else 2000),
             method="sigmoid",
-            cv=3,
+            cv=2 if fast else 3,
         ),
     }
 
@@ -183,8 +191,8 @@ def train_brfss_all(
         "random_state": seed,
         "test_size": round(len(X_test) / len(df), 4),
         "val_size": round(len(X_val) / len(df), 4),
-        "cv_folds": 3,
-        "fast_mode": False,
+        "cv_folds": 2 if fast else 3,
+        "fast_mode": bool(fast),
         "n_train": int(len(X_train)),
         "n_val": int(len(X_val)),
         "n_test": int(len(X_test)),
